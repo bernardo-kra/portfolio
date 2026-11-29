@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useI18n } from '@src/i18n'
 import { useScrollToTop } from '@hooks/useScrollToTop'
+import { canonicalUrl, findSeoRoute } from '@src/seo/routes'
 
 function setMetadataAttribute(
   selector: string,
@@ -36,6 +37,19 @@ function routeDescription(route: string, lang: 'pt' | 'en', fallback: string) {
   return descriptions[route] ?? fallback
 }
 
+// Portuguese pages use the same title and description the build writes
+// into each page's static HTML, so crawlers see one consistent head.
+function resolveMetadata(
+  route: string,
+  lang: 'pt' | 'en',
+  fallback: { title: string; description: string }
+) {
+  const seoRoute = lang === 'pt' ? findSeoRoute(route) : undefined
+  return seoRoute
+    ? { title: seoRoute.title, description: seoRoute.description }
+    : fallback
+}
+
 const RouteEffects = () => {
   const { pathname } = useLocation()
   const { t, lang } = useI18n()
@@ -56,15 +70,18 @@ const RouteEffects = () => {
     }
     const route = pathname.replace(/\/$/, '') || '/'
     const isPublicRoute = Object.hasOwn(titles, route)
-    const fallbackTitle = routeFallbackTitle(route, lang)
-    const title = `${t.name} — ${titles[route] ?? fallbackTitle}`
-    const description = routeDescription(route, lang, t.recruiter.summary)
+    const { title, description } = resolveMetadata(route, lang, {
+      title: `${t.name} — ${titles[route] ?? routeFallbackTitle(route, lang)}`,
+      description: routeDescription(route, lang, t.recruiter.summary),
+    })
     setMetadataAttribute(
       'meta[name="robots"]',
       'content',
-      isPublicRoute ? 'index, follow' : 'noindex, follow'
+      isPublicRoute
+        ? 'index, follow, max-image-preview:large'
+        : 'noindex, follow'
     )
-    const url = `https://bernardo-kra.github.io${route === '/' ? '/' : route}`
+    const url = canonicalUrl(route)
     document.title = title
     document.documentElement.lang =
       route === '/agency' || lang === 'pt' ? 'pt-BR' : 'en'

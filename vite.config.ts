@@ -1,8 +1,8 @@
 import { defineConfig, loadEnv } from 'vite'
 import { secureEntryHtml } from './build/securityPolicy'
+import { googleVerificationTag, writeSeoPages } from './build/seoPages'
 import react from '@vitejs/plugin-react-swc'
 import { resolve } from 'path'
-import { copyFile, mkdir } from 'node:fs/promises'
 
 export default defineConfig(({ mode }) => ({
   plugins: [
@@ -14,23 +14,22 @@ export default defineConfig(({ mode }) => ({
         order: 'post',
         handler(html) {
           const env = loadEnv(mode, process.cwd(), 'VITE_')
-          return secureEntryHtml(html, env.VITE_BACKEND_URL || 'https://portfolio-backed-ll6j.onrender.com')
+          const verified = googleVerificationTag(
+            html,
+            env.VITE_GOOGLE_SITE_VERIFICATION
+          )
+          return secureEntryHtml(
+            verified,
+            env.VITE_BACKEND_URL || 'https://portfolio-backed-ll6j.onrender.com'
+          )
         },
       },
     },
     {
-      name: 'portfolio-route-entry',
+      name: 'seo-static-pages',
       apply: 'build',
       async writeBundle(options) {
-        const outputDirectory = resolve(options.dir || 'dist')
-        for (const route of ['portfolio', 'learning']) {
-          const routeDirectory = resolve(outputDirectory, route)
-          await mkdir(routeDirectory, { recursive: true })
-          await copyFile(
-            resolve(outputDirectory, 'index.html'),
-            resolve(routeDirectory, 'index.html')
-          )
-        }
+        await writeSeoPages(resolve(options.dir || 'dist'))
       },
     },
   ],

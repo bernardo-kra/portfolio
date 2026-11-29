@@ -92,3 +92,17 @@ o site principal no repositório `bernardo-kra.github.io`.
 - Não use `/portfolio/` como base enquanto o destino for o domínio raiz.
 - Não publique simultaneamente outro workflow no GitHub Pages deste repositório.
 - O diretório `api/` contém funções Vercel independentes do backend Express; ele deve ser revisado antes de qualquer unificação das APIs.
+
+## SEO e Google Search Console
+
+As páginas indexáveis ficam em `src/seo/routes.ts` (título, descrição e texto
+de cada uma). No build, `build/seoPages.ts` grava um `index.html` por página
+(`/portfolio/`, `/pomodoro/` e as demais) com o próprio título, canonical e
+conteúdo legível sem JavaScript, e gera o `sitemap.xml`. Página nova que deve
+aparecer no Google: adicione-a nessa lista.
+
+Para verificar o site no Google Search Console pelo método "Tag HTML", copie
+só o valor de `content` da tag que o Google mostrar e crie a variável de
+repositório `VITE_GOOGLE_SITE_VERIFICATION` em **Settings > Secrets and
+variables > Actions > Variables**. O próximo deploy injeta a tag
+`google-site-verification` em todas as páginas.
