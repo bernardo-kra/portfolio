@@ -15,6 +15,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      # Needed only to publish /portfolio/ to this repository's gh-pages.
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -88,6 +91,29 @@ jobs:
           external_repository: bernardo-kra/bernardo-kra.github.io
           publish_branch: gh-pages
           publish_dir: ./dist
+          user_name: github-actions[bot]
+          user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          keep_files: false
+
+      # GitHub Pages gives the path /portfolio/ to this repository's own
+      # Pages site (the repository is called "portfolio"), so the root site
+      # cannot serve it. Publish the same build of that page here: the
+      # pre-rendered /portfolio/ page, the Search Console file and a 404.html
+      # that sends deeper links back to the root app. Assets load from the
+      # root site, which the step above has just published from this build.
+      - name: Prepare /portfolio/ path site
+        run: |
+          mkdir -p portfolio-path
+          cp -R dist/portfolio/. portfolio-path/
+          cp dist/404.html portfolio-path/404.html
+          touch portfolio-path/.nojekyll
+
+      - name: Publish /portfolio/ path site
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./portfolio-path
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com
           keep_files: false
