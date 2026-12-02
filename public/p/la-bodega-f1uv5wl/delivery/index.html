@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c0a08">
+<title>Delivery · La Bodega · Getúlio Vargas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a08;--bg2:#141009;--bg3:#1b150d;--line:rgba(226,190,128,.18);--line2:rgba(226,190,128,.3);
+  --gold:#d6a85c;--gold2:#f1d59c;--cream:#efe5d3;--text:#d9cfbf;--muted:#9b8f7d;
+  --ok:#7fd48a;--warn:#f0b07a;--err:#f08a7a;
+  --serif:'EB Garamond',Georgia,serif;--caps:'Cinzel',Georgia,serif;--sans:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);color:var(--cream);font-weight:600;margin:0}
+.label{font:600 11px/1 var(--caps);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;border:0;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,opacity .2s}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1208}
+.btn-gold:hover{transform:translateY(-1px)}
+.btn-gold:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-line{background:transparent;border:1px solid var(--line2);color:var(--cream)}
+.btn-line:hover{background:rgba(241,213,156,.08)}
+.btn svg{width:18px;height:18px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(12,10,8,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:40px;width:auto}
+.brand span{font:600 15px/1 var(--caps);letter-spacing:.16em;color:var(--cream)}
+.back{font-size:14px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--gold2)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;border-top:1px solid var(--line)}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;text-decoration:none;white-space:nowrap}
+.cats a.on{background:var(--gold);border-color:var(--gold);color:#1b1208;font-weight:600}
+@media (min-width:1000px){.cats{justify-content:center}}
+
+/* hero */
+.hero{padding:40px 0 18px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1}
+.hero h1 em{font-style:italic;color:var(--gold2);font-weight:500}
+.hero p{max-width:560px;margin:14px 0 0;color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.status.open::before{background:var(--ok);box-shadow:0 0 0 4px rgba(127,212,138,.18)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--muted)}
+.facts b{color:var(--cream);font-weight:600}
+
+/* layout */
+.layout{display:grid;grid-template-columns:1fr 400px;gap:36px;align-items:start;padding-bottom:80px}
+@media (max-width:999px){.layout{grid-template-columns:1fr;padding-bottom:110px}}
+
+/* menu */
+.cat{padding-top:26px}
+.cat h2{font-size:32px;margin-bottom:4px}
+.cat>p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.item{display:flex;gap:14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.item img{width:92px;height:92px;flex:none;border-radius:8px;object-fit:cover}
+.item .body{display:flex;flex-direction:column;flex:1;min-width:0}
+.item h3{font:600 17px/1.25 var(--sans);color:var(--cream)}
+.item p{margin:4px 0 10px;font-size:14px;color:var(--muted);line-height:1.4}
+.item .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font:600 20px/1 var(--serif);color:var(--gold2)}
+.add{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.add:hover{background:var(--gold);color:#1b1208}
+.qty{display:flex;align-items:center;gap:4px;border:1px solid var(--line2);border-radius:999px;padding:3px}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--gold2);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.qty button:hover{background:rgba(241,213,156,.1)}
+.qty span{min-width:22px;text-align:center;font-weight:600;color:var(--cream)}
+
+/* panel */
+.panel{position:sticky;top:130px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);max-height:calc(100vh - 150px);display:flex;flex-direction:column}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:26px}
+.panel-close{display:none;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--cream);padding:4px 8px}
+.panel-body{overflow:auto;padding:4px 20px 20px;overscroll-behavior:contain}
+.empty{padding:30px 0;text-align:center;color:var(--muted)}
+.line{padding:14px 0;border-bottom:1px solid var(--line)}
+.line-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.line-name{font-weight:600;color:var(--cream)}
+.line-sub{font-size:14px;color:var(--muted)}
+.line input{margin-top:8px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px}
+.totals{padding:16px 0 4px;display:grid;gap:6px;font-size:15px}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font:600 24px/1.2 var(--serif);color:var(--gold2);padding-top:8px;border-top:1px solid var(--line);margin-top:6px}
+.min{font-size:13px;color:var(--warn)}
+
+fieldset{border:0;margin:22px 0 0;padding:0}
+legend{padding:0;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choices.three{grid-template-columns:repeat(3,1fr)}
+.choice{position:relative;cursor:pointer}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 8px;border:1px solid var(--line2);border-radius:10px;font-size:14px;font-weight:600;transition:all .2s}
+.choice small{font-weight:400;font-size:12px;color:var(--muted)}
+.choice input:checked+span{background:var(--gold);border-color:var(--gold);color:#1b1208}
+.choice input:checked+span small{color:#3b2a14}
+.choice input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
+.field{display:grid;gap:6px;margin-top:12px;font-size:13px;color:var(--muted)}
+.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:12px;font-size:16px;color:var(--cream);color-scheme:dark}
+.field input:focus,.line input:focus{outline:none;border-color:var(--gold2)}
+.grid2{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.geo{margin-top:12px;padding:14px;border:1px dashed var(--line2);border-radius:10px;font-size:14px}
+.geo p{margin:0 0 10px}
+.geo.ok{border-style:solid;border-color:rgba(127,212,138,.5);color:var(--ok)}
+.geo.out{border-style:solid;border-color:rgba(240,138,122,.5);color:var(--err)}
+.geo .btn{padding:11px 16px;font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;color:var(--text);cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--gold);width:18px;height:18px;flex:none}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.errors{margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--err)}
+.errors li{margin-top:4px}
+.send{width:100%;margin-top:18px;padding:17px}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center}
+
+/* mobile cart bar */
+.bar{display:none}
+@media (max-width:999px){
+  .panel{position:fixed;inset:0;top:auto;z-index:40;height:92svh;max-height:none;border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+  .panel.open{transform:none}
+  .panel-close{display:block}
+  .panel-body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .shade{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+  .shade.open{opacity:1;pointer-events:auto}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:block;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,10,8,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .bar .btn{width:100%;justify-content:space-between;padding:16px 20px}
+  .bar .btn[hidden]{display:none}
+  .item img{width:80px;height:80px}
+}
+.toast{position:fixed;left:50%;bottom:90px;z-index:50;transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:999px;background:var(--cream);color:#1b1208;font-size:14px;font-weight:600;transition:all .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:1000px){.toast{bottom:30px}}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;font-size:13px;color:var(--muted)}
+@media (max-width:999px){footer{padding-bottom:110px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/logo.png" alt="La Bodega"><span>Delivery</span></a>
+    <a class="back" href="../">Voltar ao site</a>
+  </div>
+  <nav class="cats" id="cats" aria-label="Categorias do cardápio"></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="label">Peça em casa · Getúlio Vargas</p>
+    <h1>Monte seu pedido, <em>a gente leva.</em></h1>
+    <p>Escolha os pratos, diga se vem buscar ou se entregamos, e o pedido sai pronto no WhatsApp da casa.</p>
+    <p class="status" id="status"></p>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <div class="layout">
+    <div id="menu"></div>
+
+    <aside class="panel" id="panel" aria-label="Seu pedido">
+      <div class="panel-head"><h2>Seu pedido</h2><button class="panel-close" id="close" aria-label="Fechar">&times;</button></div>
+      <div class="panel-body">
+        <div id="lines"></div>
+        <div class="totals" id="totals" hidden></div>
+
+        <form id="checkout" novalidate hidden>
+          <fieldset>
+            <legend class="label">Como você quer receber</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="mode" value="delivery" checked><span>Entrega<small id="feeLabel"></small></span></label>
+              <label class="choice"><input type="radio" name="mode" value="pickup"><span>Retirar no balcão<small>Sem taxa</small></span></label>
+            </div>
+
+            <div id="deliveryFields">
+              <div class="geo" id="geo">
+                <p id="geoText">Entregamos somente em Getúlio Vargas. Confirme sua localização para liberar a entrega.</p>
+                <button type="button" class="btn btn-line" id="geoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Usar minha localização</button>
+                <label class="check" id="manualWrap" hidden><input type="checkbox" id="manual"><span>Não consegui compartilhar a localização. Confirmo que o endereço é em Getúlio Vargas.</span></label>
+              </div>
+              <div class="grid2">
+                <label class="field">Rua<input name="street" autocomplete="address-line1" placeholder="Ex.: Av. Severiano de Almeida"></label>
+                <label class="field">Número<input name="number" inputmode="numeric" placeholder="229"></label>
+              </div>
+              <label class="field">Bairro<input name="district" placeholder="Ex.: Centro" list="districts"></label>
+              <datalist id="districts"></datalist>
+              <label class="field">Complemento ou ponto de referência<input name="reference" placeholder="Apto, bloco, perto de..."></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="label">Pagamento na entrega</legend>
+            <div class="choices three">
+              <label class="choice"><input type="radio" name="pay" value="pix" checked><span>Pix</span></label>
+              <label class="choice"><input type="radio" name="pay" value="card"><span>Cartão</span></label>
+              <label class="choice"><input type="radio" name="pay" value="cash"><span>Dinheiro</span></label>
+            </div>
+            <div id="cardFields" hidden>
+              <div class="choices" style="margin-top:10px">
+                <label class="choice"><input type="radio" name="card" value="crédito" checked><span>Crédito</span></label>
+                <label class="choice"><input type="radio" name="card" value="débito"><span>Débito</span></label>
+              </div>
+              <p class="hint" id="cardHint"></p>
+            </div>
+            <div id="cashFields" hidden>
+              <label class="field">Troco para quanto?<input name="change" inputmode="decimal" placeholder="Ex.: 100"></label>
+              <label class="check"><input type="checkbox" id="noChange"><span>Não preciso de troco</span></label>
+            </div>
+            <p class="hint" id="pixHint"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend class="label">Seus dados</legend>
+            <label class="field">Nome<input name="name" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+            <label class="field">Observação geral (opcional)<input name="notes" placeholder="Ex.: interfone não funciona"></label>
+          </fieldset>
+
+          <ul class="errors" id="errors" aria-live="polite"></ul>
+          <button class="btn btn-gold send" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Enviar pedido pelo WhatsApp</button>
+          <p class="note">O pedido é confirmado pela casa no WhatsApp, com o tempo de entrega.</p>
+        </form>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="shade" id="shade"></div>
+<div class="bar"><button class="btn btn-gold" id="barBtn" hidden><span id="barCount"></span><span id="barTotal"></span></button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer><div class="wrap">
+  <p>La Bodega · Av. Severiano de Almeida, 229, Centro, Getúlio Vargas, RS</p>
+  <p id="sampleNote"></p>
+</div></footer>
+
+<script>
+// Store settings. Values marked "placeholder" must be confirmed with the restaurant.
+window.STORE = {
+  whatsapp: '5554996296307',
+  deliveryFee: 7,          // placeholder
+  minOrder: 30,            // placeholder, applies to delivery only
+  center: { lat: -27.8911, lng: -52.2275 }, // Getúlio Vargas, RS (city centre)
+  radiusKm: 8,             // delivery area around the centre
+  pixKey: '',              // placeholder: fill in to show the key at checkout
+  sampleMenu: true,        // shows the "sample menu" notice in the footer
+  // Delivery hours by weekday (0 = Sunday), in America/Sao_Paulo time.
+  hours: { 0: [], 1: [['18:30', '23:00']], 2: [['18:30', '23:00']], 3: [['18:30', '23:00']], 4: [['18:30', '23:00']], 5: [['18:30', '24:00']], 6: [['18:30', '24:00']] },
+  districts: ['Centro', 'São Cristóvão', 'São Pedro', 'Santa Catarina', 'Navegantes', 'Bela Vista', 'Industrial', 'Vila Nova'],
+  menu: [
+    { id: 'lanches', name: 'Lanches', info: 'Pão da casa, servidos com batata palha.', items: [
+      { id: 'x-salada', name: 'X-Salada', desc: 'Hambúrguer bovino, queijo, alface, tomate e maionese da casa.', price: 28 },
+      { id: 'x-bacon', name: 'X-Bacon', desc: 'Hambúrguer bovino, queijo, bacon crocante, alface e tomate.', price: 32 },
+      { id: 'x-tudo', name: 'X-Tudo', desc: 'Hambúrguer, frango, bacon, calabresa, ovo, queijo, presunto e salada.', price: 42 },
+      { id: 'x-frango', name: 'X-Frango', desc: 'Peito de frango grelhado, queijo, milho, alface e tomate.', price: 30 },
+      { id: 'cachorro-quente', name: 'Cachorro-quente', desc: 'Duas salsichas, molho, milho, ervilha, queijo ralado e batata palha.', price: 22 }
+    ]},
+    { id: 'pizzas', name: 'Pizzas', info: 'Grande, 8 fatias.', items: [
+      { id: 'pz-calabresa', name: 'Calabresa', desc: 'Molho, muçarela, calabresa e cebola.', price: 65, img: '../img/pizza.jpg' },
+      { id: 'pz-frango', name: 'Frango com catupiry', desc: 'Molho, muçarela, frango desfiado e catupiry.', price: 69, img: '../img/pizza2.jpg' },
+      { id: 'pz-chocolate', name: 'Chocolate com morango', desc: 'Pizza doce com chocolate ao leite e morangos.', price: 72 }
+    ]},
+    { id: 'porcoes', name: 'Porções', info: 'Para dividir.', items: [
+      { id: 'fritas', name: 'Batata frita', desc: 'Porção de 500 g, com maionese da casa.', price: 32, img: '../img/fritas.jpg' },
+      { id: 'sushi-combo', name: 'Combo de sushi', desc: '20 peças variadas de salmão.', price: 75, img: '../img/sushi-prato.jpg' }
+    ]},
+    { id: 'bebidas', name: 'Bebidas', info: '', items: [
+      { id: 'refri-lata', name: 'Refrigerante lata', desc: '350 ml.', price: 7 },
+      { id: 'refri-2l', name: 'Refrigerante 2 litros', desc: 'Coca-Cola, Guaraná ou Sprite.', price: 16 },
+      { id: 'suco', name: 'Suco natural', desc: '500 ml. Laranja ou limão.', price: 12 }
+    ]}
+  ]
+};
+</script>
+<script>
+{
+const S = window.STORE;
+const $ = (id) => document.getElementById(id);
+const money = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const itemsById = new Map(S.menu.flatMap((c) => c.items.map((i) => [i.id, i])));
+const STORAGE_KEY = 'labodega-cart-v1';
+
+// ---- cart state (persisted per browser when storage is available) ----
+let cart = [];
+try { cart = (JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).filter((l) => itemsById.has(l.id) && l.qty > 0); } catch (_) { cart = []; }
+const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (_) {} };
+const qtyOf = (id) => cart.reduce((n, l) => n + (l.id === id ? l.qty : 0), 0);
+const setQty = (id, delta) => {
+  const line = cart.find((l) => l.id === id);
+  if (line) line.qty += delta; else if (delta > 0) cart.push({ id, qty: delta, note: '' });
+  cart = cart.filter((l) => l.qty > 0);
+  save(); render();
+};
+
+// ---- opening hours ----
+const nowSP = () => {
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const v = (t) => (p.find((x) => x.type === t) || {}).value;
+  return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(v('weekday')), min: +v('hour') * 60 + +v('minute') };
+};
+const toMin = (h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+const fmtH = (h) => { if (h === '24:00') return 'meia-noite'; const [a, b] = h.split(':'); return +a + 'h' + (b === '00' ? '' : b); };
+const openState = () => {
+  const { day, min } = nowSP();
+  const slot = (S.hours[day] || []).find((s) => min >= toMin(s[0]) && min < toMin(s[1]));
+  if (slot) return { open: true, text: 'Aberto para pedidos até ' + (slot[1] === '24:00' ? 'a ' : 'as ') + fmtH(slot[1]) };
+  const names = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  for (let i = 0; i < 8; i++) {
+    const d = (day + i) % 7;
+    const next = (S.hours[d] || []).find((s) => i > 0 || toMin(s[0]) > min);
+    if (next) return { open: false, text: 'Fechado agora. Pedidos a partir de ' + (i === 0 ? 'hoje' : i === 1 ? 'amanhã' : names[d]) + ', ' + fmtH(next[0]) };
+  }
+  return { open: false, text: 'Fechado agora' };
+};
+const state = openState();
+$('status').textContent = state.text;
+$('status').classList.toggle('open', state.open);
+$('facts').innerHTML = '<span>Taxa de entrega <b>' + money(S.deliveryFee) + '</b></span><span>Pedido mínimo para entrega <b>' + money(S.minOrder) + '</b></span><span>Retirada <b>sem taxa</b></span>';
+$('feeLabel').textContent = '+ ' + money(S.deliveryFee);
+$('districts').innerHTML = S.districts.map((d) => '<option value="' + esc(d) + '">').join('');
+if (S.sampleMenu) $('sampleNote').textContent = 'Cardápio e preços de exemplo.';
+
+// ---- menu ----
+$('cats').innerHTML = S.menu.map((c, i) => '<a href="#cat-' + c.id + '"' + (i === 0 ? ' class="on"' : '') + '>' + esc(c.name) + '</a>').join('');
+$('menu').innerHTML = S.menu.map((c) =>
+  '<section class="cat" id="cat-' + c.id + '"><h2>' + esc(c.name) + '</h2>' + (c.info ? '<p>' + esc(c.info) + '</p>' : '') +
+  '<div class="items">' + c.items.map((i) =>
+    '<article class="item">' + (i.img ? '<img src="' + esc(i.img) + '" alt="" loading="lazy">' : '') +
+    '<div class="body"><h3>' + esc(i.name) + '</h3><p>' + esc(i.desc) + '</p>' +
+    '<div class="row"><span class="price">' + money(i.price) + '</span><span data-ctl="' + i.id + '"></span></div></div></article>'
+  ).join('') + '</div></section>'
+).join('');
+
+const catLinks = [...$('cats').children];
+const spy = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  catLinks.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  const on = catLinks.find((a) => a.hash === '#' + e.target.id);
+  if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}), { rootMargin: '-140px 0px -60% 0px' });
+document.querySelectorAll('.cat').forEach((s) => spy.observe(s));
+
+const ctlHtml = (id) => {
+  const q = qtyOf(id);
+  return q ? '<span class="qty"><button type="button" data-dec="' + id + '" aria-label="Remover um">−</button><span>' + q + '</span><button type="button" data-inc="' + id + '" aria-label="Adicionar mais um">+</button></span>'
+    : '<button type="button" class="add" data-inc="' + id + '" aria-label="Adicionar ' + esc(itemsById.get(id).name) + '">+</button>';
+};
+
+// ---- totals ----
+const form = $('checkout');
+const mode = () => form.mode.value;
+const subtotal = () => cart.reduce((s, l) => s + itemsById.get(l.id).price * l.qty, 0);
+const fee = () => (mode() === 'delivery' ? S.deliveryFee : 0);
+const total = () => subtotal() + fee();
+const count = () => cart.reduce((n, l) => n + l.qty, 0);
+
+function render() {
+  document.querySelectorAll('[data-ctl]').forEach((el) => { el.innerHTML = ctlHtml(el.dataset.ctl); });
+  const has = cart.length > 0;
+  $('lines').innerHTML = has ? cart.map((l) => {
+    const it = itemsById.get(l.id);
+    return '<div class="line"><div class="line-top"><div><div class="line-name">' + esc(it.name) + '</div><div class="line-sub">' + money(it.price * l.qty) + '</div></div>' + ctlHtml(l.id) + '</div>' +
+      '<input data-note="' + l.id + '" value="' + esc(l.note) + '" placeholder="Observação: sem cebola, bem passado..." maxlength="120" aria-label="Observação para ' + esc(it.name) + '"></div>';
+  }).join('') : '<p class="empty">Seu carrinho está vazio.<br>Toque em + para adicionar um prato.</p>';
+  $('totals').hidden = !has;
+  form.hidden = !has;
+  if (has) {
+    const below = mode() === 'delivery' && subtotal() < S.minOrder;
+    $('totals').innerHTML = '<div><span>Subtotal</span><span>' + money(subtotal()) + '</span></div>' +
+      (mode() === 'delivery' ? '<div><span>Taxa de entrega</span><span>' + money(S.deliveryFee) + '</span></div>' : '<div><span>Retirada no balcão</span><span>Grátis</span></div>') +
+      '<div class="grand"><span>Total</span><span>' + money(total()) + '</span></div>' +
+      (below ? '<div class="min">Faltam ' + money(S.minOrder - subtotal()) + ' para o pedido mínimo de entrega.</div>' : '');
+  }
+  $('barBtn').hidden = !has;
+  $('barCount').textContent = 'Ver pedido (' + count() + ')';
+  $('barTotal').textContent = money(total());
+  updatePayment();
+}
+
+document.addEventListener('click', (e) => {
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if (inc) { const first = !qtyOf(inc.dataset.inc); setQty(inc.dataset.inc, 1); if (first) toast(itemsById.get(inc.dataset.inc).name + ' no pedido'); }
+  if (dec) setQty(dec.dataset.dec, -1);
+});
+$('lines').addEventListener('input', (e) => {
+  const l = cart.find((x) => x.id === e.target.dataset.note);
+  if (l) { l.note = e.target.value; save(); }
+});
+
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1600); }
+
+// ---- mobile sheet ----
+const openSheet = (on) => { $('panel').classList.toggle('open', on); $('shade').classList.toggle('open', on); document.body.style.overflow = on ? 'hidden' : ''; };
+$('barBtn').onclick = () => openSheet(true);
+$('close').onclick = () => openSheet(false);
+$('shade').onclick = () => openSheet(false);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') openSheet(false); });
+
+// ---- delivery area check (browser geolocation, no external API) ----
+let geo = { status: 'unknown', lat: null, lng: null, km: null };
+const distanceKm = (a, b) => {
+  const r = (d) => (d * Math.PI) / 180, R = 6371;
+  const dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+const setGeo = (cls, text, showManual) => {
+  $('geo').className = 'geo' + (cls ? ' ' + cls : '');
+  $('geoText').textContent = text;
+  $('manualWrap').hidden = !showManual;
+};
+$('geoBtn').onclick = () => {
+  if (!('geolocation' in navigator)) { geo.status = 'error'; setGeo('', 'Seu navegador não permite compartilhar a localização.', true); return; }
+  $('geoBtn').disabled = true;
+  setGeo('', 'Buscando sua localização...', false);
+  navigator.geolocation.getCurrentPosition((pos) => {
+    $('geoBtn').disabled = false;
+    geo = { status: 'checked', lat: pos.coords.latitude, lng: pos.coords.longitude, km: 0 };
+    geo.km = distanceKm(S.center, geo);
+    if (geo.km <= S.radiusKm) { geo.status = 'inside'; setGeo('ok', 'Localização confirmada em Getúlio Vargas. Ela vai junto no pedido para o motoboy.', false); $('geoBtn').hidden = true; }
+    else { geo.status = 'outside'; setGeo('out', 'Você está a ' + geo.km.toFixed(0) + ' km do centro de Getúlio Vargas, fora da área de entrega. Você pode retirar no balcão.', false); }
+  }, (err) => {
+    $('geoBtn').disabled = false;
+    geo.status = 'error';
+    setGeo('', err.code === 1 ? 'Você não permitiu o acesso à localização. Tente de novo ou confirme abaixo.' : 'Não foi possível pegar sua localização agora.', true);
+  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+};
+
+// ---- form behaviour ----
+function updatePayment() {
+  const pay = form.pay.value, pickup = mode() === 'pickup';
+  $('deliveryFields').hidden = pickup;
+  $('cardFields').hidden = pay !== 'card';
+  $('cashFields').hidden = pay !== 'cash';
+  form.change.disabled = $('noChange').checked;
+  $('cardHint').textContent = pickup ? 'Pagamento no balcão.' : 'O motoboy leva a maquininha.';
+  $('pixHint').textContent = pay === 'pix' ? (S.pixKey ? 'Chave Pix: ' + S.pixKey + '. Envie o comprovante no WhatsApp.' : 'A chave Pix vem na confirmação do pedido pelo WhatsApp.') : '';
+  $('pixHint').hidden = pay !== 'pix';
+  document.querySelector('#checkout fieldset:nth-of-type(2) legend').textContent = pickup ? 'Pagamento na retirada' : 'Pagamento na entrega';
+}
+form.addEventListener('change', render);
+const parseMoney = (s) => { const v = parseFloat(String(s).replace(/[^\d,.]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+
+function validate() {
+  const errs = [];
+  const delivery = mode() === 'delivery';
+  if (!form.name.value.trim()) errs.push('Coloque seu nome.');
+  if (delivery) {
+    if (subtotal() < S.minOrder) errs.push('O pedido mínimo para entrega é ' + money(S.minOrder) + '.');
+    if (geo.status === 'outside') errs.push('Seu endereço está fora da área de entrega. Escolha retirar no balcão.');
+    else if (geo.status !== 'inside' && !$('manual').checked) errs.push('Confirme sua localização em Getúlio Vargas.');
+    if (!form.street.value.trim() || !form.number.value.trim()) errs.push('Informe a rua e o número.');
+    if (!form.district.value.trim()) errs.push('Informe o bairro.');
+  }
+  if (form.pay.value === 'cash' && !$('noChange').checked) {
+    const c = parseMoney(form.change.value);
+    if (c === null) errs.push('Diga para quanto precisa de troco, ou marque que não precisa.');
+    else if (c < total()) errs.push('O troco precisa ser para um valor acima do total de ' + money(total()) + '.');
+  }
+  $('errors').innerHTML = errs.map((e) => '<li>' + esc(e) + '</li>').join('');
+  return errs.length === 0;
+}
+
+function message() {
+  const delivery = mode() === 'delivery';
+  const L = ['*Novo pedido · Delivery La Bodega*', '', '*Cliente:* ' + form.name.value.trim(), ''];
+  L.push('*Itens*');
+  cart.forEach((l) => {
+    const it = itemsById.get(l.id);
+    L.push(l.qty + 'x ' + it.name + ' · ' + money(it.price * l.qty));
+    if (l.note.trim()) L.push('   Obs.: ' + l.note.trim());
+  });
+  L.push('', 'Subtotal: ' + money(subtotal()));
+  if (delivery) L.push('Taxa de entrega: ' + money(S.deliveryFee));
+  L.push('*Total: ' + money(total()) + '*', '');
+  if (delivery) {
+    L.push('*Entrega*');
+    L.push(form.street.value.trim() + ', ' + form.number.value.trim() + ' · ' + form.district.value.trim());
+    if (form.reference.value.trim()) L.push('Ref.: ' + form.reference.value.trim());
+    if (geo.status === 'inside') L.push('Localização (confirmada em Getúlio Vargas): https://maps.google.com/?q=' + geo.lat.toFixed(6) + ',' + geo.lng.toFixed(6));
+    else L.push('Localização não compartilhada; cliente confirmou que é em Getúlio Vargas.');
+  } else {
+    L.push('*Retirada no balcão*');
+  }
+  L.push('');
+  const pay = form.pay.value;
+  if (pay === 'pix') L.push('*Pagamento:* Pix');
+  if (pay === 'card') L.push('*Pagamento:* Cartão de ' + form.card.value + (delivery ? ' · levar maquininha' : ''));
+  if (pay === 'cash') {
+    if ($('noChange').checked) L.push('*Pagamento:* Dinheiro · sem troco');
+    else { const c = parseMoney(form.change.value); L.push('*Pagamento:* Dinheiro · troco para ' + money(c) + (delivery ? ' (levar ' + money(c - total()) + ' de troco)' : '')); }
+  }
+  if (form.notes.value.trim()) L.push('', '*Obs.:* ' + form.notes.value.trim());
+  if (!state.open) L.push('', '_Pedido enviado fora do horário de atendimento._');
+  return L.join('\n');
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!validate()) { $('errors').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  window.open('https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(message()), '_blank', 'noopener');
+});
+
+render();
+}
+</script>
+</body>
+</html>
