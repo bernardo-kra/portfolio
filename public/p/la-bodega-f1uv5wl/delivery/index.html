@@ -87,6 +87,12 @@ h1,h2,h3{font-family:var(--serif);color:var(--cream);font-weight:600;margin:0}
 .panel-head h2{font-size:26px}
 .panel-close{display:none;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--cream);padding:4px 8px}
 .panel-body{overflow:auto;padding:4px 20px 20px;overscroll-behavior:contain}
+/* Thin on-brand scrollbar for the order panel (Firefox + WebKit/Blink). */
+.panel-body{scrollbar-width:thin;scrollbar-color:rgba(214,168,92,.55) transparent;scrollbar-gutter:stable}
+.panel-body::-webkit-scrollbar{width:8px}
+.panel-body::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+.panel-body::-webkit-scrollbar-thumb{background:rgba(214,168,92,.45);border-radius:999px;border:2px solid var(--bg2)}
+.panel-body::-webkit-scrollbar-thumb:hover{background:var(--gold)}
 .empty{padding:30px 0;text-align:center;color:var(--muted)}
 .sent{padding:18px 0 6px}
 .sent-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(127,212,138,.14);color:var(--ok);font-size:13px;font-weight:600}
@@ -135,6 +141,7 @@ legend{padding:0;margin-bottom:12px}
 .geo-help ol{margin:6px 0 0;padding-left:18px}
 .geo-help li{margin-top:3px}
 .send:disabled{opacity:.45;cursor:not-allowed}
+.btn[hidden]{display:none}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;color:var(--text);cursor:pointer}
 .check input{margin-top:3px;accent-color:var(--gold);width:18px;height:18px;flex:none}
 .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
@@ -224,7 +231,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;fo
           </fieldset>
 
           <fieldset>
-            <legend class="label">Pagamento na entrega</legend>
+            <legend class="label" id="payLegend">Pagamento na entrega</legend>
             <div class="choices three">
               <label class="choice"><input type="radio" name="pay" value="pix" checked><span>Pix</span></label>
               <label class="choice"><input type="radio" name="pay" value="card"><span>Cartão</span></label>
@@ -588,7 +595,7 @@ function updatePayment() {
   $('cardHint').textContent = pickup ? 'Pagamento no balcão.' : 'O motoboy leva a maquininha.';
   $('pixHint').textContent = pay === 'pix' ? (S.pixKey ? 'Chave Pix: ' + S.pixKey + '. Envie o comprovante no WhatsApp.' : 'A chave Pix vem na confirmação do pedido pelo WhatsApp.') : '';
   $('pixHint').hidden = pay !== 'pix';
-  document.querySelector('#checkout fieldset:nth-of-type(2) legend').textContent = pickup ? 'Pagamento na retirada' : 'Pagamento na entrega';
+  $('payLegend').textContent = pickup ? 'Pagamento na retirada' : 'Pagamento na entrega';
 }
 form.addEventListener('change', render);
 const parseMoney = (s) => { const v = parseFloat(String(s).replace(/[^\d,.]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
