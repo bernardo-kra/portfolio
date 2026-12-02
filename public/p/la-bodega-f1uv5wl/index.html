@@ -51,6 +51,7 @@ h2 em,h1 em{font-style:italic;color:var(--ouro2);font-weight:500}
 .topo nav a:hover{color:var(--ouro2)}
 .topo nav a.bt-ouro{color:#1b1208}
 .topo .bt{padding:11px 20px;font-size:14px}
+.topo .bt-deliv-topo{display:none}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
@@ -239,12 +240,16 @@ footer p{margin:6px 0}
 .passos li::before{content:counter(p);width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--ouro);color:var(--ouro2);display:grid;place-items:center;font:600 18px/1 var(--serif)}
 form.res{display:grid;grid-template-columns:1fr 1fr;gap:18px;border:1px solid var(--linha);border-radius:8px;padding:clamp(24px,4vw,42px);background:var(--bg2)}
 form.res .full{grid-column:1/-1}
+.reserva .miolo>*,form.res>*,form.res label{min-width:0}
+form.res input,form.res select{min-width:0;max-width:100%}
 form.res label{display:grid;gap:8px;font:600 11px/1 var(--caps);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
 form.res input,form.res select{font:400 16px/1.2 var(--sans);color:var(--creme);background:var(--bg);border:1px solid rgba(226,190,128,.25);border-radius:6px;padding:14px 14px;width:100%;color-scheme:dark}
 form.res input:focus,form.res select:focus{outline:none;border-color:var(--ouro2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:block;cursor:pointer}
-.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{position:relative}
+/* Hidden radios must not keep the 100% width of form inputs: absolutely positioned, they widened the page on phones. */
+form.res .chips input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;left:0;top:0}
 .chips span{display:block;padding:11px 16px;border-radius:999px;border:1px solid rgba(226,190,128,.25);font:500 14px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--txt);transition:all .2s}
 .chips input:checked+span{background:var(--ouro);border-color:var(--ouro);color:#1b1208;font-weight:600}
 .chips input:focus-visible+span{outline:2px solid var(--ouro2);outline-offset:2px}
@@ -262,8 +267,7 @@ form.res .bt{justify-content:center;border:0;width:100%}
 .faq details p{margin:0 0 24px;max-width:620px}
 
 /* barra fixa mobile */
-.barra-mob{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,10,8,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .4s}
-.barra-mob.on{transform:none}
+.barra-mob{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,10,8,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linha)}
 .barra-mob .bt{flex:1;justify-content:center;padding:15px 10px}
 
 /* movimento */
@@ -285,7 +289,7 @@ form.res .bt{justify-content:center;border:0;width:100%}
   .topo .miolo{height:64px}
   .slides{inset:0;width:auto;border-radius:0;box-shadow:none}.moldura{display:none}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 10%,rgba(12,10,8,.8) 48%,rgba(12,10,8,.3) 100%)}
-  .hero .miolo{padding:110px 0 64px}
+  .hero .miolo{padding:110px 0 110px}
   .hero .lead{font-size:17px}
   .pontos{display:none}
   .casa .miolo,.almoco .miolo,.rod-topo,.lista,.visita .miolo{grid-template-columns:1fr}
@@ -313,6 +317,15 @@ form.res .bt{justify-content:center;border:0;width:100%}
   .seta{width:44px;height:44px}
   .luz{padding:50px 8px}
   .topo .bt{display:none}
+  .topo .bt.bt-deliv-topo{display:inline-flex;padding:10px 16px;font-size:14px}
+  /* Mobile scroll smoothness: blur layers over moving content and
+     transform-based reveals make iOS/Android repaint and flicker. */
+  .topo,.topo.solido{background:rgba(12,10,8,.96);backdrop-filter:none;-webkit-backdrop-filter:none;transition:none;border-color:var(--linha)}
+  .barra-mob{background:rgba(12,10,8,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .rv{transform:none;transition:opacity .6s ease}
+  .slides img{transform:none;transition:opacity 1.2s ease}
+  .slides img.on{animation:none}
+  .mosaico figure:hover img,.galeria figure:hover img,.vitrine a:hover img{transform:none}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"La Bodega","description":"Restaurante, pizzaria e drinks. Rodízio de carnes, pizzas e sushi de quarta a sábado e almoço de segunda a sábado.","servesCuisine":["Pizza","Sushi","Churrasco","Buffet"],"telephone":"+55 54 99629-6307","address":{"@type":"PostalAddress","streetAddress":"Av. Severiano de Almeida, 229","addressLocality":"Getúlio Vargas","addressRegion":"RS","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"11:30","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"18:30","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:30","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"18:30","closes":"23:59"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"1041"},"sameAs":["https://instagram.com/labodegagv"]}</script>
@@ -329,6 +342,7 @@ form.res .bt{justify-content:center;border:0;width:100%}
     <a href="#visita">Visite</a>
     <a href="#delivery">Delivery</a>
     <a class="bt bt-ouro" href="#reservar">Reservar mesa</a>
+    <a class="bt bt-ouro bt-deliv-topo" href="delivery/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Delivery</a>
   </nav>
 </div></header>
 
@@ -346,8 +360,8 @@ form.res .bt{justify-content:center;border:0;width:100%}
     <h1 class="ent">Carnes, pizzas e sushi <em>na mesma noite.</em></h1>
     <p class="lead ent">Rodízio completo de quarta a sábado e almoço de segunda a sábado, no centro de Getúlio Vargas. Há mais de 13 anos.</p>
     <div class="acoes ent">
-      <a class="bt bt-ouro" data-wa><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Reservar pelo WhatsApp</a>
-      <a class="bt bt-lin" href="delivery/">Pedir delivery</a>
+      <a class="bt bt-ouro" href="delivery/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Pedir delivery</a>
+      <a class="bt bt-lin" data-wa><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Reservar pelo WhatsApp</a>
     </div>
     <p class="status ent" data-status></p>
     <p class="hoje-linha ent" id="hoje"></p>
@@ -565,7 +579,7 @@ form.res .bt{justify-content:center;border:0;width:100%}
   <p>La Bodega · Restaurante, Pizzaria e Drinks · Av. Severiano de Almeida, 229, Getúlio Vargas, RS</p>
   <p>Prévia de site feita para o La Bodega com fotos e dados públicos do Instagram e do Google.</p>
 </div></footer>
-<div class="barra-mob" id="barraMob"><a class="bt bt-lin" href="delivery/">Delivery</a><a class="bt bt-ouro" href="#reservar">Reservar mesa</a></div>
+<div class="barra-mob" id="barraMob"><a class="bt bt-ouro" href="delivery/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Pedir delivery</a><a class="bt bt-lin" href="#reservar">Reservar mesa</a></div>
 
 <script>window.SITE={wa:'5554996296307',msg:'Olá! Vi o site e gostaria de reservar uma mesa.',
 mapa:'https://www.google.com/maps/place/?q=place_id:ChIJWdX4P4Pi4pQROktIuhbaeiA',
@@ -684,7 +698,6 @@ f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;
  open('https://wa.me/'+window.SITE.wa+'?text='+encodeURIComponent(msg),'_blank','noopener')});
 }
 // barra mobile
-{const b=document.getElementById('barraMob');const f=()=>b.classList.toggle('on',scrollY>innerHeight*.8);f();addEventListener('scroll',f,{passive:true})}
 
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{sl[i].classList.remove('on');pt[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on');pt[i].classList.add('on')},6500);
 }
