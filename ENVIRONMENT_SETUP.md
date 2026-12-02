@@ -55,9 +55,9 @@ O `FIREBASE_PRIVATE_KEY` pode conter quebras de linha escapadas como `\n`. As de
 ## Login Google
 
 Crie um cliente OAuth de tipo **Aplicativo da Web** no Google Cloud / Google Auth
-Platform. Configure as origens JavaScript autorizadas: `https://bernardo-kra.github.io`
+Platform. Configure as origens JavaScript autorizadas: `https://bernardokra.com.br`, `https://www.bernardokra.com.br`
 e `http://localhost:5173` para desenvolvimento. Cadastre a URL da política:
-`https://bernardo-kra.github.io/privacy`. Configure audiência/testadores e a tela
+`https://bernardokra.com.br/privacy`. Configure audiência/testadores e a tela
 de consentimento conforme o status do aplicativo no Google.
 
 Use o mesmo identificador público em `VITE_GOOGLE_CLIENT_ID` (frontend, durante

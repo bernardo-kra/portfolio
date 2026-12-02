@@ -13,6 +13,9 @@ const corsOptions = {
       ...(process.env.NODE_ENV !== 'production'
         ? ['http://localhost:5173', 'http://localhost:3000']
         : []),
+      'https://bernardokra.com.br',
+      'https://www.bernardokra.com.br',
+      // Endereço antigo: o GitHub redireciona para o domínio próprio.
       'https://bernardo-kra.github.io',
       ...(process.env.NODE_ENV !== 'production'
         ? ['http://localhost:5174']
