@@ -4,7 +4,7 @@ This file is the source of truth for the project's deployment.
 
 ## Main frontend
 
-The main site is published at the root of `https://bernardo-kra.github.io/`.
+The main site is published at the root of `https://bernardokra.com.br/` (custom domain, registered at registro.br). The old `https://bernardo-kra.github.io/` address redirects to it.
 
 - Source: the `main` branch of this repository.
 - Workflow: `.github/workflows/deploy-root.yml`.

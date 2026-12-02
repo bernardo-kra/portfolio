@@ -3,7 +3,7 @@
 // static HTML file per page, with its own title, description and readable
 // content, plus the sitemap). Keep it free of imports so both can use it.
 
-export const SITE_URL = 'https://bernardo-kra.github.io'
+export const SITE_URL = 'https://bernardokra.com.br'
 export const PERSON_NAME = 'Bernardo Kraczkowski'
 
 export interface SeoRoute {

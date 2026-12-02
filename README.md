@@ -70,7 +70,7 @@ Neon Bay (`/experimental3d`) is a three-stage steampunk espionage mission: corpo
 
 ## Deploy
 
-The main frontend is published at `https://bernardo-kra.github.io/`. The backend runs on Render and the frontend can also be built by Vercel. The full configuration is in [DEPLOYMENT.md](./DEPLOYMENT.md).
+The main frontend is published at `https://bernardokra.com.br/`. The backend runs on Render and the frontend can also be built by Vercel. The full configuration is in [DEPLOYMENT.md](./DEPLOYMENT.md).
 
 ## Conventions
 
