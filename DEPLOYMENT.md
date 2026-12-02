@@ -4,7 +4,7 @@ Este arquivo é a fonte de verdade para o deploy do projeto.
 
 ## Frontend principal
 
-O site principal é publicado na raiz de `https://bernardo-kra.github.io/`.
+O site principal é publicado na raiz de `https://bernardokra.com.br/` (domínio próprio, registrado no registro.br). O endereço antigo `https://bernardo-kra.github.io/` redireciona para ele.
 
 - Fonte: branch `main` deste repositório.
 - Workflow: `.github/workflows/deploy-root.yml`.

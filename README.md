@@ -69,7 +69,7 @@ O Neon Bay (`/experimental3d`) é uma missão de espionagem steampunk em três e
 
 ## Deploy
 
-O frontend principal é publicado em `https://bernardo-kra.github.io/`. O backend usa Render e o frontend também pode ser compilado pela Vercel. A configuração completa está em [DEPLOYMENT.md](./DEPLOYMENT.md).
+O frontend principal é publicado em `https://bernardokra.com.br/`. O backend usa Render e o frontend também pode ser compilado pela Vercel. A configuração completa está em [DEPLOYMENT.md](./DEPLOYMENT.md).
 
 ## Convenções
 

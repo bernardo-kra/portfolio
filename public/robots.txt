@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://bernardo-kra.github.io/sitemap.xml
+Sitemap: https://bernardokra.com.br/sitemap.xml
 
