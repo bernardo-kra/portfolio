@@ -99,7 +99,7 @@
   color: var(--l-muted);
 }
 
-/* Foco por contraste: o título fora da faixa central recua sem sumir. */
+/* Focus by contrast: titles outside the central band recede without disappearing. */
 .method__title {
   opacity: 0.42;
   transition: opacity 400ms ease;

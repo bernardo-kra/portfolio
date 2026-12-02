@@ -27,7 +27,7 @@ export const requireAdmin = async (
     req.user = user;
     next();
   } catch (error) {
-    logger.error('Erro na verificação de administrador:', error);
+    logger.error('Admin verification failed:', error);
     res.status(500).json({
       success: false,
       error: { message: 'Erro interno do servidor' },

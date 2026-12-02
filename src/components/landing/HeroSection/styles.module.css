@@ -46,7 +46,7 @@
   color: var(--l-ink);
 }
 
-/* Cada palavra sobe de dentro da própria máscara. */
+/* Each word rises from inside its own mask. */
 .hero__mask {
   display: inline-block;
   overflow: clip;
@@ -120,7 +120,7 @@
   text-decoration: none;
 }
 
-/* Sublinhado que se desenha da esquerda e recolhe pela direita. */
+/* Underline that draws in from the left and retracts to the right. */
 .hero__secondary::after {
   content: '';
   position: absolute;

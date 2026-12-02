@@ -77,7 +77,7 @@
   }
 }
 
-/* Campo editorial: linha de base que acende em laranja ao focar. */
+/* Editorial field: a baseline that lights up orange on focus. */
 .contact__field {
   position: relative;
   display: grid;

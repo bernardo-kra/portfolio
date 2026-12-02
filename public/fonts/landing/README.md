@@ -1,6 +1,6 @@
-# Fontes da landing (`/landing`)
+# Landing fonts (`/landing`)
 
-Servidas localmente apenas quando a rota `/landing` é carregada. Subconjunto latino em WOFF2, obtido da API oficial do Google Fonts.
+Served locally only when the `/landing` route is loaded. Latin subset in WOFF2, obtained from the official Google Fonts API.
 
-- `geist.woff2` (variável, 300–700) e `geist-mono.woff2`: Geist e Geist Mono, de The Geist Project Authors / Vercel. SIL Open Font License 1.1 em `geist-OFL.txt` e `geist-mono-OFL.txt`.
-- `instrument-serif.woff2` e `instrument-serif-italic.woff2`: Instrument Serif, de The Instrument Serif Project Authors. SIL Open Font License 1.1 em `instrument-serif-OFL.txt`.
+- `geist.woff2` (variable, 300–700) and `geist-mono.woff2`: Geist and Geist Mono, by The Geist Project Authors / Vercel. SIL Open Font License 1.1 in `geist-OFL.txt` and `geist-mono-OFL.txt`.
+- `instrument-serif.woff2` and `instrument-serif-italic.woff2`: Instrument Serif, by The Instrument Serif Project Authors. SIL Open Font License 1.1 in `instrument-serif-OFL.txt`.

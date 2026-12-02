@@ -1,8 +1,8 @@
-# Fontes do estudo Bastidores de uma interface
+# Fonts for the "Behind an interface" study
 
-As fontes são servidas localmente apenas quando a página `/learning` é carregada.
+The fonts are served locally only when the `/learning` page is loaded.
 
-- `display.ttf`: Luckiest Guy, de Brian J. Bonislawsky / Astigmatic. [Origem e atribuição](https://github.com/google/fonts/tree/main/apache/luckiestguy). Licença Apache 2.0 em `display-LICENSE.txt`.
-- `body.ttf`: Nunito, de Vernon Adams, Cyreal e Jacques Le Bailly. [Origem e atribuição](https://github.com/google/fonts/tree/main/ofl/nunito). SIL Open Font License em `body-LICENSE.txt`.
+- `display.ttf`: Luckiest Guy, by Brian J. Bonislawsky / Astigmatic. [Source and attribution](https://github.com/google/fonts/tree/main/apache/luckiestguy). Apache 2.0 license in `display-LICENSE.txt`.
+- `body.ttf`: Nunito, by Vernon Adams, Cyreal and Jacques Le Bailly. [Source and attribution](https://github.com/google/fonts/tree/main/ofl/nunito). SIL Open Font License in `body-LICENSE.txt`.
 
-Arquivos obtidos da API oficial do Google Fonts. Nenhum arquivo de imagem, logo ou personagem da referência visual foi incorporado.
+Files obtained from the official Google Fonts API. No image, logo or character file from the visual reference was included.

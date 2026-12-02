@@ -102,7 +102,7 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
-/* Focus states - removido outline para evitar tracejado */
+/* Focus states - outline removed to avoid a dashed border */
 .card--clickable:focus-visible {
   outline: none;
 }

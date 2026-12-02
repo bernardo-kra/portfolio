@@ -33,7 +33,7 @@
   }
 }
 
-/* Preenchimento que sobe da base; recolhe mais rápido do que entra. */
+/* Fill that rises from the bottom; retracts faster than it enters. */
 .work__link::before {
   content: '';
   position: absolute;
@@ -44,7 +44,7 @@
   transition: clip-path 260ms var(--ease-out);
 }
 
-/* Linhas grandes: pressão global de 0.97 ficaria exagerada aqui. */
+/* Large rows: the global 0.97 press scale would be exaggerated here. */
 .work__link:active {
   scale: 0.995;
 }

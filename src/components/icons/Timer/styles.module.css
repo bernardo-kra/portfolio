@@ -80,7 +80,7 @@
   transform: rotate(360deg);
 }
 
-/* Efeito de girar só o ponteiro */
+/* Spin effect on the hand only */
 .pointerRoll {
   transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
@@ -88,7 +88,7 @@
   transform: rotate(calc(var(--pointer-angle, 0deg) + 360deg));
 }
 
-/* Efeito de shake no relógio inteiro */
+/* Shake effect on the whole clock */
 .shakingClock {
   transition: transform 0.1s;
 }
@@ -132,7 +132,7 @@
   }
 }
 
-/* Efeito de bounce no relógio inteiro */
+/* Bounce effect on the whole clock */
 .clockBounce {
   transition: transform 0.3s;
 }
@@ -155,7 +155,7 @@
   }
 }
 
-/* Efeito de pulse no relógio inteiro */
+/* Pulse effect on the whole clock */
 .clockPulse {
   transition: transform 0.3s;
 }
@@ -172,7 +172,7 @@
   }
 }
 
-/* Efeito de wiggle só no ponteiro */
+/* Wiggle effect on the hand only */
 .pointerWiggle {
   transition: transform 0.2s;
 }

@@ -48,7 +48,7 @@ router.post(
         message: 'Visualização registrada',
       });
     } catch (error) {
-      logger.error('Erro ao registrar visualização:', error);
+      logger.error('Failed to record view:', error);
       res.status(500).json({
         success: false,
         error: { message: 'Erro ao registrar visualização' },
@@ -81,7 +81,7 @@ router.get('/stats', requireAdmin, async (req: Request, res: Response) => {
       },
     });
   } catch (error) {
-    logger.error('Erro ao buscar estatísticas:', error);
+    logger.error('Failed to fetch statistics:', error);
     res.status(500).json({
       success: false,
       error: { message: 'Erro ao buscar estatísticas' },

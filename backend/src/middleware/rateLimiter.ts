@@ -22,10 +22,10 @@ export const chatReadRateLimit = rateLimit({
   message: { success: false, error: { code: 'CHAT_READ_LIMIT' } },
 });
 
-// Rate limiter para envio de mensagens
+// Rate limiter for sending messages
 export const messageRateLimit = rateLimit({
-  windowMs: 1 * 60 * 1000, // 1 minuto
-  max: 10, // máximo 10 mensagens por minuto
+  windowMs: 1 * 60 * 1000, // 1 minute
+  max: 10, // at most 10 messages per minute
   message: {
     success: false,
     error: {
@@ -36,7 +36,7 @@ export const messageRateLimit = rateLimit({
   legacyHeaders: false,
   handler: (req: Request, res: Response) => {
     logger.warn(
-      `Rate limit excedido para IP: ${req.ip}, User: ${String(req.headers['x-user-email'])}`
+      `Rate limit exceeded for IP: ${req.ip}, User: ${String(req.headers['x-user-email'])}`
     );
     res.status(429).json({
       success: false,
@@ -47,10 +47,10 @@ export const messageRateLimit = rateLimit({
   },
 });
 
-// Rate limiter para carregamento de mensagens
+// Rate limiter for loading messages
 export const loadMessagesRateLimit = rateLimit({
-  windowMs: 1 * 60 * 1000, // 1 minuto
-  max: 30, // máximo 30 requisições por minuto
+  windowMs: 1 * 60 * 1000, // 1 minute
+  max: 30, // at most 30 requests per minute
   message: {
     success: false,
     error: { message: 'Muitas requisições. Tente novamente em 1 minuto.' },
@@ -59,7 +59,7 @@ export const loadMessagesRateLimit = rateLimit({
   legacyHeaders: false,
   handler: (req: Request, res: Response) => {
     logger.warn(
-      `Rate limit excedido para carregamento - IP: ${req.ip}, User: ${String(req.headers['x-user-email'])}`
+      `Rate limit exceeded for loading - IP: ${req.ip}, User: ${String(req.headers['x-user-email'])}`
     );
     res.status(429).json({
       success: false,
@@ -68,7 +68,7 @@ export const loadMessagesRateLimit = rateLimit({
   },
 });
 
-// Rate limiter para login/registro
+// Rate limiter for login/registration
 export const googleChallengeRateLimit = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 60,
@@ -78,8 +78,8 @@ export const googleChallengeRateLimit = rateLimit({
 });
 
 export const authRateLimit = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutos
-  max: 5, // máximo 5 tentativas por 15 minutos
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 5, // at most 5 attempts per 15 minutes
   message: {
     success: false,
     error: {
@@ -89,7 +89,7 @@ export const authRateLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req: Request, res: Response) => {
-    logger.warn(`Rate limit excedido para autenticação - IP: ${req.ip}`);
+    logger.warn(`Rate limit exceeded for authentication - IP: ${req.ip}`);
     res.status(429).json({
       success: false,
       error: {
@@ -99,9 +99,9 @@ export const authRateLimit = rateLimit({
   },
 });
 
-// Rate limiter geral para APIs
+// General API rate limiter
 export const generalRateLimit = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutos
+  windowMs: 15 * 60 * 1000, // 15 minutes
   max: 600, // accommodate chat polling alongside normal navigation
   message: {
     success: false,

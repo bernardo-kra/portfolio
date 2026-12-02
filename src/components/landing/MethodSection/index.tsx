@@ -20,7 +20,7 @@ const steps = [
   },
 ]
 
-/** O passo ativo é o que cruza a faixa central da tela. */
+/** The active step is the one crossing the central band of the screen. */
 function useActiveStep(count: number) {
   const refs = useRef<(HTMLLIElement | null)[]>([])
   const [active, setActive] = useState(0)

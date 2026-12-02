@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** Marca o elemento como visto na primeira vez que ele entra na tela. */
+/** Marks the element as seen the first time it enters the screen. */
 export function useSeenOnce<T extends HTMLElement>(
   rootMargin = '0px 0px -12% 0px'
 ) {
