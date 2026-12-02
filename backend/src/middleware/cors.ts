@@ -6,7 +6,7 @@ const corsOptions = {
     origin: string | undefined,
     callback: (err: Error | null, allow?: boolean) => void
   ) {
-    // Permitir requisições sem origin (ex: mobile apps, Postman)
+    // Allow requests without an origin (e.g. mobile apps, Postman)
     if (!origin) return callback(null, true);
 
     const allowedOrigins = [

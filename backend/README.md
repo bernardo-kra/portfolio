@@ -1,8 +1,8 @@
 # Portfolio Backend
 
-API Express em TypeScript para autenticação, chat, contato, analytics e dados do portfólio. Usuários, sessões e dados da aplicação são persistidos no Firestore.
+TypeScript Express API for authentication, chat, contact, analytics and portfolio data. Users, sessions and application data are persisted in Firestore.
 
-## Executar localmente
+## Run locally
 
 ```bash
 npm ci
@@ -10,42 +10,43 @@ copy env.example .env
 npm run dev
 ```
 
-Em shells Unix, use `cp env.example .env`. O servidor usa a porta `3001` por padrão.
+In Unix shells, use `cp env.example .env`. The server uses port `3001` by default.
 
 ## Scripts
 
-| Comando               | Finalidade                               |
-| --------------------- | ---------------------------------------- |
-| `npm run dev`         | Executa com reload via tsx               |
-| `npm run build`       | Compila TypeScript em `dist`             |
-| `npm start`           | Executa o build                          |
-| `npm run lint`        | Analisa `src`                            |
-| `npm run setup-admin` | Executa o assistente de criação do admin |
+| Command               | Purpose                            |
+| --------------------- | ---------------------------------- |
+| `npm run dev`         | Runs with reload via tsx           |
+| `npm run build`       | Compiles TypeScript into `dist`    |
+| `npm start`           | Runs the build                     |
+| `npm run lint`        | Lints `src`                        |
+| `npm run setup-admin` | Runs the admin creation wizard     |
 
-## Rotas
+## Routes
 
-Todas as rotas usam o prefixo `/api`.
+All routes use the `/api` prefix.
 
-- `/health`: status do serviço.
-- `/auth`: registro, login e dados de autenticação.
-- `/chat`: mensagens, respostas, leitura e estatísticas.
-  `GET /chat/notifications` retorna até 100 mensagens recebidas e não lidas,
-  limitadas à conta autenticada. `POST /chat/read/:email` aceita
-  `{ "messageIds": ["id"] }`: visitantes confirmam somente respostas recebidas
-  na própria conversa, e o proprietário confirma mensagens dos visitantes.
-  Consultar o histórico ou os avisos não confirma leitura. Avisos e recibos têm
-  limites separados por conta para não consumir a cota do histórico.
-- `/contact`: mensagens do formulário de contato.
-- `/analytics`: visualizações e estatísticas.
-- `/portfolio`: CRUD de projetos.
-- `/security`: logs e estatísticas restritos ao admin.
+- `/health`: service status.
+- `/auth`: registration, login and authentication data.
+- `/chat`: messages, replies, read receipts and statistics.
+  `GET /chat/notifications` returns up to 100 received, unread messages,
+  scoped to the authenticated account. `POST /chat/read/:email` accepts
+  `{ "messageIds": ["id"] }`: visitors can only confirm replies received in
+  their own conversation, and the owner confirms visitors' messages.
+  Fetching the history or the notifications does not mark anything as read.
+  Notifications and receipts have separate per-account limits so they do not
+  consume the history quota.
+- `/contact`: contact form messages.
+- `/analytics`: page views and statistics.
+- `/portfolio`: project CRUD.
+- `/security`: logs and statistics restricted to the admin.
 
-Consulte os arquivos em `src/routes` para os contratos atuais. Ainda não há uma especificação OpenAPI nem testes automatizados.
+See the files in `src/routes` for the current contracts. There is no OpenAPI specification or automated test suite yet.
 
-## Autenticação
+## Authentication
 
-As rotas protegidas esperam `Authorization: Bearer <token>`. Login e cadastro criam uma sessão com duração de sete dias; apenas o hash SHA-256 do token é persistido na coleção `sessions`. O header `x-user-email` é opcional e, quando enviado, precisa corresponder ao usuário da sessão.
+Protected routes expect `Authorization: Bearer <token>`. Login and registration create a session that lasts seven days; only the SHA-256 hash of the token is persisted in the `sessions` collection. The `x-user-email` header is optional and, when sent, must match the session user.
 
 ## Deploy
 
-O serviço atual usa Render. Configure o diretório raiz como `backend`, execute `npm ci && npm run build` e inicie com `npm start`. As variáveis necessárias estão em `env.example` e na documentação da raiz.
+The current service runs on Render. Set the root directory to `backend`, run `npm ci && npm run build` and start with `npm start`. The required variables are listed in `env.example` and in the root documentation.

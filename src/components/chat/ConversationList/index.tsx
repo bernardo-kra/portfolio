@@ -255,7 +255,7 @@ const ConversationList: React.FC<ConversationListProps> = ({
         setError(false)
       }
     } catch (error) {
-      logger.error('Erro ao carregar conversas:', error)
+      logger.error('Failed to load conversations:', error)
       if (alive.current) setError(true)
     } finally {
       inFlight.current = false

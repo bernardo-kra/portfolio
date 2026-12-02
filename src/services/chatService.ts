@@ -172,7 +172,7 @@ class ChatService {
       this.lastMessageTime = Date.now()
       return { success: true }
     } catch (error) {
-      logger.error('Erro ao enviar mensagem:', error)
+      logger.error('Failed to send message:', error)
       return { success: false, error: 'Erro ao enviar mensagem' }
     }
   }
@@ -263,7 +263,7 @@ class ChatService {
           this.toDate(first.lastMessageTime).getTime()
       )
     } catch (error) {
-      logger.error('Erro ao obter conversas:', error)
+      logger.error('Failed to get conversations:', error)
       throw error
     }
   }
@@ -309,7 +309,7 @@ class ChatService {
         isRead: Boolean(message.read),
       }))
     } catch (error) {
-      logger.error('Erro ao buscar mensagens:', error)
+      logger.error('Failed to fetch messages:', error)
       return null
     }
   }

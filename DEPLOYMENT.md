@@ -1,71 +1,71 @@
 # Deploy
 
-Este arquivo é a fonte de verdade para o deploy do projeto.
+This file is the source of truth for the project's deployment.
 
-## Frontend principal
+## Main frontend
 
-O site principal é publicado na raiz de `https://bernardo-kra.github.io/`.
+The main site is published at the root of `https://bernardo-kra.github.io/`.
 
-- Fonte: branch `main` deste repositório.
+- Source: the `main` branch of this repository.
 - Workflow: `.github/workflows/deploy-root.yml`.
-- Destino: repositório `bernardo-kra/bernardo-kra.github.io`.
-- Base do Vite: `/`.
-- Branch publicada: `gh-pages` no repositório de destino.
-- Secret necessário: `ACTIONS_DEPLOY_KEY`, contendo a chave SSH privada de deploy.
+- Target: the `bernardo-kra/bernardo-kra.github.io` repository.
+- Vite base: `/`.
+- Published branch: `gh-pages` in the target repository.
+- Required secret: `ACTIONS_DEPLOY_KEY`, holding the private SSH deploy key.
 
-Todo push em `main` executa `npm ci`, `npm run build` e publica `dist`. O arquivo `public/.nojekyll` impede o processamento por Jekyll.
+Every push to `main` runs `npm ci`, `npm run build` and publishes `dist`. The `public/.nojekyll` file prevents Jekyll processing.
 
-O workflow usa Node.js 22 LTS.
+The workflow uses Node.js 22 LTS.
 
-### Configuração da chave de deploy
+### Deploy key setup
 
-Crie um par de chaves exclusivo para o deploy, sem senha:
+Create a dedicated key pair for the deploy, without a passphrase:
 
 ```bash
 ssh-keygen -t ed25519 -C "portfolio-github-pages" -f ~/.ssh/portfolio_pages_deploy_key -N ""
 ```
 
-Configure as chaves nos repositórios:
+Configure the keys in the repositories:
 
-1. No repositório `bernardo-kra/bernardo-kra.github.io`, abra **Settings > Deploy keys**, adicione o conteúdo de `~/.ssh/portfolio_pages_deploy_key.pub` e habilite **Allow write access**.
-2. No repositório deste projeto, abra **Settings > Secrets and variables > Actions**, crie o secret `ACTIONS_DEPLOY_KEY` e cole o conteúdo completo de `~/.ssh/portfolio_pages_deploy_key`.
-3. No repositório de destino, configure o GitHub Pages para publicar a branch `gh-pages` a partir da raiz (`/`).
-4. Exclua os dois arquivos locais depois de cadastrar as chaves.
+1. In the `bernardo-kra/bernardo-kra.github.io` repository, open **Settings > Deploy keys**, add the contents of `~/.ssh/portfolio_pages_deploy_key.pub` and enable **Allow write access**.
+2. In this project's repository, open **Settings > Secrets and variables > Actions**, create the `ACTIONS_DEPLOY_KEY` secret and paste the full contents of `~/.ssh/portfolio_pages_deploy_key`.
+3. In the target repository, configure GitHub Pages to publish the `gh-pages` branch from the root (`/`).
+4. Delete both local files after registering the keys.
 
-A chave privada não deve ser adicionada ao Git. Para revogar o deploy, remova a deploy key do repositório de destino e o secret do repositório de origem.
+The private key must never be added to Git. To revoke the deploy, remove the deploy key from the target repository and the secret from the source repository.
 
-## Frontend na Vercel
+## Frontend on Vercel
 
-O `vercel.json` da raiz descreve um deploy Vite alternativo:
+The root `vercel.json` describes an alternative Vite deploy:
 
 - Build: `npm run build`
-- Saída: `dist`
+- Output: `dist`
 - Framework: Vite
 
-Como o site usa `base: '/'`, ele deve ser servido na raiz do domínio. Não configure o diretório `backend` para esse projeto Vercel.
+Since the site uses `base: '/'`, it must be served at the domain root. Do not configure the `backend` directory for this Vercel project.
 
-## Backend no Render
+## Backend on Render
 
-O backend de produção é referenciado pelo frontend como `https://portfolio-backed-ll6j.onrender.com`, configurado pela variável de repositório `VITE_BACKEND_URL`. A configuração está em `backend/render.yaml`.
+The frontend points to the production backend at `https://portfolio-backed-ll6j.onrender.com`, configured by the `VITE_BACKEND_URL` repository variable. The configuration lives in `backend/render.yaml`.
 
-O workflow aguarda até dez minutos por uma revisão Git no `/api/health`
-que contenha a última alteração do diretório `backend` antes de publicar o
-frontend. Alterações apenas no frontend não exigem um novo deploy da API.
-Render deve estar ligado à branch
-`main` com deploy automático habilitado. O campo público `revision` vem de
-`RENDER_GIT_COMMIT`, sem expor credenciais. Se o backend não atualizar, o
-workflow falha e mantém a publicação anterior do GitHub Pages.
+Before publishing the frontend, the workflow waits up to ten minutes for a Git
+revision on `/api/health` that contains the latest change to the `backend`
+directory. Frontend-only changes do not require a new API deploy. Render must be
+connected to the `main` branch with automatic deploys enabled. The public
+`revision` field comes from `RENDER_GIT_COMMIT`, without exposing credentials.
+If the backend does not update, the workflow fails and keeps the previous GitHub
+Pages publication.
 
-Ao criar o serviço no Render:
+When creating the service on Render:
 
 - Root Directory: `backend`
 - Build Command: `npm ci && npm run build`
 - Start Command: `npm start`
 - Health Check: `/api/health`
 
-Configure as credenciais Firebase listadas em [ENVIRONMENT_SETUP.md](./ENVIRONMENT_SETUP.md).
+Configure the Firebase credentials listed in [ENVIRONMENT_SETUP.md](./ENVIRONMENT_SETUP.md).
 
-## Validação antes do deploy
+## Validation before deploying
 
 ```bash
 npm ci
@@ -74,35 +74,35 @@ npm run build:full
 npm run preview
 ```
 
-Verifique a home e as rotas diretas. O arquivo `public/404.html` faz o fallback das rotas no GitHub Pages.
+Check the home page and the direct routes. The `public/404.html` file provides the route fallback on GitHub Pages.
 
-O build também gera `dist/portfolio/index.html` com o mesmo HTML da entrada
-principal. Isso permite servir a aplicação atual quando o host redireciona
-`/portfolio` para `/portfolio/`. Antes de iniciar o React, a entrada remove a
-barra final da URL com `history.replaceState`, preservando parâmetros e âncoras
-sem provocar outro redirecionamento HTTP.
+The build also generates `dist/portfolio/index.html` with the same HTML as the
+main entry. This lets the current app be served when the host redirects
+`/portfolio` to `/portfolio/`. Before React starts, the entry removes the
+trailing slash from the URL with `history.replaceState`, keeping query
+parameters and anchors without triggering another HTTP redirect.
 
-Se `/portfolio/` continuar entregando uma publicação antiga após o deploy,
-verifique se há um GitHub Pages de projeto ativo no repositório `portfolio`
-ocupando esse caminho. Nesse caso, desative essa publicação antiga e mantenha
-o site principal no repositório `bernardo-kra.github.io`.
+If `/portfolio/` still serves an old publication after the deploy, check whether
+a project GitHub Pages site is active in the `portfolio` repository and occupying
+that path. If so, disable that old publication and keep the main site in the
+`bernardo-kra.github.io` repository.
 
-## Observações
+## Notes
 
-- Não use `/portfolio/` como base enquanto o destino for o domínio raiz.
-- Não publique simultaneamente outro workflow no GitHub Pages deste repositório.
-- O diretório `api/` contém funções Vercel independentes do backend Express; ele deve ser revisado antes de qualquer unificação das APIs.
+- Do not use `/portfolio/` as the base while the target is the root domain.
+- Do not publish another GitHub Pages workflow from this repository at the same time.
+- The `api/` directory contains Vercel functions independent from the Express backend; review it before any API unification.
 
-## SEO e Google Search Console
+## SEO and Google Search Console
 
-As páginas indexáveis ficam em `src/seo/routes.ts` (título, descrição e texto
-de cada uma). No build, `build/seoPages.ts` grava um `index.html` por página
-(`/portfolio/`, `/pomodoro/` e as demais) com o próprio título, canonical e
-conteúdo legível sem JavaScript, e gera o `sitemap.xml`. Página nova que deve
-aparecer no Google: adicione-a nessa lista.
+Indexable pages live in `src/seo/routes.ts` (title, description and text for
+each one). During the build, `build/seoPages.ts` writes one `index.html` per page
+(`/portfolio/`, `/pomodoro/` and the rest) with its own title, canonical and
+content readable without JavaScript, and generates `sitemap.xml`. To make a new
+page appear on Google, add it to that list.
 
-Para verificar o site no Google Search Console pelo método "Tag HTML", copie
-só o valor de `content` da tag que o Google mostrar e crie a variável de
-repositório `VITE_GOOGLE_SITE_VERIFICATION` em **Settings > Secrets and
-variables > Actions > Variables**. O próximo deploy injeta a tag
-`google-site-verification` em todas as páginas.
+To verify the site in Google Search Console with the "HTML tag" method, copy
+only the `content` value of the tag Google shows and create the repository
+variable `VITE_GOOGLE_SITE_VERIFICATION` under **Settings > Secrets and
+variables > Actions > Variables**. The next deploy injects the
+`google-site-verification` tag into every page.

@@ -56,7 +56,7 @@ router.post(
         message: 'Mensagem enviada com sucesso!',
       });
     } catch (error) {
-      logger.error('Erro ao enviar mensagem:', error);
+      logger.error('Failed to send message:', error);
       res.status(500).json({
         success: false,
         error: { message: 'Erro ao enviar mensagem' },
@@ -74,7 +74,7 @@ router.get('/messages', requireAdmin, async (req: Request, res: Response) => {
       data: messages,
     });
   } catch (error) {
-    logger.error('Erro ao buscar mensagens:', error);
+    logger.error('Failed to fetch messages:', error);
     res.status(500).json({
       success: false,
       error: { message: 'Erro ao buscar mensagens' },
@@ -97,7 +97,7 @@ router.patch(
         message: 'Mensagem marcada como lida',
       });
     } catch (error) {
-      logger.error('Erro ao marcar mensagem como lida:', error);
+      logger.error('Failed to mark message as read:', error);
       res.status(500).json({
         success: false,
         error: { message: 'Erro ao marcar mensagem como lida' },

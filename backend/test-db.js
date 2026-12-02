@@ -2,12 +2,12 @@ import { db } from './dist/config/firebase.js';
 
 async function testDatabase() {
   try {
-    console.log('🔥 Testando conexão com Firebase...');
+    console.log('🔥 Testing the Firebase connection...');
     
-    // Adicionar um projeto de teste
+    // Add a test project
     const testProject = {
-      title: 'Projeto Teste',
-      description: 'Teste de conexão com Firebase',
+      title: 'Test Project',
+      description: 'Firebase connection test',
       technologies: ['React', 'Firebase', 'Node.js'],
       githubUrl: 'https://github.com/test',
       liveUrl: 'https://test.com',
@@ -15,20 +15,20 @@ async function testDatabase() {
     };
 
     const docRef = await db.collection('projects').add(testProject);
-    console.log('✅ Projeto adicionado com ID:', docRef.id);
+    console.log('✅ Project added with ID:', docRef.id);
 
-    // Buscar todos os projetos
+    // Fetch all projects
     const snapshot = await db.collection('projects').get();
-    console.log(`📊 Total de projetos: ${snapshot.size}`);
+    console.log(`📊 Total projects: ${snapshot.size}`);
 
     snapshot.forEach(doc => {
-      console.log('📄 Projeto:', doc.id, doc.data().title);
+      console.log('📄 Project:', doc.id, doc.data().title);
     });
 
-    console.log('🎉 Teste concluído com sucesso!');
+    console.log('🎉 Test completed successfully!');
     process.exit(0);
   } catch (error) {
-    console.error('❌ Erro:', error.message);
+    console.error('❌ Error:', error.message);
     process.exit(1);
   }
 }

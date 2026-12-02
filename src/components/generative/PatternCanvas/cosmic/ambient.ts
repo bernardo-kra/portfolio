@@ -54,7 +54,7 @@ export function renderAmbientParticles(this: CosmicEngine): void {
   this.renderStars()
 }
 export function renderNebulae(this: CosmicEngine): void {
-  // Removido - não renderizar nebulosas
+  // Removed - do not render nebulae
 }
 export function renderStars(this: CosmicEngine): void {
   this.ctx.save()
@@ -95,8 +95,8 @@ export function renderRegularStar(
   void star
   void intensity
 
-  // Removido - não renderizar estrelas individuais
+  // Removed - do not render individual stars
 }
 export function renderCosmicDust(this: CosmicEngine): void {
-  // Removido - não renderizar poeira cósmica
+  // Removed - do not render cosmic dust
 }

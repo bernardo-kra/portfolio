@@ -1,13 +1,13 @@
-# Forma — créditos das fotografias
+# Forma — photo credits
 
-Fotografias ilustrativas, sem vínculo com uma agência, equipe ou cliente real. Não representam endosso das pessoas retratadas ao projeto.
+Illustrative photographs, with no connection to any real agency, team or client. They do not represent an endorsement of the project by the people pictured.
 
 - studio.webp: The Jopwell Collection — https://unsplash.com/photos/hzlHWjeZ8HQ
 - team.webp: Annie Spratt — https://unsplash.com/photos/HkTMcmlMOUQ
 - plant.webp: Kelsey Brown — https://unsplash.com/photos/Tv_3OvF2EBM
 
-Licença: https://unsplash.com/license
+License: https://unsplash.com/license
 
-As imagens foram obtidas do CDN do Unsplash em WebP com largura máxima de 960 px (720 px para a planta). São servidas localmente e carregadas sob demanda, exceto a fotografia principal.
+The images were fetched from the Unsplash CDN as WebP with a maximum width of 960 px (720 px for the plant). They are served locally and lazy-loaded, except for the main photograph.
 
-As peças gráficas das marcas conceituais Forma e Flow são feitas em HTML/CSS, sem imagens ou bibliotecas adicionais.
+The graphic pieces for the conceptual Forma and Flow brands are made in HTML/CSS, with no extra images or libraries.
