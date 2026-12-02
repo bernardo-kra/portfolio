@@ -1,8 +1,10 @@
 # Conventional Commits
 
-Este projeto segue o padrão [Conventional Commits](https://www.conventionalcommits.org/) para padronizar as mensagens de commit.
+This project follows [Conventional Commits](https://www.conventionalcommits.org/) to standardize commit messages.
 
-## Formato
+Write every commit message, PR title and PR description in English.
+
+## Format
 
 ```
 <type>[optional scope]: <description>
@@ -12,18 +14,18 @@ Este projeto segue o padrão [Conventional Commits](https://www.conventionalcomm
 [optional footer(s)]
 ```
 
-## Tipos
+## Types
 
-- **feat**: Nova funcionalidade
-- **fix**: Correção de bug
-- **docs**: Documentação
-- **style**: Formatação, ponto e vírgula, etc; sem mudança de código
-- **refactor**: Refatoração de código
-- **perf**: Melhoria de performance
-- **test**: Adicionando ou corrigindo testes
-- **chore**: Atualização de tarefas que não afetam o código de produção
+- **feat**: New feature
+- **fix**: Bug fix
+- **docs**: Documentation
+- **style**: Formatting, semicolons, etc.; no code change
+- **refactor**: Code refactoring
+- **perf**: Performance improvement
+- **test**: Adding or fixing tests
+- **chore**: Maintenance tasks that do not affect production code
 
-## Exemplos
+## Examples
 
 ```
 feat: add user authentication system
@@ -36,7 +38,7 @@ test: add unit tests for user service
 chore: update dependencies
 ```
 
-## Escopo (Opcional)
+## Scope (Optional)
 
 ```
 feat(auth): add login functionality
@@ -44,7 +46,7 @@ fix(ui): resolve button alignment issue
 docs(api): update endpoint documentation
 ```
 
-## Corpo (Opcional)
+## Body (Optional)
 
 ```
 feat: add user authentication system
@@ -57,7 +59,7 @@ feat: add user authentication system
 Closes #123
 ```
 
-## Rodapé (Opcional)
+## Footer (Optional)
 
 ```
 feat: add user authentication system

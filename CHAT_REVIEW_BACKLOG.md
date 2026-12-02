@@ -1,37 +1,39 @@
-# Revisão rigorosa — 5 de outubro de 2026
+# Thorough review — October 5, 2026
 
-Pendências registradas para uma etapa posterior. A atualização em tempo real
-é uma tarefa separada e não resolve automaticamente os pontos abaixo.
+Items recorded for a later stage. Real-time updates are a separate task and do
+not automatically resolve the points below.
 
-- [x] **Alta — limite do Google:** separar `/challenge` das tentativas de login.
-      Abrir o modal cinco vezes consome o limite de autenticação, sem tentar entrar.
-- [x] **Alta — duplicação:** adicionar um identificador de envio e deduplicação
-      no backend. Se a mensagem for salva e a resposta se perder, tentar novamente
-      pode criar outra mensagem.
-- [x] **Média — rascunho após envio:** limpar o rascunho também se o componente
-      for fechado ou a conversa mudar enquanto a requisição está em andamento.
-- [x] **Média — leitura prematura:** marcar apenas mensagens realmente vistas.
-      A consulta não confirma leitura; o histórico confirma somente os IDs
-      visíveis com a aba em foco. Visitantes podem confirmar apenas respostas
-      do proprietário na própria conversa.
-- [ ] **Média — crescimento:** criar resumos por conversa e paginação por cursor.
-      A lista atual baixa todo o histórico, com risco de exceder limites e repetir
-      registros se novas mensagens chegarem durante a paginação por posição.
-- [ ] **Média — menu:** implementar ou remover “Meu Perfil” e “Configurações”,
-      que atualmente apenas fecham o menu.
-- [ ] **Baixa — tradução:** usar a locale inglesa nas datas antigas da lista.
+- [x] **High — Google limit:** separate `/challenge` from login attempts.
+      Opening the modal five times consumed the authentication limit without
+      any sign-in attempt.
+- [x] **High — duplication:** add a submission identifier and deduplication in
+      the backend. If the message is saved and the response is lost, retrying
+      could create another message.
+- [x] **Medium — draft after sending:** also clear the draft if the component
+      is closed or the conversation changes while the request is in flight.
+- [x] **Medium — premature read:** mark only messages that were actually seen.
+      Fetching does not confirm reading; the history confirms only the IDs
+      visible while the tab is focused. Visitors can only confirm the owner's
+      replies in their own conversation.
+- [ ] **Medium — growth:** create per-conversation summaries and cursor-based
+      pagination. The current list downloads the whole history, risking limits
+      being exceeded and records being repeated if new messages arrive during
+      offset-based pagination.
+- [ ] **Medium — menu:** implement or remove "My Profile" and "Settings", which
+      currently just close the menu.
+- [ ] **Low — translation:** use the English locale for older dates in the list.
 
-Reprodução: Chrome com dados simulados confirmou rascunho mantido após envio,
-leitura antecipada e reenvio sem identificador. Rotas reais com Firebase
-simulado confirmaram `429` na sexta preparação do Google. Os 49 testes então
-existentes, lint e build passaram, mas não cobriam esses comportamentos.
+Reproduction: Chrome with mocked data confirmed the draft kept after sending,
+early read receipts and resubmission without an identifier. Real routes with a
+mocked Firebase confirmed `429` on the sixth Google preparation. The 49 tests
+that existed then, lint and build passed, but did not cover these behaviors.
 
-## Etapa 1 — correções locais após a publicação
+## Stage 1 — local fixes after publishing
 
-A versão `d653b77` foi publicada. As correções marcadas acima pertencem à etapa
-seguinte: limite separado para preparar Google, identificador UUID
-por envio com deduplicação por usuário em transação Firestore, e rascunho
-compartilhado que é limpo mesmo após fechar a conversa. Uma tentativa repetida
-com o mesmo ID e conteúdo retorna a mensagem original; conteúdo alterado com
-esse ID recebe 409. Clientes antigos sem ID continuam compatíveis, mas não
-têm deduplicação. Os demais itens seguem pendentes.
+Version `d653b77` was published. The fixes checked above belong to the next
+stage: a separate limit for preparing Google sign-in, a UUID per submission with
+per-user deduplication in a Firestore transaction, and a shared draft that is
+cleared even after the conversation is closed. A retry with the same ID and
+content returns the original message; changed content with that ID gets 409.
+Older clients without an ID remain compatible, but have no deduplication. The
+remaining items are still pending.

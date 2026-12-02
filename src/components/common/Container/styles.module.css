@@ -13,7 +13,7 @@
   margin: var(--spacing-2xl) auto;
 }
 
-/* Responsividade específica para diferentes tamanhos */
+/* Size-specific responsiveness */
 @media (max-width: 1200px) {
   .po__container,
   .po__container__content {

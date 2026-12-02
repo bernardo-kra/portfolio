@@ -1,4 +1,4 @@
-/* Fontes locais, carregadas apenas com esta rota. Licenças em public/fonts/landing. */
+/* Local fonts, loaded only with this route. Licenses in public/fonts/landing. */
 @font-face {
   font-family: 'Landing Sans';
   src: url('/fonts/landing/geist.woff2') format('woff2');
@@ -32,7 +32,7 @@
 }
 
 .landing {
-  /* Paleta: um fundo, uma tinta, um acento. */
+  /* Palette: one background, one ink, one accent. */
   --l-bg: #0c0c0b;
   --l-surface: #151513;
   --l-ink: #efede6;
@@ -50,11 +50,11 @@
   --l-gutter: clamp(1.25rem, 4vw, 3.5rem);
   --l-max: 1360px;
 
-  /* Curvas fortes: entrada rápida, assentamento suave. */
+  /* Strong curves: fast entry, soft settle. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* Variáveis lidas pelos componentes compartilhados (StudyGuide). */
+  /* Variables read by the shared components (StudyGuide). */
   --bg-default: var(--l-surface);
   --text-default: var(--l-ink);
   --brand-orange: var(--l-accent);
@@ -71,7 +71,7 @@
   color-scheme: dark;
 }
 
-/* Títulos de exibição não são hifenizados; o resto equilibra as linhas. */
+/* Display titles are not hyphenated; everything else balances its lines. */
 .landing :where(h1, h2, h3, p, span, a, li) {
   hyphens: manual;
 }
@@ -89,7 +89,7 @@
   color: var(--l-accent-ink);
 }
 
-/* Grão analógico estático: dá matéria ao preto sem custo de animação. */
+/* Static analog grain: gives the black some texture with no animation cost. */
 .landing::before {
   content: '';
   position: fixed;
@@ -116,7 +116,7 @@
   border-radius: 4px;
 }
 
-/* Progresso de leitura guiado pelo próprio scroll, sem JavaScript. */
+/* Reading progress driven by the scroll itself, without JavaScript. */
 .landing__progress {
   display: none;
 }

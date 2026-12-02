@@ -32,7 +32,7 @@ router.get('/logs', requireAdmin, (req: Request, res: Response) => {
       },
     });
   } catch (error) {
-    logger.error('Erro ao buscar logs de segurança:', error);
+    logger.error('Failed to fetch security logs:', error);
     res.status(500).json({
       success: false,
       error: { message: 'Erro ao buscar logs de segurança' },
@@ -72,7 +72,7 @@ router.get('/stats', requireAdmin, (req: Request, res: Response) => {
       data: stats,
     });
   } catch (error) {
-    logger.error('Erro ao buscar estatísticas de segurança:', error);
+    logger.error('Failed to fetch security statistics:', error);
     res.status(500).json({
       success: false,
       error: { message: 'Erro ao buscar estatísticas de segurança' },

@@ -1,18 +1,18 @@
-Implementações aplicadas
-- Acessibilidade: foco visível em links, botões e inputs
-- Acessibilidade: chat com role=dialog, aria-modal, foco inicial e labels
-- Preferências: suporte a prefers-reduced-motion
-- Performance: preconnect/preload de fontes no index.html
-- Performance: lazy-loading em imagens
-- Logs: console em produção desabilitado em app.config
-- UX Writing: título/subtítulo do hero atualizados
-- CTA: textos revisados, badge de disponibilidade e novo botão Baixar CV
-- Criativo: chips de tech stack adicionados
+Applied improvements
+- Accessibility: visible focus on links, buttons and inputs
+- Accessibility: chat with role=dialog, aria-modal, initial focus and labels
+- Preferences: prefers-reduced-motion support
+- Performance: font preconnect/preload in index.html
+- Performance: lazy-loading for images
+- Logs: console disabled in production via app.config
+- UX writing: hero title/subtitle updated
+- CTA: copy revised, availability badge and new "Download CV" button
+- Creative: tech stack chips added
 
-Pendências sugeridas
-- Imagens: otimizar e servir webp/avif com srcset
-- Headings: auditar todas as seções para hierarquia completa
-- Tipografia/spacing: consolidar tokens e aplicar onde faltante
-- Ícones: normalizar tamanhos e stroke onde houver inconsistência
-- Formulários: revisar microcopy de erros/placeholders/sucesso
+Suggested follow-ups
+- Images: optimize and serve webp/avif with srcset
+- Headings: audit every section for a complete hierarchy
+- Typography/spacing: consolidate tokens and apply them where missing
+- Icons: normalize sizes and stroke where inconsistent
+- Forms: review error/placeholder/success microcopy
 

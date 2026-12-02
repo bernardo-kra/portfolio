@@ -63,7 +63,7 @@
   transform: rotate(45deg);
 }
 
-/* Altura real do conteúdo via grid 0fr → 1fr; fechado sai da árvore de acessibilidade. */
+/* Real content height via grid 0fr → 1fr; when closed it leaves the accessibility tree. */
 .faq__panel {
   display: grid;
   grid-template-rows: 0fr;

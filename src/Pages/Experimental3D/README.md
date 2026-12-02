@@ -1,111 +1,112 @@
 # Neon Bay
 
-Ficção interativa em `/experimental3d`. A URL histórica foi preservada; não há motor 3D nem conexão com sistemas de espionagem reais.
+Interactive fiction at `/experimental3d`. The historical URL was kept; there is no 3D engine and no connection to real espionage systems.
 
-## Missão em três etapas
+## Three-stage mission
 
-1. **Arquivo Asterion:** explorar quatro documentos em um servidor corporativo
-   fictício. `RELAY_PROTOCOL.txt` contém a pista dos relés; selecionar
-   `BLACK_TIDE.nb` e abrir o receptor inicia a etapa de sinais.
-2. **Interceptação:** a planta e os instrumentos anteriores foram preservados.
-   Recuperar os três setores libera o botão de controle de acesso; o usuário
-   pode ler a última mensagem antes de continuar.
-3. **Controle de acesso:** isolar a vigilância, ajustar os relés para A → C,
-   B → A, C → B e abrir os portões em ordem com `088`, `104` e `116`.
-   As chaves recuperadas ficam visíveis, sem exigir memorização. Erros indicam
-   o requisito ausente e não retiram progresso. A matriz trava após o primeiro
-   portão para preservar a alimentação da passagem.
+1. **Asterion archive:** explore four documents on a fictional corporate
+   server. `RELAY_PROTOCOL.txt` holds the relay clue; selecting
+   `BLACK_TIDE.nb` and opening the receiver starts the signals stage.
+2. **Interception:** the floor plan and the previous instruments were kept.
+   Recovering the three sectors unlocks the access control button; the user
+   can read the last message before continuing.
+3. **Access control:** isolate surveillance, set the relays to A → C,
+   B → A, C → B and open the gates in order with `088`, `104` and `116`.
+   The recovered keys stay visible, so nothing has to be memorized. Errors point
+   to the missing requirement and never remove progress. The matrix locks after
+   the first gate to keep the passage powered.
 
-Após os três portões, confirmar a extração exibe um relatório e a opção de
-repetir. Reiniciar em qualquer etapa ou usar `reset` no terminal limpa todos os
-estados, desmonta o receptor e inicia outra sessão no arquivo. Recarregar a
-rota também recomeça; mudar de idioma preserva o progresso. A missão permanece
-na mesma URL, com telas internas e transferência de foco entre etapas.
+After the three gates, confirming the extraction shows a report and the option
+to replay. Restarting at any stage or typing `reset` in the terminal clears all
+state, unmounts the receiver and starts a new session in the archive. Reloading
+the route also starts over; switching language keeps the progress. The mission
+stays on the same URL, with internal screens and focus handed over between stages.
 
-O gabinete usa CSS e a passagem usa SVG. Apenas os portões animam ao abrir,
-respeitando movimento reduzido. Não há requisições para servidores fictícios,
-execução de comandos externos ou armazenamento de credenciais.
+The cabinet uses CSS and the passage uses SVG. Only the gates animate when
+opening, respecting reduced motion. There are no requests to fictional servers,
+no external command execution and no credential storage.
 
-Arquivos da missão: `missionState.ts` (regras e transições), `missionCopy.ts`
+Mission files: `missionState.ts` (rules and transitions), `missionCopy.ts`
 (PT/EN), `mission.module.css`, `components/GateCamera.tsx`, `index.tsx`
-(orquestração) e `SignalConsole.tsx` (receptor anterior).
+(orchestration) and `SignalConsole.tsx` (previous receiver).
 
-## Diagnóstico da versão anterior
+## Diagnosis of the previous version
 
-A inspeção do código encontrou fontes de trabalho contínuo:
+Code inspection found sources of continuous work:
 
-- Vídeo de 2.040.978 bytes reproduzido em loop com filtros, mesmo sem interação.
-- Camadas grandes com blur, blend, partículas e gradientes animados.
-- Listener de mouse que consultava a geometria e alterava variáveis de diversos fundos a cada movimento.
-- Painel flutuante, luzes pulsantes e faixa em movimento simultâneos.
+- A 2,040,978-byte video playing in a loop with filters, even without interaction.
+- Large layers with blur, blend, particles and animated gradients.
+- A mouse listener that read geometry and changed variables on several backgrounds on every move.
+- A floating panel, pulsing lights and a moving ribbon all at once.
 
-São causas prováveis de custo de composição e pintura. Não houve medição de FPS, GPU ou perfil de CPU: o navegador integrado não iniciou por falha do ambiente.
+These are likely causes of compositing and paint cost. FPS, GPU and CPU profiles were not measured: the built-in browser did not start due to an environment failure.
 
-## Experiência cinematográfica
+## Cinematic experience
 
-Escolher setor → varrer → sintonizar → interceptar → ler o arquivo.
+Pick a sector → scan → tune → intercept → read the file.
 
-- Três mensagens fictícias formam uma pequena história.
-- Qualidade calculada pela distância da frequência: `max(0, 100 - distância * 8)`. A interceptação exige varredura e qualidade de pelo menos 84%.
-- Sintonia assistida opcional, navegação por teclado, foco encaminhado ao receptor e à mensagem e estado anunciado para leitores de tela.
-- Mapa SVG local com radar rotativo, mira por setor, camadas de planta/sinais e rota de extração revelada ao completar a missão.
-- Osciloscópio calculado a partir da frequência e da qualidade do sinal, instrumento de cobre e painel de fragmentos cifrados.
-- Varredura e interceptação têm três etapas de 650 ms cada. São sequências narrativas simuladas, não processamento de uma rede real. Podem ser abortadas ou concluídas imediatamente. Trocar de alvo cancela a operação anterior.
-- Apenas um timeout de etapa fica ativo durante uma operação. Ele é limpo ao sair, trocar de alvo, abortar ou ocultar a aba. A retomada reinicia a espera da etapa atual. Callbacks antigos são rejeitados pelo identificador e pela etapa.
-- Radar e osciloscópio usam animações CSS de transform. Não há vídeo, biblioteca 3D, loop JavaScript por frame ou efeitos de blur. Movimento pode ser pausado; com movimento reduzido, as sequências concluem sem espera. O movimento para quando a aba fica oculta.
-- Som sintetizado curto, desligado por padrão e ativado por ação explícita. O contexto de áudio é encerrado ao sair da rota.
-- Modo imersivo recolhe introdução e rodapé; o botão de saída e Esc restauram a composição.
-- Terminal local: `scan`, `tune 88`, `assist`, `intercept`, `target b02`, `cancel`, `reset` e `help`. Entradas não são executadas como JavaScript nem enviadas ao backend.
-- Estado em memória: sair da rota, recarregar ou reiniciar limpa a missão. Alterar o idioma não reinicia o progresso.
-- O vídeo antigo foi preservado em public, mas não é referenciado pela página. Portanto continua no pacote de publicação, sem ser solicitado por esta rota.
+- Three fictional messages form a short story.
+- Quality is computed from the frequency distance: `max(0, 100 - distance * 8)`. Interception requires a scan and a quality of at least 84%.
+- Optional assisted tuning, keyboard navigation, focus routed to the receiver and the message, and state announced to screen readers.
+- Local SVG map with a rotating radar, per-sector crosshair, floor plan/signal layers and an extraction route revealed when the mission is complete.
+- Oscilloscope computed from the frequency and signal quality, a brass instrument and a panel of ciphered fragments.
+- Scan and interception have three stages of 650 ms each. They are simulated narrative sequences, not real network processing. They can be aborted or completed immediately. Switching targets cancels the previous operation.
+- Only one stage timeout is active during an operation. It is cleared when leaving, switching targets, aborting or hiding the tab. Resuming restarts the wait for the current stage. Stale callbacks are rejected by identifier and stage.
+- Radar and oscilloscope use CSS transform animations. There is no video, 3D library, per-frame JavaScript loop or blur effect. Motion can be paused; with reduced motion, sequences complete without waiting. Motion stops when the tab is hidden.
+- Short synthesized sound, off by default and enabled by an explicit action. The audio context is closed when leaving the route.
+- Immersive mode collapses the intro and footer; the exit button and Esc restore the layout.
+- Local terminal: `scan`, `tune 88`, `assist`, `intercept`, `target b02`, `cancel`, `reset` and `help`. Input is never executed as JavaScript nor sent to the backend.
+- In-memory state: leaving the route, reloading or restarting clears the mission. Changing the language does not reset progress.
+- The old video was kept in public, but the page does not reference it. It therefore stays in the published bundle without being requested by this route.
 
-## Organização
+## Organization
 
-- `consoleState.ts`: regras puras, setores e histórico limitado às quatro últimas ações.
-- `copy.ts`: conteúdo PT/EN carregado junto da rota.
-- `cinematicCopy.ts`: rótulos e sequências cinematográficas PT/EN.
-- `commands.ts`: parser restrito da linha de comando.
-- `useConsoleAudio.ts`: sons sintetizados sob demanda.
-- `components/SectorMap.tsx`: mapa e pontos selecionáveis.
-- `components/SignalScope.tsx`: forma de onda determinística em SVG.
-- `SignalConsole.tsx`: composição do receptor e acessibilidade.
-- `styles.module.css`: tema escuro isolado e breakpoints.
+- `consoleState.ts`: pure rules, sectors and a history limited to the last four actions.
+- `copy.ts`: PT/EN content loaded with the route.
+- `cinematicCopy.ts`: PT/EN cinematic labels and sequences.
+- `commands.ts`: restricted command-line parser.
+- `useConsoleAudio.ts`: on-demand synthesized sounds.
+- `components/SectorMap.tsx`: map and selectable points.
+- `components/SignalScope.tsx`: deterministic SVG waveform.
+- `SignalConsole.tsx`: receiver layout and accessibility.
+- `styles.module.css`: isolated dark theme and breakpoints.
 
-Os quatro componentes da cena anterior e suas traduções sem uso foram removidos; podem ser recuperados pelo histórico do Git.
+The four components of the previous scene and their unused translations were removed; they can be recovered from Git history.
 
-## Validação
+## Validation
 
-`npm run build`, `npm run lint`, `npm run test:neon` e `npm run test:tasks`.
+`npm run build`, `npm run lint`, `npm run test:neon` and `npm run test:tasks`.
 
-Os testes Neon Bay cobrem regras de sintonia, missão, histórico, sequências, cancelamento, callbacks desatualizados, comandos e renderização estática do mapa. A regressão de `cinema.paused` é coberta renderizando os três setores com radar ativo e pausado, sem propriedades de tradução vindas da página.
+The Neon Bay tests cover tuning rules, the mission, history, sequences, cancellation, stale callbacks, commands and static map rendering. The `cinema.paused` regression is covered by rendering the three sectors with the radar active and paused, with no translation props coming from the page.
 
-O teste de renderização usa React e Vite em memória; ele detecta falhas de composição, mas não substitui a inspeção visual no navegador. O navegador integrado continua sem iniciar neste ambiente.
+The rendering test uses React and Vite in memory; it catches composition failures but does not replace visual inspection in the browser. The built-in browser still does not start in this environment.
 
-### Validação da missão — 29/09/2026
+### Mission validation — 2026-09-29
 
-Build, lint e 20 testes do Neon Bay passaram. Os novos testes cobrem requisitos
-de avanço, códigos incorretos, ordem dos portões, bloqueio da matriz e dois
-ciclos completos com reinício. A renderização inicial do arquivo também é coberta.
+Build, lint and 20 Neon Bay tests passed. The new tests cover progression
+requirements, wrong codes, gate order, matrix lock and two full cycles with a
+restart. The initial archive render is also covered.
 
-Foi possível executar Chrome headless com Playwright neste ambiente: missão
-completa, feedback de erro, extração, reinício, troca para inglês e comando
-`reset` verificados sem erros JavaScript. Layouts de arquivo e controle foram
-checados entre 320 e 1440 px, sem transbordamento horizontal; capturas de desktop
-e celular foram inspecionadas. Isso atualiza a limitação de navegador registrada
-nas revisões anteriores. Leitor de tela e dispositivos físicos não foram testados.
+Headless Chrome with Playwright could run in this environment: full mission,
+error feedback, extraction, restart, switching to English and the `reset`
+command were verified with no JavaScript errors. Archive and control layouts
+were checked between 320 and 1440 px with no horizontal overflow; desktop and
+phone screenshots were inspected. This updates the browser limitation recorded
+in earlier reviews. Screen readers and physical devices were not tested.
 
-A missão também foi concluída em inglês com animações habilitadas, cancelamento
-e conclusão imediata de sequências. Relés e códigos foram operados pelo teclado;
-o foco chegou à confirmação de extração. Trocar idioma manteve a matriz e o
-isolamento, e reiniciar durante uma varredura cancelou a operação anterior.
+The mission was also completed in English with animations enabled, cancellation
+and immediate completion of sequences. Relays and codes were operated by
+keyboard; focus reached the extraction confirmation. Switching language kept
+the matrix and the isolation, and restarting during a scan cancelled the
+previous operation.
 
-Conferência visual e interativa pendente:
+Pending visual and interactive checks:
 
-1. 320, 390, 768, 1024 e 1440 px; paisagem e zoom de 200%.
-2. Completar a missão manualmente e com sintonia assistida.
-3. Usar apenas teclado; conferir foco após varrer, sintonizar, selecionar e interceptar.
-4. Reabrir arquivos, trocar idioma, reiniciar e sair/voltar à rota.
-5. Preferência de movimento reduzido, efeito desligado e aba oculta.
-6. No painel Network, confirmar ausência do MP4; no profiler, comparar pintura e CPU em repouso com a versão anterior.
-7. Abortar varreduras, trocar de alvo durante uma operação, concluir sem animação e usar os comandos locais.
-8. Ativar/desativar som, entrar/sair do modo imersivo e testar Esc.
+1. 320, 390, 768, 1024 and 1440 px; landscape and 200% zoom.
+2. Complete the mission manually and with assisted tuning.
+3. Keyboard only; check focus after scanning, tuning, selecting and intercepting.
+4. Reopen files, switch language, restart and leave/return to the route.
+5. Reduced-motion preference, effect turned off and hidden tab.
+6. In the Network panel, confirm the MP4 is absent; in the profiler, compare paint and idle CPU with the previous version.
+7. Abort scans, switch targets during an operation, complete without animation and use the local commands.
+8. Toggle sound, enter/leave immersive mode and test Esc.

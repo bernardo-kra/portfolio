@@ -1,10 +1,10 @@
-# Configuração de ambiente
+# Environment setup
 
-Nunca versione arquivos `.env` nem credenciais do Firebase.
+Never commit `.env` files or Firebase credentials.
 
 ## Frontend
 
-Crie `.env.local` na raiz quando precisar sobrescrever os padrões:
+Create `.env.local` at the root when you need to override the defaults:
 
 ```env
 VITE_BACKEND_URL=http://localhost:3001
@@ -20,20 +20,20 @@ VITE_GA_MEASUREMENT_ID=
 VITE_GOOGLE_CLIENT_ID=
 ```
 
-Em desenvolvimento, a URL padrão do backend é `http://localhost:3001`. Em produção, o fallback atual é `https://portfolio-backed-ll6j.onrender.com`.
+In development, the default backend URL is `http://localhost:3001`. In production, the current fallback is `https://portfolio-backed-ll6j.onrender.com`.
 
-Todas as flags são habilitadas por padrão e só são desligadas quando o valor é exatamente `false`.
+Every flag is enabled by default and is only turned off when the value is exactly `false`.
 
 ## Backend
 
-Copie o exemplo e substitua os valores:
+Copy the example and replace the values:
 
 ```bash
 cd backend
 cp env.example .env
 ```
 
-Variáveis consumidas diretamente pelo backend:
+Variables consumed directly by the backend:
 
 ```env
 PORT=3001
@@ -44,142 +44,144 @@ FIREBASE_CLIENT_EMAIL=
 GOOGLE_CLIENT_ID=
 ```
 
-O `FIREBASE_PRIVATE_KEY` pode conter quebras de linha escapadas como `\n`. As demais variáveis do arquivo `backend/env.example` são úteis para configurar a credencial completa no provedor de hospedagem.
+`FIREBASE_PRIVATE_KEY` may contain line breaks escaped as `\n`. The other variables in `backend/env.example` are useful to configure the full credential on the hosting provider.
 
-## Produção
+## Production
 
-- GitHub Actions: configure a variável de repositório `VITE_GA_MEASUREMENT_ID` para o Analytics e `VITE_GOOGLE_CLIENT_ID` para login Google. Analytics só carrega após consentimento.
-- Render: configure as credenciais Firebase como secrets.
-- Não coloque variáveis `FIREBASE_*` no frontend; tudo que começa com `VITE_` pode ser exposto no bundle.
+- GitHub Actions: set the repository variable `VITE_GA_MEASUREMENT_ID` for Analytics and `VITE_GOOGLE_CLIENT_ID` for Google sign-in. Analytics only loads after consent.
+- Render: configure the Firebase credentials as secrets.
+- Do not put `FIREBASE_*` variables in the frontend; anything starting with `VITE_` can be exposed in the bundle.
 
-## Login Google
+## Google sign-in
 
-Crie um cliente OAuth de tipo **Aplicativo da Web** no Google Cloud / Google Auth
-Platform. Configure as origens JavaScript autorizadas: `https://bernardokra.com.br`, `https://www.bernardokra.com.br`
-e `http://localhost:5173` para desenvolvimento. Cadastre a URL da política:
-`https://bernardokra.com.br/privacy`. Configure audiência/testadores e a tela
-de consentimento conforme o status do aplicativo no Google.
+Create an OAuth client of type **Web application** in Google Cloud / Google Auth
+Platform. Configure the authorized JavaScript origins: `https://bernardokra.com.br`, `https://www.bernardokra.com.br`
+and `http://localhost:5173` for development. Register the policy URL:
+`https://bernardokra.com.br/privacy`. Configure audience/testers and the
+consent screen according to the app's status on Google.
 
-Use o mesmo identificador público em `VITE_GOOGLE_CLIENT_ID` (frontend, durante
-o build) e `GOOGLE_CLIENT_ID` (backend, Render). O fluxo usa o botão oficial
-Google Identity Services em popup; não usa Client Secret nem acesso ao Gmail/Drive.
-Sem o Client ID, o botão fica indisponível e o login por senha continua disponível.
+Use the same public identifier in `VITE_GOOGLE_CLIENT_ID` (frontend, at build
+time) and `GOOGLE_CLIENT_ID` (backend, Render). The flow uses the official
+Google Identity Services button in a popup; it uses no Client Secret and no
+Gmail/Drive access. Without the Client ID, the button is unavailable and password
+sign-in remains available.
 
-O backend valida assinatura, emissor, validade e audiência com `google-auth-library`.
-Um nonce aleatório de cinco minutos é consumido em transação no Firestore. Ative
-uma política TTL no campo `expiresAt` da coleção `googleChallenges` para limpar
-desafios abandonados e em `sessions` para remover sessões expiradas. A expiração
-é validada pelo código mesmo antes da remoção pelo TTL.
+The backend validates signature, issuer, expiry and audience with `google-auth-library`.
+A random five-minute nonce is consumed in a Firestore transaction. Enable a TTL
+policy on the `expiresAt` field of the `googleChallenges` collection to clean up
+abandoned challenges, and on `sessions` to remove expired sessions. Expiry is
+validated by the code even before the TTL removal.
 
-Contas de senha existentes não são vinculadas automaticamente pelo email: o
-usuário continua entrando com senha. Novas contas recebem apenas o papel `user`;
-administradores são definidos por ferramentas administrativas existentes.
+Existing password accounts are not linked automatically by email: the user
+keeps signing in with a password. New accounts only get the `user` role;
+administrators are set through the existing administrative tools.
 
-Publique o backend antes de habilitar o Client ID no frontend. Teste com uma conta
-de teste Google: login/cadastro, logout, token inválido, nonce reutilizado e
-conta de senha existente. Esses testes reais dependem da configuração no Google
-e de um Firestore de teste; não foram executados só com mocks locais.
+Publish the backend before enabling the Client ID in the frontend. Test with a
+Google test account: sign-in/sign-up, logout, invalid token, reused nonce and an
+existing password account. These real tests depend on the Google configuration
+and a test Firestore; they were not run with local mocks only.
 
-## Privacidade
+## Privacy
 
-A página `/privacy` documenta os dados usados, provedores, armazenamento e o
-canal de atendimento aos titulares. O banner distingue armazenamento necessário
-de análise opcional. Recusar não impede navegação ou autenticação; revogar limpa
-cookies de análise acessíveis e recarrega a página para descarregar o script.
+The `/privacy` page documents the data used, providers, storage and the channel
+for data subject requests. The banner separates required storage from optional
+analytics. Declining does not prevent browsing or authentication; revoking clears
+accessible analytics cookies and reloads the page to unload the script.
 
-Pedidos de acesso, correção e exclusão são atendidos pelo email público do perfil;
-não há exclusão automática de contas ou mensagens. Antes de publicar, confirmar
-esse canal, os procedimentos de atendimento, retenção dos provedores, eventuais
-transferências internacionais e a configuração de retenção do Analytics.
-Os controles técnicos e o texto precisam refletir a operação real; não constituem
-uma certificação de conformidade jurídica.
+Access, correction and deletion requests are handled through the profile's public
+email; there is no automatic deletion of accounts or messages. Before publishing,
+confirm that channel, the request handling procedures, provider retention, any
+international transfers and the Analytics retention setting. The technical
+controls and the text must reflect the real operation; they do not constitute a
+legal compliance certification.
 
-Referências: [Google Identity Services](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token),
+References: [Google Identity Services](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token),
 [ANPD — cookies](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais),
 [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
 
-## Reforços de segurança — 2026-10-05
+## Security hardening — 2026-10-05
 
-As sessões ficam apenas em memória no frontend, terminam ao recarregar e expiram
-no backend em uma hora. Versões antigas são removidas do armazenamento local.
-Isso reduz persistência e exposição, mas não torna o site imune a XSS: scripts
-maliciosos executados na origem ainda podem agir durante uma sessão ativa.
-Cookies persistentes entre GitHub Pages e Render exigem atenção a bloqueio de
-cookies de terceiros; para adotá-los, prefira frontend/API sob o mesmo site.
+Sessions live only in frontend memory, end on reload and expire in the backend
+after one hour. Older versions are removed from local storage. This reduces
+persistence and exposure, but does not make the site immune to XSS: malicious
+scripts running on the origin can still act during an active session.
+Persistent cookies between GitHub Pages and Render require attention to
+third-party cookie blocking; to adopt them, prefer serving frontend and API from
+the same site.
 
-O build de produção adiciona Content-Security-Policy ao HTML, incluindo cópias
-de entrada das rotas. Scripts inline existentes são autorizados pelo hash exato;
-handlers inline e eval não são autorizados. Scripts externos ficam limitados ao
-Google Identity Services e Analytics. A origem da API vem de VITE_BACKEND_URL.
-Mudanças em provedores externos exigem rever a política e testar no navegador.
-Todas as respostas da API recebem Cache-Control: no-store. Projetos aceitam
-somente campos explícitos, URLs HTTPS sem credenciais e tamanhos limitados;
-contatos validam tipos/tamanhos e limitam envios por IP. Sessões Google deixam
-de autenticar se o identificador vinculado à conta mudar.
+The production build adds a Content-Security-Policy to the HTML, including the
+route entry copies. Existing inline scripts are allowed by their exact hash;
+inline handlers and eval are not allowed. External scripts are limited to
+Google Identity Services and Analytics. The API origin comes from VITE_BACKEND_URL.
+Changes to external providers require reviewing the policy and testing in the
+browser. Every API response gets Cache-Control: no-store. Projects only accept
+explicit fields, HTTPS URLs without credentials and bounded sizes; contacts
+validate types/sizes and rate-limit submissions per IP. Google sessions stop
+authenticating if the identifier linked to the account changes.
 
-Novas contas usam Google com email verificado. Cadastro por senha está bloqueado
-até existir um serviço de confirmação de email; contas existentes ainda entram
-com senha. Configure os dois Client IDs antes de disponibilizar cadastro Google.
-O limite por conta usa Firestore (10 tentativas/15 minutos, mesmo entre instâncias),
-além do limite por IP. Configure TTL de expiresAt em authAttempts.
+New accounts use Google with a verified email. Password sign-up is blocked until
+there is an email confirmation service; existing accounts can still sign in with
+a password. Configure both Client IDs before offering Google sign-up. The
+per-account limit uses Firestore (10 attempts/15 minutes, even across instances),
+in addition to the per-IP limit. Configure a TTL on expiresAt in authAttempts.
 
-Rotas de leitura/alteração de contatos e alteração de projetos exigem admin.
-Perfis devolvem apenas campos explícitos. Respostas de autenticação não são
-armazenadas em cache. O proxy de produção confia em um salto: validar essa
-quantidade e o IP recebido no ambiente Render antes de ampliar a configuração.
+Routes that read/change contacts and change projects require admin. Profiles
+return only explicit fields. Authentication responses are not cached. The
+production proxy trusts one hop: validate that count and the received IP in the
+Render environment before widening the configuration.
 
-backend/firestore.rules bloqueia todo acesso direto por clientes. As regras
-publicadas foram consultadas em 2026-10-05 e já possuem esse bloqueio; probes
-anônimos de documentos inexistentes em users/sessions/chats/messages deram 403.
-Nenhuma mensagem de usuário foi consultada. Firebase Admin ignora essas regras:
-IAM da conta de serviço, proteção das credenciais e autorização do backend
-continuam essenciais. Permissões IAM não foram auditadas nesta etapa.
+backend/firestore.rules blocks all direct client access. The published rules
+were checked on 2026-10-05 and already include that block; anonymous probes of
+non-existent documents in users/sessions/chats/messages returned 403.
+No user message was read. Firebase Admin ignores these rules: service account
+IAM, credential protection and backend authorization remain essential. IAM
+permissions were not audited at this stage.
 
-O script antigo set-admin.js continha uma senha padrão pública. Foi substituído
-pelo setup seguro: PORTFOLIO_ADMIN_PASSWORD precisa ter ao menos 16 caracteres,
-sem exibição da senha nem substituição automática de uma conta existente. Se o
-script antigo já foi executado, troque essa senha no Firebase Authentication e
-nas contas por senha do aplicativo que a reutilizaram; revogue suas sessões.
-Uma alteração no código não troca senhas existentes nem apaga histórico do Git.
+The old set-admin.js script contained a public default password. It was replaced
+by the secure setup: PORTFOLIO_ADMIN_PASSWORD must have at least 16 characters,
+the password is never printed and an existing account is never replaced
+automatically. If the old script was ever run, change that password in Firebase
+Authentication and in any app password accounts that reused it; revoke their
+sessions. A code change does not change existing passwords or erase Git history.
 
-npm run test:security compila e executa handlers HTTP reais usando registros
-sintéticos, cobrindo anonimato, isolamento entre contas, funções administrativas,
-logout, expiração, token falso e limites de tentativas. Não substitui testes
-reais do Google, revisão de IAM ou auditoria de segurança em produção.
+npm run test:security compiles and runs real HTTP handlers against synthetic
+records, covering anonymity, isolation between accounts, admin roles, logout,
+expiry, forged tokens and attempt limits. It does not replace real Google tests,
+an IAM review or a production security audit.
 
-Publique o backend corrigido antes do frontend. As rotas públicas antigas não
-ficam protegidas apenas porque o código local mudou. Reavalie as sessões antigas
-antes de implantar: o backend aceita somente sessões versão 2, invalidando tokens
-antigos. Todos os usuários precisarão entrar novamente. Login administrativo
-por senha exige ao menos 16 caracteres, bloqueando senhas curtas históricas.
+Publish the fixed backend before the frontend. The old public routes are not
+protected just because the local code changed. Reassess old sessions before
+deploying: the backend only accepts version 2 sessions, invalidating old tokens.
+Every user will need to sign in again. Administrative password sign-in requires
+at least 16 characters, blocking historical short passwords.
 
-## Caixa de entrada privada
+## Private inbox
 
-O proprietário da caixa de entrada é bernardokrac@gmail.com, definido no
-código do backend em backend/src/services/chatPolicy.ts. Não há variável de
-ambiente ou API para trocar esse perfil. O acesso exige uma sessão criada pelo
-login Google verificado, com o identificador Google correspondente ao cadastro.
-Login por senha e a função admin não concedem acesso à caixa de entrada.
-Isso não promove a conta a administradora de outros recursos. Após atualizar
-o backend, saia e entre com Google para atualizar as permissões.
+The inbox owner is bernardokrac@gmail.com, defined in the backend code in
+backend/src/services/chatPolicy.ts. There is no environment variable or API to
+change this profile. Access requires a session created by a verified Google
+sign-in, with the Google identifier matching the account. Password sign-in and
+the admin role do not grant inbox access. This does not promote the account to
+administrator of other resources. After updating the backend, sign out and sign
+in with Google again to refresh the permissions.
 
-Alterar essa política exige acesso ao código e à publicação do backend.
-Quem controla a infraestrutura, as credenciais Firebase ou a conta Google do
-proprietário continua sendo uma autoridade confiável; proteja esses acessos.
+Changing this policy requires access to the backend code and deployment.
+Whoever controls the infrastructure, the Firebase credentials or the owner's
+Google account remains a trusted authority; protect that access.
 
-Cada usuário autenticado conversa somente com o proprietário. O backend ignora
-destinatários enviados por usuários comuns. O proprietário escolhe uma conversa
-em /admin/chat ou no botão Caixa de entrada e responde ao usuário selecionado.
-Respostas são exibidas à pessoa quando ela abre o chat. A conexão autenticada
-`GET /api/chat/events` envia avisos SSE de novas mensagens; o frontend busca
-o conteúdo pelas mesmas rotas protegidas. O backend observa somente o documento
-`chatActivity/{email}` do usuário autenticado. Cada envio grava a mensagem e os
-avisos dos dois participantes no mesmo batch Firestore. Não exige nova chave,
-dependência ou índice. A conexão é encerrada ao fechar o chat, sair da conta ou
-ocultar a aba, e se reconecta ao voltar. Sessões abertas são revalidadas a cada
-30 segundos. Se o SSE falhar, a conversa mantém consultas a cada 10 segundos
-e a caixa de entrada a cada 30 segundos. Publicar **frontend e backend** é
-necessário para ativar esse comportamento no site público.
+Each authenticated user only talks to the owner. The backend ignores recipients
+sent by regular users. The owner picks a conversation in /admin/chat or from the
+Inbox button and replies to the selected user. Replies are shown to the person
+when they open the chat. The authenticated connection `GET /api/chat/events`
+sends SSE notices of new messages; the frontend fetches the content through the
+same protected routes. The backend only watches the authenticated user's
+`chatActivity/{email}` document. Each submission writes the message and both
+participants' notices in the same Firestore batch. No new key, dependency or
+index is required. The connection closes when the chat is closed, the user signs
+out or the tab is hidden, and reconnects on return. Open sessions are
+revalidated every 30 seconds. If SSE fails, the conversation keeps polling every
+10 seconds and the inbox every 30 seconds. Publishing **both frontend and
+backend** is required to enable this behavior on the public site.
 
-Mensagens antigas são preservadas e associadas pelo remetente ou
-destinatário. Elas não são compartilhadas com outros usuários.
+Older messages are preserved and associated by sender or recipient. They are
+not shared with other users.

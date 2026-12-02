@@ -16,7 +16,7 @@ const headline = [
 
 const facts = ['React + TypeScript', 'Layout responsivo', 'Contato direto']
 
-/** Intervalos que encolhem: a frase chega como uma onda, não como fila. */
+/** Shrinking intervals: the sentence arrives like a wave, not a queue. */
 const wordDelay = (index: number) => Math.round(110 * Math.pow(index, 0.8))
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties

@@ -75,7 +75,7 @@ export const verifyToken = async (
     req.user = user;
     next();
   } catch (error) {
-    logger.error('Erro na verificação da sessão:', error);
+    logger.error('Session verification failed:', error);
     res.status(401).json({
       success: false,
       error: { message: 'Sessão inválida' },
