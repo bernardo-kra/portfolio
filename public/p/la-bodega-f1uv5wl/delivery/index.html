@@ -118,6 +118,11 @@ legend{padding:0;margin-bottom:12px}
 .geo.ok{border-style:solid;border-color:rgba(127,212,138,.5);color:var(--ok)}
 .geo.out{border-style:solid;border-color:rgba(240,138,122,.5);color:var(--err)}
 .geo .btn{padding:11px 16px;font-size:14px}
+.geo.wait{border-style:solid;color:var(--gold2)}
+.geo-help{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--text);font-size:13px}
+.geo-help ol{margin:6px 0 0;padding-left:18px}
+.geo-help li{margin-top:3px}
+.send:disabled{opacity:.45;cursor:not-allowed}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px;color:var(--text);cursor:pointer}
 .check input{margin-top:3px;accent-color:var(--gold);width:18px;height:18px;flex:none}
 .hint{font-size:13px;color:var(--muted);margin:8px 0 0}
@@ -177,6 +182,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;fo
 
         <form id="checkout" novalidate hidden>
           <fieldset>
+            <legend class="label">Sua localização</legend>
+            <div class="geo" id="geo">
+              <p id="geoText">Atendemos só quem está em Getúlio Vargas. Para liberar o pedido, compartilhe sua localização.</p>
+              <button type="button" class="btn btn-line" id="geoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="geoBtnText">Compartilhar minha localização</span></button>
+              <div class="geo-help" id="geoHelp" hidden></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
             <legend class="label">Como você quer receber</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="mode" value="delivery" checked><span>Entrega<small id="feeLabel"></small></span></label>
@@ -184,11 +198,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;fo
             </div>
 
             <div id="deliveryFields">
-              <div class="geo" id="geo">
-                <p id="geoText">Entregamos somente em Getúlio Vargas. Confirme sua localização para liberar a entrega.</p>
-                <button type="button" class="btn btn-line" id="geoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Usar minha localização</button>
-                <label class="check" id="manualWrap" hidden><input type="checkbox" id="manual"><span>Não consegui compartilhar a localização. Confirmo que o endereço é em Getúlio Vargas.</span></label>
-              </div>
               <div class="grid2">
                 <label class="field">Rua<input name="street" autocomplete="address-line1" placeholder="Ex.: Av. Severiano de Almeida"></label>
                 <label class="field">Número<input name="number" inputmode="numeric" placeholder="229"></label>
@@ -228,6 +237,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;fo
 
           <ul class="errors" id="errors" aria-live="polite"></ul>
           <button class="btn btn-gold send" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Enviar pedido pelo WhatsApp</button>
+          <p class="note" id="sendNote"></p>
           <p class="note">O pedido é confirmado pela casa no WhatsApp, com o tempo de entrega.</p>
         </form>
       </div>
@@ -251,7 +261,10 @@ window.STORE = {
   deliveryFee: 7,          // placeholder
   minOrder: 30,            // placeholder, applies to delivery only
   center: { lat: -27.8911, lng: -52.2275 }, // Getúlio Vargas, RS (city centre)
-  radiusKm: 8,             // delivery area around the centre
+  regionKm: 12,            // customers must be within this distance to order at all (pickup included)
+  deliveryKm: 8,           // delivery area around the centre
+  maxAccuracyM: 1500,      // a reading less precise than this is not accepted (e.g. location guessed from the internet provider)
+  geoMaxAgeMin: 30,        // a confirmed location is asked again after this many minutes
   pixKey: '',              // placeholder: fill in to show the key at checkout
   sampleMenu: true,        // shows the "sample menu" notice in the footer
   // Delivery hours by weekday (0 = Sunday), in America/Sao_Paulo time.
@@ -259,25 +272,25 @@ window.STORE = {
   districts: ['Centro', 'São Cristóvão', 'São Pedro', 'Santa Catarina', 'Navegantes', 'Bela Vista', 'Industrial', 'Vila Nova'],
   menu: [
     { id: 'lanches', name: 'Lanches', info: 'Pão da casa, servidos com batata palha.', items: [
-      { id: 'x-salada', name: 'X-Salada', desc: 'Hambúrguer bovino, queijo, alface, tomate e maionese da casa.', price: 28 },
-      { id: 'x-bacon', name: 'X-Bacon', desc: 'Hambúrguer bovino, queijo, bacon crocante, alface e tomate.', price: 32 },
-      { id: 'x-tudo', name: 'X-Tudo', desc: 'Hambúrguer, frango, bacon, calabresa, ovo, queijo, presunto e salada.', price: 42 },
-      { id: 'x-frango', name: 'X-Frango', desc: 'Peito de frango grelhado, queijo, milho, alface e tomate.', price: 30 },
-      { id: 'cachorro-quente', name: 'Cachorro-quente', desc: 'Duas salsichas, molho, milho, ervilha, queijo ralado e batata palha.', price: 22 }
+      { id: 'x-salada', name: 'X-Salada', desc: 'Hambúrguer bovino, queijo, alface, tomate e maionese da casa.', price: 28, img: 'img/x-salada.svg' },
+      { id: 'x-bacon', name: 'X-Bacon', desc: 'Hambúrguer bovino, queijo, bacon crocante, alface e tomate.', price: 32, img: 'img/x-bacon.svg' },
+      { id: 'x-tudo', name: 'X-Tudo', desc: 'Hambúrguer, frango, bacon, calabresa, ovo, queijo, presunto e salada.', price: 42, img: 'img/x-tudo.svg' },
+      { id: 'x-frango', name: 'X-Frango', desc: 'Peito de frango grelhado, queijo, milho, alface e tomate.', price: 30, img: 'img/x-frango.svg' },
+      { id: 'cachorro-quente', name: 'Cachorro-quente', desc: 'Duas salsichas, molho, milho, ervilha, queijo ralado e batata palha.', price: 22, img: 'img/cachorro-quente.svg' }
     ]},
     { id: 'pizzas', name: 'Pizzas', info: 'Grande, 8 fatias.', items: [
       { id: 'pz-calabresa', name: 'Calabresa', desc: 'Molho, muçarela, calabresa e cebola.', price: 65, img: '../img/pizza.jpg' },
       { id: 'pz-frango', name: 'Frango com catupiry', desc: 'Molho, muçarela, frango desfiado e catupiry.', price: 69, img: '../img/pizza2.jpg' },
-      { id: 'pz-chocolate', name: 'Chocolate com morango', desc: 'Pizza doce com chocolate ao leite e morangos.', price: 72 }
+      { id: 'pz-chocolate', name: 'Chocolate com morango', desc: 'Pizza doce com chocolate ao leite e morangos.', price: 72, img: 'img/pz-chocolate.svg' }
     ]},
     { id: 'porcoes', name: 'Porções', info: 'Para dividir.', items: [
       { id: 'fritas', name: 'Batata frita', desc: 'Porção de 500 g, com maionese da casa.', price: 32, img: '../img/fritas.jpg' },
       { id: 'sushi-combo', name: 'Combo de sushi', desc: '20 peças variadas de salmão.', price: 75, img: '../img/sushi-prato.jpg' }
     ]},
     { id: 'bebidas', name: 'Bebidas', info: '', items: [
-      { id: 'refri-lata', name: 'Refrigerante lata', desc: '350 ml.', price: 7 },
-      { id: 'refri-2l', name: 'Refrigerante 2 litros', desc: 'Coca-Cola, Guaraná ou Sprite.', price: 16 },
-      { id: 'suco', name: 'Suco natural', desc: '500 ml. Laranja ou limão.', price: 12 }
+      { id: 'refri-lata', name: 'Refrigerante lata', desc: '350 ml.', price: 7, img: 'img/refri-lata.svg' },
+      { id: 'refri-2l', name: 'Refrigerante 2 litros', desc: 'Coca-Cola, Guaraná ou Sprite.', price: 16, img: 'img/refri-2l.svg' },
+      { id: 'suco', name: 'Suco natural', desc: '500 ml. Laranja ou limão.', price: 12, img: 'img/suco.svg' }
     ]}
   ]
 };
@@ -326,7 +339,7 @@ const openState = () => {
 const state = openState();
 $('status').textContent = state.text;
 $('status').classList.toggle('open', state.open);
-$('facts').innerHTML = '<span>Taxa de entrega <b>' + money(S.deliveryFee) + '</b></span><span>Pedido mínimo para entrega <b>' + money(S.minOrder) + '</b></span><span>Retirada <b>sem taxa</b></span>';
+$('facts').innerHTML = '<span>Taxa de entrega <b>' + money(S.deliveryFee) + '</b></span><span>Pedido mínimo para entrega <b>' + money(S.minOrder) + '</b></span><span>Retirada <b>sem taxa</b></span><span>Só para quem está em <b>Getúlio Vargas</b></span>';
 $('feeLabel').textContent = '+ ' + money(S.deliveryFee);
 $('districts').innerHTML = S.districts.map((d) => '<option value="' + esc(d) + '">').join('');
 if (S.sampleMenu) $('sampleNote').textContent = 'Cardápio e preços de exemplo.';
@@ -371,7 +384,7 @@ function render() {
   $('lines').innerHTML = has ? cart.map((l) => {
     const it = itemsById.get(l.id);
     return '<div class="line"><div class="line-top"><div><div class="line-name">' + esc(it.name) + '</div><div class="line-sub">' + money(it.price * l.qty) + '</div></div>' + ctlHtml(l.id) + '</div>' +
-      '<input data-note="' + l.id + '" value="' + esc(l.note) + '" placeholder="Observação: sem cebola, bem passado..." maxlength="120" aria-label="Observação para ' + esc(it.name) + '"></div>';
+      '<input data-note="' + l.id + '" value="' + esc(l.note) + '" placeholder="Observação (opcional): sem cebola, gelo à parte..." maxlength="120" aria-label="Observação para ' + esc(it.name) + '"></div>';
   }).join('') : '<p class="empty">Seu carrinho está vazio.<br>Toque em + para adicionar um prato.</p>';
   $('totals').hidden = !has;
   form.hidden = !has;
@@ -386,6 +399,9 @@ function render() {
   $('barCount').textContent = 'Ver pedido (' + count() + ')';
   $('barTotal').textContent = money(total());
   updatePayment();
+  const ok = geoFresh();
+  form.querySelector('.send').disabled = !ok;
+  $('sendNote').textContent = ok ? '' : 'Compartilhe sua localização acima para liberar o envio.';
 }
 
 document.addEventListener('click', (e) => {
@@ -408,35 +424,83 @@ $('close').onclick = () => openSheet(false);
 $('shade').onclick = () => openSheet(false);
 addEventListener('keydown', (e) => { if (e.key === 'Escape') openSheet(false); });
 
-// ---- delivery area check (browser geolocation, no external API) ----
-let geo = { status: 'unknown', lat: null, lng: null, km: null };
+// ---- location check (browser geolocation, no external API) ----
+// Required for every order. This runs in the browser, so a technical user could fake it;
+// the store still gets the coordinates as a Maps link to double-check.
+let geo = { status: 'unknown' };
+const GEO_KEY = 'labodega-geo-v1';
 const distanceKm = (a, b) => {
   const r = (d) => (d * Math.PI) / 180, R = 6371;
   const dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 };
-const setGeo = (cls, text, showManual) => {
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const isAndroid = /Android/.test(navigator.userAgent);
+const deniedHelp = () => '<b>Como liberar a localização:</b><ol>' + (isIOS
+  ? '<li>Abra Ajustes &gt; Privacidade e Segurança &gt; Serviços de Localização e ative.</li><li>Em Ajustes &gt; Safari (ou Chrome) &gt; Localização, escolha "Perguntar" ou "Permitir".</li><li>Volte aqui e toque em tentar de novo.</li>'
+  : isAndroid
+    ? '<li>Ative a localização (GPS) na barra de atalhos do celular.</li><li>Toque no cadeado ao lado do endereço do site &gt; Permissões &gt; Localização &gt; Permitir.</li><li>Volte aqui e toque em tentar de novo.</li>'
+    : '<li>Clique no cadeado ao lado do endereço do site e permita a localização.</li><li>No computador a localização costuma ser imprecisa. Se der erro, faça o pedido pelo celular.</li>') + '</ol>';
+const setGeo = (cls, text, btnText, help) => {
   $('geo').className = 'geo' + (cls ? ' ' + cls : '');
   $('geoText').textContent = text;
-  $('manualWrap').hidden = !showManual;
+  $('geoBtn').hidden = !btnText;
+  if (btnText) $('geoBtnText').textContent = btnText;
+  $('geoHelp').hidden = !help;
+  $('geoHelp').innerHTML = help || '';
+  render();
 };
-$('geoBtn').onclick = () => {
-  if (!('geolocation' in navigator)) { geo.status = 'error'; setGeo('', 'Seu navegador não permite compartilhar a localização.', true); return; }
-  $('geoBtn').disabled = true;
-  setGeo('', 'Buscando sua localização...', false);
-  navigator.geolocation.getCurrentPosition((pos) => {
-    $('geoBtn').disabled = false;
-    geo = { status: 'checked', lat: pos.coords.latitude, lng: pos.coords.longitude, km: 0 };
-    geo.km = distanceKm(S.center, geo);
-    if (geo.km <= S.radiusKm) { geo.status = 'inside'; setGeo('ok', 'Localização confirmada em Getúlio Vargas. Ela vai junto no pedido para o motoboy.', false); $('geoBtn').hidden = true; }
-    else { geo.status = 'outside'; setGeo('out', 'Você está a ' + geo.km.toFixed(0) + ' km do centro de Getúlio Vargas, fora da área de entrega. Você pode retirar no balcão.', false); }
-  }, (err) => {
-    $('geoBtn').disabled = false;
-    geo.status = 'error';
-    setGeo('', err.code === 1 ? 'Você não permitiu o acesso à localização. Tente de novo ou confirme abaixo.' : 'Não foi possível pegar sua localização agora.', true);
-  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+const geoFresh = () => geo.status === 'inside' && Date.now() - geo.at < S.geoMaxAgeMin * 60000;
+const applyGeo = () => {
+  if (geo.status !== 'inside' && geo.status !== 'outside') return;
+  if (geo.status === 'outside') {
+    setGeo('out', 'Você está a ' + geo.km.toFixed(0) + ' km de Getúlio Vargas. O pedido online é só para quem está na cidade.', 'Verificar de novo');
+    return;
+  }
+  const canDeliver = geo.km <= S.deliveryKm;
+  setGeo('ok', 'Localização confirmada em Getúlio Vargas (precisão de ' + Math.round(geo.acc) + ' m).' + (canDeliver ? '' : ' Você está fora da área de entrega, mas pode retirar no balcão.'), '');
 };
+try {
+  const saved = JSON.parse(sessionStorage.getItem(GEO_KEY));
+  if (saved && saved.status === 'inside') { geo = saved; if (geoFresh()) applyGeo(); else geo = { status: 'unknown' }; }
+} catch (_) {}
+
+const locate = () => {
+  if (!window.isSecureContext || !('geolocation' in navigator)) {
+    setGeo('out', 'Este navegador não consegue compartilhar a localização. Abra o site no navegador do celular (Chrome ou Safari).', '');
+    return;
+  }
+  setGeo('wait', 'Buscando sua localização... Se o celular perguntar, toque em Permitir.', '');
+  // Collect readings for a few seconds and keep the most precise one: the first fix is often coarse.
+  let best = null, done = false;
+  const finish = (err) => {
+    if (done) return; done = true;
+    navigator.geolocation.clearWatch(watch); clearTimeout(timer);
+    if (!best) {
+      geo = { status: 'error' };
+      if (err && err.code === 1) setGeo('out', 'Você não permitiu o acesso à localização. Sem ela não conseguimos aceitar o pedido.', 'Tentar de novo', deniedHelp());
+      else setGeo('out', 'Não conseguimos pegar sua localização. Confira se o GPS está ligado e tente de novo.', 'Tentar de novo', isIOS || isAndroid ? '' : deniedHelp());
+      return;
+    }
+    const pos = { lat: best.coords.latitude, lng: best.coords.longitude };
+    if (best.coords.accuracy > S.maxAccuracyM) {
+      geo = { status: 'error' };
+      setGeo('out', 'Sua localização veio imprecisa (cerca de ' + (best.coords.accuracy / 1000).toFixed(1) + ' km). Ligue o GPS ou vá para perto de uma janela e tente de novo.', 'Tentar de novo', isIOS || isAndroid ? '' : deniedHelp());
+      return;
+    }
+    const km = distanceKm(S.center, pos);
+    geo = { status: km <= S.regionKm ? 'inside' : 'outside', lat: pos.lat, lng: pos.lng, acc: best.coords.accuracy, km, at: Date.now() };
+    try { sessionStorage.setItem(GEO_KEY, JSON.stringify(geo)); } catch (_) {}
+    applyGeo();
+  };
+  const watch = navigator.geolocation.watchPosition((p) => {
+    if (!best || p.coords.accuracy < best.coords.accuracy) best = p;
+    if (best.coords.accuracy <= 100) finish();
+  }, (err) => { if (err.code === 1 || !best) finish(err); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+  const timer = setTimeout(() => finish(), 9000);
+};
+$('geoBtn').onclick = locate;
 
 // ---- form behaviour ----
 function updatePayment() {
@@ -456,11 +520,11 @@ const parseMoney = (s) => { const v = parseFloat(String(s).replace(/[^\d,.]/g, '
 function validate() {
   const errs = [];
   const delivery = mode() === 'delivery';
+  if (!geoFresh()) errs.push(geo.status === 'inside' ? 'Sua localização expirou. Compartilhe de novo.' : 'Compartilhe sua localização em Getúlio Vargas para enviar o pedido.');
   if (!form.name.value.trim()) errs.push('Coloque seu nome.');
   if (delivery) {
     if (subtotal() < S.minOrder) errs.push('O pedido mínimo para entrega é ' + money(S.minOrder) + '.');
-    if (geo.status === 'outside') errs.push('Seu endereço está fora da área de entrega. Escolha retirar no balcão.');
-    else if (geo.status !== 'inside' && !$('manual').checked) errs.push('Confirme sua localização em Getúlio Vargas.');
+    if (geoFresh() && geo.km > S.deliveryKm) errs.push('Você está fora da área de entrega. Escolha retirar no balcão.');
     if (!form.street.value.trim() || !form.number.value.trim()) errs.push('Informe a rua e o número.');
     if (!form.district.value.trim()) errs.push('Informe o bairro.');
   }
@@ -489,11 +553,10 @@ function message() {
     L.push('*Entrega*');
     L.push(form.street.value.trim() + ', ' + form.number.value.trim() + ' · ' + form.district.value.trim());
     if (form.reference.value.trim()) L.push('Ref.: ' + form.reference.value.trim());
-    if (geo.status === 'inside') L.push('Localização (confirmada em Getúlio Vargas): https://maps.google.com/?q=' + geo.lat.toFixed(6) + ',' + geo.lng.toFixed(6));
-    else L.push('Localização não compartilhada; cliente confirmou que é em Getúlio Vargas.');
   } else {
     L.push('*Retirada no balcão*');
   }
+  L.push('Localização do cliente (precisão ' + Math.round(geo.acc) + ' m, ' + geo.km.toFixed(1) + ' km do centro): https://maps.google.com/?q=' + geo.lat.toFixed(6) + ',' + geo.lng.toFixed(6));
   L.push('');
   const pay = form.pay.value;
   if (pay === 'pix') L.push('*Pagamento:* Pix');
@@ -509,6 +572,7 @@ function message() {
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (!geoFresh()) { geo = { status: 'unknown' }; setGeo('', 'Sua localização precisa ser confirmada de novo antes de enviar.', 'Compartilhar minha localização'); }
   if (!validate()) { $('errors').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   window.open('https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(message()), '_blank', 'noopener');
 });
