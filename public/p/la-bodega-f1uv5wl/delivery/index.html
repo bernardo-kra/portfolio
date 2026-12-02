@@ -88,6 +88,18 @@ h1,h2,h3{font-family:var(--serif);color:var(--cream);font-weight:600;margin:0}
 .panel-close{display:none;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--cream);padding:4px 8px}
 .panel-body{overflow:auto;padding:4px 20px 20px;overscroll-behavior:contain}
 .empty{padding:30px 0;text-align:center;color:var(--muted)}
+.sent{padding:18px 0 6px}
+.sent-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(127,212,138,.14);color:var(--ok);font-size:13px;font-weight:600}
+.sent h3{font-size:26px;margin:14px 0 4px}
+.sent>p{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.sent ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sent li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sent li small{display:block;color:var(--muted);font-size:13px}
+.sent .sum{display:flex;justify-content:space-between;padding:12px 0 4px;font:600 22px/1.2 var(--serif);color:var(--gold2)}
+.sent .meta{font-size:14px;color:var(--text);margin:6px 0 0}
+.sent-actions{display:grid;gap:10px;margin-top:20px}
+.sent-actions .btn{width:100%}
+.sent .tip{font-size:13px;color:var(--muted);margin:14px 0 0}
 .line{padding:14px 0;border-bottom:1px solid var(--line)}
 .line-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .line-name{font-weight:600;color:var(--cream)}
@@ -179,6 +191,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;fo
     <aside class="panel" id="panel" aria-label="Seu pedido">
       <div class="panel-head"><h2>Seu pedido</h2><button class="panel-close" id="close" aria-label="Fechar">&times;</button></div>
       <div class="panel-body">
+        <div class="sent" id="sent" hidden></div>
         <div id="lines"></div>
         <div class="totals" id="totals" hidden></div>
 
@@ -304,12 +317,21 @@ const $ = (id) => document.getElementById(id);
 const money = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const itemsById = new Map(S.menu.flatMap((c) => c.items.map((i) => [i.id, i])));
-const STORAGE_KEY = 'labodega-cart-v1';
+const STORAGE_KEY = 'labodega-cart-v1';     // cart being built (kept across reloads until it is sent)
+const SENT_KEY = 'labodega-sent-v1';        // last order sent to WhatsApp
+const PROFILE_KEY = 'labodega-profile-v1';  // customer details reused on the next order
+const SENT_TTL_H = 12;                      // the "order sent" screen is shown for this long
 
 // ---- cart state (persisted per browser when storage is available) ----
 let cart = [];
 try { cart = (JSON.parse(localStorage.getItem(STORAGE_KEY)) || []).filter((l) => itemsById.has(l.id) && l.qty > 0); } catch (_) { cart = []; }
 const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (_) {} };
+let sent = null;
+try {
+  sent = JSON.parse(localStorage.getItem(SENT_KEY));
+  if (!sent || !Array.isArray(sent.items) || Date.now() - sent.at > SENT_TTL_H * 3600000) { sent = null; localStorage.removeItem(SENT_KEY); }
+} catch (_) { sent = null; }
+const saveSent = () => { try { if (sent) localStorage.setItem(SENT_KEY, JSON.stringify(sent)); else localStorage.removeItem(SENT_KEY); } catch (_) {} };
 const qtyOf = (id) => cart.reduce((n, l) => n + (l.id === id ? l.qty : 0), 0);
 const setQty = (id, delta) => {
   const line = cart.find((l) => l.id === id);
@@ -398,9 +420,10 @@ function render() {
       '<div class="grand"><span>Total</span><span>' + money(total()) + '</span></div>' +
       (below ? '<div class="min">Faltam ' + money(S.minOrder - subtotal()) + ' para o pedido mínimo de entrega.</div>' : '');
   }
-  $('barBtn').hidden = !has;
-  $('barCount').textContent = 'Ver pedido (' + count() + ')';
-  $('barTotal').textContent = money(total());
+  renderSent(has);
+  $('barBtn').hidden = !has && !sent;
+  $('barCount').textContent = has ? 'Ver pedido (' + count() + ')' : 'Pedido enviado';
+  $('barTotal').textContent = has ? money(total()) : 'Ver';
   updatePayment();
   const ok = geoFresh();
   form.querySelector('.send').disabled = !ok;
@@ -416,6 +439,56 @@ $('lines').addEventListener('input', (e) => {
   const l = cart.find((x) => x.id === e.target.dataset.note);
   if (l) { l.note = e.target.value; save(); }
 });
+
+// ---- order sent screen ----
+function renderSent(hasCart) {
+  const box = $('sent');
+  box.hidden = hasCart || !sent;
+  if (box.hidden) return;
+  const when = new Date(sent.at);
+  const sameDay = when.toDateString() === new Date().toDateString();
+  const time = when.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  box.innerHTML = '<span class="sent-badge">✓ Pedido enviado ' + (sameDay ? 'hoje' : 'ontem') + ' às ' + time + '</span>' +
+    '<h3>Obrigado, ' + esc(sent.name.split(' ')[0]) + '!</h3><p>A casa confirma o pedido e o tempo de ' + (sent.mode === 'delivery' ? 'entrega' : 'retirada') + ' pelo WhatsApp.</p>' +
+    '<ul>' + sent.items.map((l) => '<li><span>' + l.qty + 'x ' + esc(l.name) + (l.note ? '<small>' + esc(l.note) + '</small>' : '') + '</span><span>' + money(l.price * l.qty) + '</span></li>').join('') + '</ul>' +
+    '<div class="sum"><span>Total</span><span>' + money(sent.total) + '</span></div>' +
+    '<p class="meta">' + esc(sent.summary) + '</p>' +
+    '<div class="sent-actions">' +
+      '<button type="button" class="btn btn-gold" data-sent="new">Fazer um novo pedido</button>' +
+      '<button type="button" class="btn btn-line" data-sent="resend">Abrir no WhatsApp de novo</button>' +
+      '<button type="button" class="btn btn-line" data-sent="edit">Corrigir este pedido</button>' +
+    '</div>' +
+    '<p class="tip">Se o WhatsApp não abriu ou você não tocou em enviar, use "Abrir no WhatsApp de novo". Para mudar algo, use "Corrigir este pedido" e envie de novo: a casa considera a última mensagem.</p>';
+}
+$('sent').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sent]');
+  if (!b || !sent) return;
+  if (b.dataset.sent === 'resend') { window.open('https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(sent.text), '_blank', 'noopener'); return; }
+  if (b.dataset.sent === 'edit') {
+    cart = sent.items.filter((l) => itemsById.has(l.id)).map((l) => ({ id: l.id, qty: l.qty, note: l.note || '' }));
+    save();
+  }
+  sent = null; saveSent();
+  render();
+  if (b.dataset.sent === 'new') { openSheet(false); scrollTo({ top: 0, behavior: 'smooth' }); toast('Novo pedido: escolha os pratos'); }
+});
+
+// ---- customer details (kept for the next order; change amount and notes are not) ----
+const PROFILE_FIELDS = ['name', 'street', 'number', 'district', 'reference'];
+const PROFILE_CHOICES = ['mode', 'pay', 'card'];
+try {
+  const pr = JSON.parse(localStorage.getItem(PROFILE_KEY)) || {};
+  PROFILE_FIELDS.forEach((f) => { if (typeof pr[f] === 'string') form[f].value = pr[f]; });
+  PROFILE_CHOICES.forEach((f) => { const r = pr[f] && form.querySelector('input[name="' + f + '"][value="' + CSS.escape(pr[f]) + '"]'); if (r) r.checked = true; });
+} catch (_) {}
+const saveProfile = () => {
+  const pr = {};
+  PROFILE_FIELDS.forEach((f) => { pr[f] = form[f].value.trim(); });
+  PROFILE_CHOICES.forEach((f) => { pr[f] = form[f].value; });
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify(pr)); } catch (_) {}
+};
+form.addEventListener('input', saveProfile);
+form.addEventListener('change', saveProfile);
 
 let toastTimer;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1600); }
@@ -577,7 +650,22 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!geoFresh()) { geo = { status: 'unknown' }; setGeo('', 'Sua localização precisa ser confirmada de novo antes de enviar.', 'Compartilhar minha localização'); }
   if (!validate()) { $('errors').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
-  window.open('https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(message()), '_blank', 'noopener');
+  const text = message();
+  window.open('https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  // Move the order out of the cart: reopening the page shows it as sent instead of a cart ready to send again.
+  const pay = form.pay.value;
+  sent = {
+    at: Date.now(), text, name: form.name.value.trim(), mode: mode(), total: total(),
+    items: cart.map((l) => { const it = itemsById.get(l.id); return { id: l.id, qty: l.qty, note: l.note.trim(), name: it.name, price: it.price }; }),
+    summary: (mode() === 'delivery' ? 'Entrega em ' + form.street.value.trim() + ', ' + form.number.value.trim() : 'Retirada no balcão') + ' · ' +
+      (pay === 'pix' ? 'Pix' : pay === 'card' ? 'Cartão de ' + form.card.value : 'Dinheiro')
+  };
+  saveSent();
+  saveProfile();
+  cart = []; save();
+  form.change.value = ''; form.notes.value = ''; $('noChange').checked = false;
+  render();
+  $('panel').querySelector('.panel-body').scrollTop = 0;
 });
 
 render();
