@@ -55,9 +55,9 @@ GOOGLE_CLIENT_ID=
 ## Google sign-in
 
 Create an OAuth client of type **Web application** in Google Cloud / Google Auth
-Platform. Configure the authorized JavaScript origins: `https://bernardo-kra.github.io`
+Platform. Configure the authorized JavaScript origins: `https://bernardokra.com.br`, `https://www.bernardokra.com.br`
 and `http://localhost:5173` for development. Register the policy URL:
-`https://bernardo-kra.github.io/privacy`. Configure audience/testers and the
+`https://bernardokra.com.br/privacy`. Configure audience/testers and the
 consent screen according to the app's status on Google.
 
 Use the same public identifier in `VITE_GOOGLE_CLIENT_ID` (frontend, at build
