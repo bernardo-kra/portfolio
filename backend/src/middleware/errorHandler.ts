@@ -22,7 +22,7 @@ export const errorHandler = (
         ? 'Requisição muito grande'
         : 'Não foi possível concluir a requisição';
 
-  logger.error('Erro:', {
+  logger.error('Error:', {
     message: err.message,
     stack: err.stack,
     statusCode,

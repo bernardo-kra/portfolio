@@ -1,35 +1,35 @@
-/* 📱 Utilitários de Responsividade */
+/* 📱 Responsiveness Utilities */
 
-/* Garantir que todos os elementos respeitem o container */
+/* Make sure every element respects the container */
 * {
   box-sizing: border-box;
 }
 
-/* Prevenir overflow horizontal */
+/* Prevent horizontal overflow */
 html, body {
   width: 100%;
   max-width: 100vw;
 }
 
-/* Garantir que todos os elementos respeitem a largura da tela */
+/* Make sure every element respects the screen width */
 * {
   box-sizing: border-box;
 }
 
-/* Prevenir overflow em containers principais */
+/* Prevent overflow in main containers */
 .container, .po__container, .container-responsive {
   width: 100%;
   max-width: 100vw;
 }
 
-/* Prevenir overflow em seções e cards */
+/* Prevent overflow in sections and cards */
 section, article, aside, main, .card, .section {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
 }
 
-/* Garantir que textos quebrem corretamente */
+/* Make sure text wraps correctly */
 h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   word-wrap: break-word;
   overflow-wrap: break-word;
@@ -37,13 +37,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   max-width: 100%;
 }
 
-/* Imagens responsivas */
+/* Responsive images */
 img, video, canvas, audio, iframe, embed, object {
   max-width: 100%;
   height: auto;
 }
 
-/* Texto responsivo */
+/* Responsive text */
 .text-responsive {
   font-size: var(--font-size-base);
 }
@@ -60,7 +60,7 @@ img, video, canvas, audio, iframe, embed, object {
   font-size: var(--font-size-xl);
 }
 
-/* Espaçamentos responsivos */
+/* Responsive spacing */
 .spacing-responsive {
   padding: var(--spacing-md);
   margin: var(--spacing-md);
@@ -76,28 +76,28 @@ img, video, canvas, audio, iframe, embed, object {
   margin: var(--spacing-lg);
 }
 
-/* Container responsivo */
+/* Responsive container */
 .container-responsive {
   max-width: var(--container-max-width);
   padding: 0 var(--container-padding);
   margin: 0 auto;
 }
 
-/* Grid responsivo */
+/* Responsive grid */
 .grid-responsive {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(clamp(250px, 300px, 350px), 1fr));
   gap: var(--spacing-md);
 }
 
-/* Flex responsivo */
+/* Responsive flex */
 .flex-responsive {
   display: flex;
   gap: var(--spacing-sm);
   flex-wrap: wrap;
 }
 
-/* Breakpoints específicos */
+/* Specific breakpoints */
 @media (max-width: 1200px) {
   .container-responsive {
     max-width: 95vw;

@@ -30,7 +30,7 @@ app.use('/api', (_req, res, next) => {
   next();
 });
 
-// Middlewares de segurança
+// Security middlewares
 app.use(suspiciousActivityDetector);
 app.use(securityLoggerMiddleware);
 
@@ -46,7 +46,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Rate limiting geral para todas as APIs
+// General rate limiting for all APIs
 app.use('/api', generalRateLimit);
 app.use('/api', routes);
 
@@ -54,7 +54,7 @@ app.use(notFound);
 app.use(errorHandler);
 
 app.listen(PORT, () => {
-  logger.log(`🚀 Servidor rodando na porta ${PORT}`);
+  logger.log(`🚀 Server running on port ${PORT}`);
   logger.log(`📊 Ambiente: ${process.env.NODE_ENV || 'development'}`);
   logger.log(`🔗 Health check: http://localhost:${PORT}/api/health`);
 });

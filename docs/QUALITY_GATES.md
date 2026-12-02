@@ -1,24 +1,24 @@
-# Quality gates e plano de migração
+# Quality gates and migration plan
 
-Medição de instalação: 2026-10-06. React 19 / Vite / TypeScript, Express / Firebase Admin e testes Node, gerenciados por npm. ESLint 9.39.5. Fontes em src/, backend/src/ e api/. Aliases @src, @components, @assets, @pages, @theme, @hooks e @context resolvidos pelos tsconfigs existentes.
+Installation measurement: 2026-10-06. React 19 / Vite / TypeScript, Express / Firebase Admin and Node tests, managed by npm. ESLint 9.39.5. Sources in src/, backend/src/ and api/. The @src, @components, @assets, @pages, @theme, @hooks and @context aliases are resolved by the existing tsconfigs.
 
-As três regras CommonJS foram copiadas sem alteração de [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit/tree/main/templates/eslint). O verificador original está em tests/qualityRules.verify.mjs e integra npm test. .prettierignore protege as cópias. Os configs mjs são adaptações dos exemplos do mesmo fornecedor.
+The three CommonJS rules were copied unchanged from [vibe-coding-toolkit](https://github.com/soumatheusgomes/vibe-coding-toolkit/tree/main/templates/eslint). The original verifier lives in tests/qualityRules.verify.mjs and is part of npm test. .prettierignore protects the copies. The mjs configs are adaptations of the same vendor's examples.
 
-## Escopo e limites
+## Scope and limits
 
-- Teto de 350 linhas físicas, incluindo comentários e linhas vazias; testes incluídos explicitamente. Nenhum teto foi aumentado.
-- O fornecedor ignora TODOS os arquivos chamados index.*, types.*, interfaces.*, constants.*, dtos.*, enums.* e vo.*, mesmo que contenham implementação. Isso é uma limitação real da regra copiada, não prova de que esses arquivos são pequenos. Não alteramos o plugin para esconder essa limitação.
-- UI em src/Pages, src/components e a entrada src/main.tsx não pode importar backend/src. Rotas backend e api/ não podem importar diretamente config/firebase.ts; devem usar repositórios. quality/no-direct-data-access reforça os nomes relativos/aliases atuais, import-x verifica a resolução real.
-- Único cliente do banco: db em backend/src/config/firebase.ts. Middleware e serviços de infraestrutura continuam consumidores legítimos.
-- Nenhum adaptador de logging existia na instalação. A etapa de refatoração criará adaptadores explícitos para browser, backend e serverless; só esses arquivos podem usar console.
-- O lint rápido não monta programa TypeScript. npm run lint:types é a etapa separada com projectService, nunca adicionada ao pre-commit.
-- Assets absolutos do Vite só resolvem quando o arquivo realmente existe sob public/. Dois CSS ausentes são diagnósticos reais, não excluídos da regra.
+- 350 physical line ceiling, including comments and blank lines; tests are explicitly included. No ceiling was raised.
+- The vendor ignores ALL files named index.*, types.*, interfaces.*, constants.*, dtos.*, enums.* and vo.*, even if they contain implementation. This is a real limitation of the copied rule, not proof that those files are small. We did not change the plugin to hide this limitation.
+- UI in src/Pages, src/components and the src/main.tsx entry must not import backend/src. Backend routes and api/ must not import config/firebase.ts directly; they must use repositories. quality/no-direct-data-access enforces the current relative names/aliases, import-x checks the real resolution.
+- Single database client: db in backend/src/config/firebase.ts. Middleware and infrastructure services remain legitimate consumers.
+- No logging adapter existed at installation time. The refactoring stage will create explicit adapters for browser, backend and serverless; only those files may use console.
+- The fast lint does not build a TypeScript program. npm run lint:types is the separate stage with projectService, never added to pre-commit.
+- Absolute Vite assets only resolve when the file actually exists under public/. Two missing CSS files are real diagnostics, not excluded from the rule.
 
-## Baseline medido (instalação, antes de refatorar)
+## Measured baseline (installation, before refactoring)
 
-Rápido: 171 avisos, 0 erros. Com tipos: 1078 avisos, 0 erros. Regras com zero violações começam em error; as demais têm contagem de baseline junto à configuração e ficam em warn durante a migração.
+Fast: 171 warnings, 0 errors. With types: 1078 warnings, 0 errors. Rules with zero violations start as error; the rest carry a baseline count next to the configuration and stay as warn during the migration.
 
-| Regra (lint rápido) | Avisos |
+| Rule (fast lint) | Warnings |
 | --- | ---: |
 | complexity | 42 |
 | quality/no-direct-console | 39 |
@@ -32,7 +32,7 @@ Rápido: 171 avisos, 0 erros. Com tipos: 1078 avisos, 0 erros. Regras com zero v
 | max-params | 2 |
 | max-nested-callbacks | 1 |
 
-| Regra (lint com tipos, inclui rápido) | Avisos |
+| Rule (typed lint, includes fast) | Warnings |
 | --- | ---: |
 | @typescript-eslint/no-unsafe-member-access | 590 |
 | @typescript-eslint/no-unsafe-argument | 188 |
@@ -54,7 +54,7 @@ Rápido: 171 avisos, 0 erros. Com tipos: 1078 avisos, 0 erros. Regras com zero v
 | @typescript-eslint/no-unsafe-return | 2 |
 | max-nested-callbacks | 1 |
 
-| Arquivo | Avisos com tipos |
+| File | Typed warnings |
 | --- | ---: |
 | src/components/generative/PatternCanvas/InfiniteGenerator.ts | 770 |
 | backend/src/routes/chat.ts | 30 |
@@ -131,54 +131,54 @@ Rápido: 171 avisos, 0 erros. Com tipos: 1078 avisos, 0 erros. Regras com zero v
 | src/i18n/pt.ts | 1 |
 | tests/security.test.mjs | 1 |
 
-## Lote de tamanho: exatamente três arquivos
+## Size batch: exactly three files
 
-1. InfiniteGenerator.ts (4058 linhas): estado, atualização e desenho de múltiplos fenômenos cósmicos. Costuras: cada fenômeno astronômico, geração/eventos, formas e colisões; tipos de estado e payloads explícitos. Preservar exports InfiniteGenerator e CosmicSettings e assinaturas públicas (constructor, render, updateSettings). Comparar comandos Canvas e estado com referência anterior sob RNG determinístico, incluindo eventos e colisões.
-2. SignalConsole.tsx (745): operação de interceptação e painéis de UI. Costuras: hooks de efeitos/controle e painéis especializados. Preservar default SignalConsole, props e comportamentos de foco, idioma, áudio, cancelamento e reinício.
-3. security.test.mjs (671): harness Express/Firebase/Google e cenários de autenticação/chat/validação. Costuras: harness compartilhado e grupos de casos por domínio. Manter entrada original, ordem de registro e limpeza; nenhum export público existente.
+1. InfiniteGenerator.ts (4058 lines): state, update and drawing of multiple cosmic phenomena. Seams: each astronomical phenomenon, generation/events, shapes and collisions; explicit state types and payloads. Preserve the InfiniteGenerator and CosmicSettings exports and the public signatures (constructor, render, updateSettings). Compare Canvas commands and state with the previous reference under a deterministic RNG, including events and collisions.
+2. SignalConsole.tsx (745): interception operation and UI panels. Seams: effect/control hooks and specialized panels. Preserve the SignalConsole default export, props and the focus, language, audio, cancellation and restart behaviors.
+3. security.test.mjs (671): Express/Firebase/Google harness and authentication/chat/validation scenarios. Seams: shared harness and case groups per domain. Keep the original entry point, registration order and cleanup; there is no existing public export.
 
-Cada arquivo será separado, validado com typecheck/test/lint e commitado antes do próximo. Não iniciar um quarto arquivo por tamanho. Extrações de repositórios ou de lógica para outras regras podem incidentalmente reduzir outros arquivos; isso será relatado separadamente.
+Each file will be split, validated with typecheck/test/lint and committed before the next one. Do not start a fourth file for size. Extracting repositories or logic for other rules may incidentally shrink other files; that will be reported separately.
 
-## Decisão de risco
+## Risk decision
 
-O motor InfiniteGenerator concentra 770 avisos na primeira medição com tipos (734 de tipos e 36 rápidos), 4058 linhas e mais de 100 métodos. A: corrigir tudo preservando comportamento (padrão expresso no prompt se não houver resposta); B: dívida explícita; C: mudar escopo, que seria alteração de configuração e não correção. Pergunta enviada ao usuário antes da implementação. Sem resposta após oportunidade razoável, seguimos A conforme padrão solicitado. Nenhuma flexibilização de teto ou ocultação do motor.
+The InfiniteGenerator engine concentrated 770 warnings in the first typed measurement (734 type warnings and 36 fast ones), 4058 lines and more than 100 methods. A: fix everything while preserving behavior (the default stated in the prompt if there is no answer); B: explicit debt; C: change the scope, which would be a configuration change and not a fix. The question was sent to the user before implementation. With no answer after a reasonable opportunity, we follow A as the requested default. No ceiling relaxation or hiding of the engine.
 
-## Ondas e despacho
+## Waves and dispatch
 
-Seguir [parallel wave dispatch](https://raw.githubusercontent.com/soumatheusgomes/vibe-coding-toolkit/main/docs/prompts/05-parallel-wave-dispatch.md): implementadores não fazem commits; orquestrador captura HEAD imediatamente antes de cada commit, um por vez em ordem fixa. Revisores independentes trabalham após os commits da onda. Worktrees isolados evitam que verificações incluam alterações parciais de outros agentes.
+Follow [parallel wave dispatch](https://raw.githubusercontent.com/soumatheusgomes/vibe-coding-toolkit/main/docs/prompts/05-parallel-wave-dispatch.md): implementers do not commit; the orchestrator captures HEAD right before each commit, one at a time in a fixed order. Independent reviewers work after the wave's commits. Isolated worktrees keep checks from including other agents' partial changes.
 
-| Onda | ID | Files | Depends-on | Owner |
+| Wave | ID | Files | Depends-on | Owner |
 | --- | --- | --- | --- | --- |
-| 0 | T00 | eslint.config.*, eslint.typed.config.mjs, eslint-rules/**, tests/qualityRules.verify.mjs, package*.json, .prettierignore, docs/QUALITY_GATES.md | none | orquestrador/tooling |
+| 0 | T00 | eslint.config.*, eslint.typed.config.mjs, eslint-rules/**, tests/qualityRules.verify.mjs, package*.json, .prettierignore, docs/QUALITY_GATES.md | none | orchestrator/tooling |
 | 1 | T01 | src/components/generative/PatternCanvas/InfiniteGenerator.ts, src/components/generative/PatternCanvas/cosmic/**, tests/cosmic*.test.mjs, tests/cosmic/** | T00 | TypeScript/Canvas |
-| 1 | T04 | backend/src/** exceto config/firebase.ts (permitido só import de logger), api/**, tests/repository*.test.mjs | T00 | backend/segurança |
-| 1 | T05 | src/** exceto src/components/generative/PatternCanvas/** e src/Pages/Experimental3D/**, tests/frontend*.test.mjs | T00 | React/TypeScript |
-| 2 | T02 | src/Pages/Experimental3D/SignalConsole.tsx, src/Pages/Experimental3D/signal/** | T01 e revisões da onda 1 | React/interceptação |
-| 3 | T03 | tests/security.test.mjs, tests/security/** | T02 e revisão | testes/segurança |
-| 4 | T06 | eslint.config.mjs, eslint.typed.config.mjs, docs/QUALITY_GATES.md | T03 e revisão | orquestrador/tooling |
+| 1 | T04 | backend/src/** except config/firebase.ts (only the logger import is allowed), api/**, tests/repository*.test.mjs | T00 | backend/security |
+| 1 | T05 | src/** except src/components/generative/PatternCanvas/** and src/Pages/Experimental3D/**, tests/frontend*.test.mjs | T00 | React/TypeScript |
+| 2 | T02 | src/Pages/Experimental3D/SignalConsole.tsx, src/Pages/Experimental3D/signal/** | T01 and wave 1 reviews | React/interception |
+| 3 | T03 | tests/security.test.mjs, tests/security/** | T02 and review | tests/security |
+| 4 | T06 | eslint.config.mjs, eslint.typed.config.mjs, docs/QUALITY_GATES.md | T03 and review | orchestrator/tooling |
 
-T01, T04 e T05 são disjuntos; commits na ordem T01, T04, T05. Antes de ampliar um escopo incerto, serializar e registrar. Revisores: TypeScript/Canvas para T01, segurança/Node para T04, React/TypeScript para T05/T02, segurança/testes para T03. Revisão integral final por React/TypeScript e segurança/Node.
+T01, T04 and T05 are disjoint; commits go in the order T01, T04, T05. Before widening an uncertain scope, serialize and record it. Reviewers: TypeScript/Canvas for T01, security/Node for T04, React/TypeScript for T05/T02, security/tests for T03. Final full review by React/TypeScript and security/Node.
 
-Revisão independente de T00: fechou uma lacuna de imports resolvidos em src/main.tsx e api/. O teste tests/qualityBoundaries.test.mjs cobre extensões .js/.ts/sem extensão, aliases de binding, namespace, repositórios legítimos e assets existentes/ausentes do Vite. A adaptação não altera fontes de produção ou a contagem de baseline. .gitattributes protege as cópias CommonJS e o verificador também no checkout Windows.
+Independent review of T00: closed a gap in resolved imports in src/main.tsx and api/. The tests/qualityBoundaries.test.mjs test covers .js/.ts/extensionless files, binding aliases, namespaces, legitimate repositories and existing/missing Vite assets. The adaptation does not change production sources or the baseline count. .gitattributes also protects the CommonJS copies and the verifier on Windows checkouts.
 
-## Pegadinhas (copiar em cada briefing)
+## Gotchas (copy into every briefing)
 
-1. O teto conta todas as linhas, inclusive vazias/comentários, e o fornecedor isenta index.* pelo nome; não criar index.ts com implementação para burlar o teto.
-2. Preservar exports/assinaturas públicas, ordem de inicialização, Math.random, datas, callbacks, efeitos, foco e streams; extração não é mudança de recurso.
-3. Não usar any/assertions/supressões para calar tipos; cada payload precisa representar valores existentes. Nenhum novo eslint-disable, regra relaxada ou orçamento aumentado.
-4. Firebase continua mockável em backend/dist/config/firebase.js. Repositórios preservam consultas, spread order, transactions, batch, timestamps e status/JSON.
-5. role=admin não significa dono do chat: googleSub e email Google verificado determinam o dono. Preservar ordem de middleware, nonce de uso único/TTL/audience, hash idempotente e recibos apenas de mensagens recebidas/IDs explícitos.
-6. Promises em handlers/efeitos precisam preservar execução e tratamento de erro existentes; void sozinho não trata rejeição.
-7. Novo módulo pode trocar violação de tamanho por complexidade ou alargar retorno inferido. Verificar ambos os tiers e typecheck, sem cache de lint.
-8. Não editar configs, lockfile, docs ou arquivos de outra tarefa. Implementadores não fazem commits; relatar escopo/validação e parar.
-9. Dois componentes legados importam CSS ausente. Investigar consumo/histórico; não inventar estilos ou apagar export público silenciosamente. Correção não mecânica vira item separado para revisão humana.
+1. The ceiling counts every line, including blank lines/comments, and the vendor exempts index.* by name; do not create an index.ts with implementation to get around the ceiling.
+2. Preserve public exports/signatures, initialization order, Math.random, dates, callbacks, effects, focus and streams; an extraction is not a feature change.
+3. Do not use any/assertions/suppressions to silence types; every payload must represent existing values. No new eslint-disable, relaxed rule or increased budget.
+4. Firebase stays mockable in backend/dist/config/firebase.js. Repositories preserve queries, spread order, transactions, batch, timestamps and status/JSON.
+5. role=admin does not mean chat owner: googleSub and the verified Google email determine the owner. Preserve middleware order, single-use nonce/TTL/audience, idempotent hash and receipts only for received messages/explicit IDs.
+6. Promises in handlers/effects must preserve the existing execution and error handling; void alone does not handle rejection.
+7. A new module can trade a size violation for complexity or widen an inferred return type. Check both tiers and typecheck, without lint cache.
+8. Do not edit configs, the lockfile, docs or files from another task. Implementers do not commit; report scope/validation and stop.
+9. Two legacy components import missing CSS. Investigate usage/history; do not invent styles or silently delete a public export. A non-mechanical fix becomes a separate item for human review.
 
-## Critérios verificáveis
+## Verifiable criteria
 
-- npm run lint: zero avisos não relacionados ao lote de tamanho restante ou itens não mecânicos separados para revisão.
-- npm run lint:types: mesmo critério e zero avisos de tipos.
-- npm run typecheck: código 0; npm run build:backend: código 0.
-- npm test: código 0, incluindo verificador de três regras e comparação de renderização.
-- npm run build:full: código 0.
-- Reexecutar lint após cada arquivo do lote e no fim, relatar todos os restantes acima do teto; nenhuma nova violação transferida para módulos extraídos.
-- Registrar toda supressão nova e item não mecânico (ou listas vazias) e pareceres independentes. Nada será publicado nesta tarefa sem novo pedido.
+- npm run lint: zero warnings not related to the remaining size batch or to non-mechanical items set aside for review.
+- npm run lint:types: same criterion and zero type warnings.
+- npm run typecheck: exit code 0; npm run build:backend: exit code 0.
+- npm test: exit code 0, including the three-rule verifier and the render comparison.
+- npm run build:full: exit code 0.
+- Re-run lint after each file in the batch and at the end, report everything still above the ceiling; no new violation moved into extracted modules.
+- Record every new suppression and non-mechanical item (or empty lists) and the independent reviews. Nothing will be published in this task without a new request.

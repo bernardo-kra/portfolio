@@ -1,4 +1,4 @@
-/* Primitivas da landing. Os tokens (--l-*) vêm de Pages/LandingPage. */
+/* Landing primitives. The tokens (--l-*) come from Pages/LandingPage. */
 
 .section {
   position: relative;
@@ -72,7 +72,7 @@
   color: var(--l-muted);
 }
 
-/* Reveal único ao entrar na tela: sobe pouco, chega rápido, assenta devagar. */
+/* One-time reveal on entering the screen: rises a little, arrives fast, settles slowly. */
 .reveal {
   opacity: 0;
   transform: translate3d(0, 28px, 0);

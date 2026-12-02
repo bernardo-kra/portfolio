@@ -106,7 +106,7 @@ router.post(
         message: 'Login realizado com sucesso!',
       });
     } catch (error) {
-      logger.error('Erro ao fazer login:', error);
+      logger.error('Login failed:', error);
       res.status(500).json({
         success: false,
         error: { message: 'Erro ao fazer login' },
@@ -158,7 +158,7 @@ router.get(
         data: profile,
       });
     } catch (error) {
-      logger.error('Erro ao buscar perfil:', error);
+      logger.error('Failed to fetch profile:', error);
       res.status(500).json({
         success: false,
         error: { message: 'Erro ao buscar perfil' },

@@ -21,7 +21,7 @@ router.get('/projects', async (req: Request, res: Response) => {
       data: projects,
     });
   } catch (error) {
-    logger.error('Erro ao buscar projetos:', error);
+    logger.error('Failed to fetch projects:', error);
     res.status(500).json({
       success: false,
       error: { message: 'Erro ao buscar projetos' },
@@ -56,7 +56,7 @@ router.post('/projects', requireAdmin, async (req: Request, res: Response) => {
       data: { id: docRef.id, ...projectData },
     });
   } catch (error) {
-    logger.error('Erro ao criar projeto:', error);
+    logger.error('Failed to create project:', error);
     res.status(500).json({
       success: false,
       error: { message: 'Erro ao criar projeto' },
@@ -82,7 +82,7 @@ router.get('/projects/:id', async (req: Request, res: Response) => {
       data: { id: doc.id, ...doc.data() },
     });
   } catch (error) {
-    logger.error('Erro ao buscar projeto:', error);
+    logger.error('Failed to fetch project:', error);
     res.status(500).json({
       success: false,
       error: { message: 'Erro ao buscar projeto' },
@@ -111,7 +111,7 @@ router.put(
         data: { id: updatedDoc.id, ...updatedDoc.data() },
       });
     } catch (error) {
-      logger.error('Erro ao atualizar projeto:', error);
+      logger.error('Failed to update project:', error);
       res.status(500).json({
         success: false,
         error: { message: 'Erro ao atualizar projeto' },
@@ -134,7 +134,7 @@ router.delete(
         message: 'Projeto deletado com sucesso',
       });
     } catch (error) {
-      logger.error('Erro ao deletar projeto:', error);
+      logger.error('Failed to delete project:', error);
       res.status(500).json({
         success: false,
         error: { message: 'Erro ao deletar projeto' },

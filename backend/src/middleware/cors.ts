@@ -6,7 +6,7 @@ const corsOptions = {
     origin: string | undefined,
     callback: (err: Error | null, allow?: boolean) => void
   ) {
-    // Permitir requisições sem origin (ex: mobile apps, Postman)
+    // Allow requests without an origin (e.g. mobile apps, Postman)
     if (!origin) return callback(null, true);
 
     const allowedOrigins = [
@@ -15,7 +15,7 @@ const corsOptions = {
         : []),
       'https://bernardokra.com.br',
       'https://www.bernardokra.com.br',
-      // Endereço antigo: o GitHub redireciona para o domínio próprio.
+      // Old address: GitHub redirects it to the custom domain.
       'https://bernardo-kra.github.io',
       ...(process.env.NODE_ENV !== 'production'
         ? ['http://localhost:5174']
