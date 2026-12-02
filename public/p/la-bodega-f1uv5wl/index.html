@@ -201,6 +201,20 @@ footer p{margin:6px 0}
 .luz .ant{left:10px;top:50%;transform:translateY(-50%)}.luz .prox{right:10px;top:50%;transform:translateY(-50%)}
 .luz .ant svg,.luz .prox svg{width:30px;height:30px}
 
+/* delivery */
+.deliv{background:radial-gradient(ellipse at 80% 20%,rgba(168,100,47,.2),transparent 60%),var(--bg)}
+.deliv .miolo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.deliv p.t{font-size:19px;max-width:460px;margin:24px 0 30px}
+.deliv .passos{margin-bottom:34px}
+.deliv .acoes small{display:block;width:100%;font-size:13px;color:var(--mudo);margin-top:6px}
+.vitrine{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.vitrine a{display:block;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1;text-decoration:none;background:#1a140d}
+.vitrine a:nth-child(2){transform:translateY(34px)}.vitrine a:nth-child(4){transform:translateY(34px)}
+.vitrine img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.vitrine a:hover img{transform:scale(1.06)}
+.vitrine span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(0deg,rgba(8,6,4,.88),transparent);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 italic 21px/1.1 var(--serif);color:var(--creme)}
+.vitrine b{font:600 14px/1 var(--sans);font-style:normal;color:var(--ouro2);white-space:nowrap}
+
 /* aniversario */
 .aniv{background:radial-gradient(ellipse at 20% 30%,rgba(168,100,47,.18),transparent 60%),var(--bg2);border-block:1px solid var(--linha)}
 .aniv .miolo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
@@ -290,7 +304,9 @@ form.res .bt{justify-content:center;border:0;width:100%}
   .cit .nota{flex-direction:column;gap:10px;border-radius:18px}
   .barra-mob{display:flex}
   footer{padding-bottom:120px}
-  .aniv .miolo,.reserva .miolo,.faq .miolo{grid-template-columns:1fr}
+  .aniv .miolo,.reserva .miolo,.faq .miolo,.deliv .miolo{grid-template-columns:1fr}
+  .vitrine{gap:10px}.vitrine a:nth-child(2),.vitrine a:nth-child(4){transform:translateY(18px)}
+  .vitrine span{font-size:18px;padding:28px 12px 10px}
   form.res{grid-template-columns:1fr}
   .faixas{grid-template-columns:1fr 1fr;gap:4px 16px}
   .faq summary{font-size:21px}
@@ -311,7 +327,7 @@ form.res .bt{justify-content:center;border:0;width:100%}
     <a href="#galeria">Fotos</a>
     <a href="#aniversario">Aniversário</a>
     <a href="#visita">Visite</a>
-    <a href="delivery/">Delivery</a>
+    <a href="#delivery">Delivery</a>
     <a class="bt bt-ouro" href="#reservar">Reservar mesa</a>
   </nav>
 </div></header>
@@ -400,6 +416,26 @@ form.res .bt{justify-content:center;border:0;width:100%}
     <p class="hora-grande rv d2">11h30 às 13h30<small>Segunda a sábado</small></p>
     <p class="t rv d2">Buffet com pratos quentes, saladas e sobremesas, no centro da cidade. Bom para o almoço de trabalho e para o de família.</p>
     <a class="bt bt-lin rv d3" data-wa="Olá! Qual é o valor do almoço?">Perguntar o valor do almoço</a>
+  </div>
+</div></section>
+
+<section class="bloco deliv" id="delivery"><div class="miolo">
+  <div>
+    <p class="rot rv">Delivery La Bodega</p>
+    <h2 class="rv d1">A casa vai <em>até você</em></h2>
+    <p class="t rv d2">Lanches, pizzas, porções e bebidas com entrega em Getúlio Vargas ou retirada no balcão. Monte o pedido no cardápio online e ele chega pronto no WhatsApp da casa.</p>
+    <ol class="passos rv d3"><li>Escolha os pratos no cardápio</li><li>Confirme que você está em Getúlio Vargas</li><li>Escolha entrega ou retirada e como vai pagar</li><li>Envie o pedido pelo WhatsApp</li></ol>
+    <div class="acoes rv d3">
+      <a class="bt bt-ouro" href="delivery/">Fazer meu pedido</a>
+      <a class="bt bt-lin" href="delivery/#cat-pizzas">Ver as pizzas</a>
+      <small>Pix, cartão ou dinheiro. O motoboy já sai sabendo se leva maquininha ou troco.</small>
+    </div>
+  </div>
+  <div class="vitrine rv d1">
+    <a href="delivery/#cat-lanches"><img src="delivery/img/x-bacon.svg" alt="Ilustração de X-Bacon" loading="lazy"><span>Lanches</span></a>
+    <a href="delivery/#cat-pizzas"><img src="img/pizza2.jpg" alt="Pizza do La Bodega" loading="lazy"><span>Pizzas</span></a>
+    <a href="delivery/#cat-porcoes"><img src="img/sushi-prato.jpg" alt="Sushi servido no prato" loading="lazy"><span>Porções</span></a>
+    <a href="delivery/#cat-bebidas"><img src="delivery/img/suco.svg" alt="Ilustração de suco natural" loading="lazy"><span>Bebidas</span></a>
   </div>
 </div></section>
 
