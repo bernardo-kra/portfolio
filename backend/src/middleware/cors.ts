@@ -15,7 +15,7 @@ const corsOptions = {
         : []),
       'https://bernardokra.com.br',
       'https://www.bernardokra.com.br',
-      // Endereço antigo: o GitHub redireciona para o domínio próprio.
+      // Old address: GitHub redirects it to the custom domain.
       'https://bernardo-kra.github.io',
       ...(process.env.NODE_ENV !== 'production'
         ? ['http://localhost:5174']
