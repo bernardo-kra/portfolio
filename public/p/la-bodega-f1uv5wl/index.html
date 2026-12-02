@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>La Bodega · Restaurante e Pizzaria · Getúlio Vargas</title>
+<meta name="description" content="Rodízio de carnes, pizzas e sushi de quarta a sábado e almoço de segunda a sábado. Av. Severiano de Almeida, 229, Getúlio Vargas, RS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Cinzel:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: casa noturna e calorosa, de família, sem exagero. Fala como o salão: convida para sentar.
+   IDEA: o site é a noite do rodízio. Escuro, luz âmbar sobre a comida, ouro do selo da marca.
+   PICTURE: só fotos reais do Instagram da casa, grandes, com o preto do salão em volta.
+   COLOUR: preto quente, ouro velho do logo, creme do papel kraft do guardanapo.
+   TYPE: serifa clássica (como o letreiro da fachada) + sans limpa para informação.
+   LAYOUT: editorial, fotos sangrando, blocos alternados, galeria em mosaico. */
+:root{
+  --bg:#0c0a08; --bg2:#141009; --linha:rgba(226,190,128,.18);
+  --ouro:#d6a85c; --ouro2:#f1d59c; --cobre:#a8642f;
+  --creme:#efe5d3; --txt:#d9cfbf; --mudo:#9b8f7d;
+  --serif:'EB Garamond',Georgia,serif; --caps:'Cinzel',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.miolo{width:min(1200px,100% - 48px);margin-inline:auto}
+.rot{font:600 12px/1 var(--caps);letter-spacing:.32em;text-transform:uppercase;color:var(--ouro);margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.rot::before{content:"";width:34px;height:1px;background:var(--ouro)}
+h1,h2,h3{font-family:var(--serif);color:var(--creme);font-weight:600;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.6vw,76px);line-height:1}
+h2 em,h1 em{font-style:italic;color:var(--ouro2);font-weight:500}
+.bt{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font:600 15px/1 var(--sans);letter-spacing:.02em;text-decoration:none;transition:transform .25s,background .25s,color .25s,border-color .25s;cursor:pointer}
+.bt svg{width:18px;height:18px}
+.bt-ouro{background:linear-gradient(180deg,var(--ouro2),var(--ouro));color:#1b1208;box-shadow:0 10px 30px -10px rgba(214,168,92,.6)}
+.bt-ouro:hover{transform:translateY(-2px)}
+.bt-lin{border:1px solid rgba(241,213,156,.45);color:var(--creme)}
+.bt-lin:hover{border-color:var(--ouro2);background:rgba(241,213,156,.08)}
+
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.topo.solido{background:rgba(12,10,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linha)}
+.topo .miolo{display:flex;align-items:center;justify-content:space-between;height:76px}
+.marca{font:600 17px/1 var(--caps);letter-spacing:.18em;color:var(--creme);text-decoration:none}
+.topo nav{display:flex;gap:34px;align-items:center}
+.topo nav a{text-decoration:none;font-size:14px;color:var(--txt);letter-spacing:.04em}
+.topo nav a:hover{color:var(--ouro2)}
+.topo nav a.bt-ouro{color:#1b1208}
+.topo .bt{padding:11px 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.slides{position:absolute;z-index:-2;top:120px;bottom:70px;right:max(24px,(100vw - 1200px)/2);width:min(38vw,500px);border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.moldura{position:absolute;z-index:-3;top:138px;bottom:52px;right:calc(max(24px,(100vw - 1200px)/2) - 18px);width:min(38vw,500px);border:1px solid rgba(241,213,156,.35);border-radius:6px}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero{background:radial-gradient(ellipse 60% 70% at 75% 45%,rgba(168,100,47,.22),transparent 70%),var(--bg)}
+.hero .miolo>*{max-width:600px}
+.hero .miolo{padding:140px 0 90px;display:grid;gap:0}
+.hero .logo{width:min(250px,56vw);margin:0 0 34px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.95;max-width:11ch}
+.hero .lead{max-width:520px;font-size:19px;color:var(--txt);margin:26px 0 34px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;margin:28px 0 0;font-size:14px;color:var(--mudo);letter-spacing:.02em}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#7c6f5e}
+.status.aberto{color:var(--creme)}
+.status.aberto::before{background:#6fcf7a;box-shadow:0 0 0 4px rgba(111,207,122,.18)}
+.pontos{position:absolute;right:calc(max(24px,(100vw - 1200px)/2) + min(38vw,500px) + 28px);bottom:70px;display:flex;flex-direction:column;gap:10px}
+.pontos i{width:2px;height:34px;background:rgba(241,213,156,.25);display:block;transition:background .4s}
+.pontos i.on{background:var(--ouro2)}
+
+/* faixa */
+.faixa{border-block:1px solid var(--linha);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.faixa div{display:flex;gap:48px;width:max-content;animation:corre 38s linear infinite;font:500 italic clamp(24px,3vw,36px)/1 var(--serif);color:var(--creme);white-space:nowrap}
+.faixa span::after{content:"✦";font-style:normal;font-size:.5em;color:var(--ouro);margin-left:48px;vertical-align:middle}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+section{position:relative}
+.bloco{padding:clamp(90px,12vw,160px) 0}
+
+/* casa */
+.casa .miolo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px);align-items:center}
+.casa figure{margin:0;position:relative}
+.casa figure img{border-radius:4px;aspect-ratio:1254/625;object-fit:cover;width:100%}
+.casa figure::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--linha);border-radius:4px;z-index:-1}
+.casa p.t{font-size:19px;margin:26px 0 0;max-width:460px}
+.nums{display:grid;grid-template-columns:repeat(3,auto);gap:28px;margin-top:44px;padding-top:34px;border-top:1px solid var(--linha);justify-content:start}
+.nums b{display:block;font:600 clamp(38px,4vw,52px)/1 var(--serif);color:var(--ouro2)}
+.nums span{font-size:13px;color:var(--mudo);letter-spacing:.03em;display:block;margin-top:8px;max-width:15ch}
+
+/* rodizio */
+.rod{background:radial-gradient(ellipse at 70% 0%,rgba(168,100,47,.16),transparent 60%),var(--bg)}
+.rod-topo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:60px}
+.rod-topo>p{font-size:19px;margin:0;max-width:480px;justify-self:end}
+.dias{display:flex;gap:10px;margin:0 0 18px;flex-wrap:wrap}
+.dias span{border:1px solid var(--linha);border-radius:999px;padding:8px 16px;font:600 12px/1 var(--caps);letter-spacing:.2em;color:var(--ouro2)}
+.mosaico{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(110px,12vw,170px);gap:14px}
+.mosaico figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:#1a140d}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mosaico figure:hover img{transform:scale(1.06)}
+.mosaico figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(0deg,rgba(8,6,4,.85),transparent);font:600 italic 24px/1 var(--serif);color:var(--creme)}
+.m1{grid-column:1/8;grid-row:span 3}
+.m2{grid-column:8/13;grid-row:span 2}
+.m3{grid-column:8/13;grid-row:span 3}
+.m4{grid-column:1/5;grid-row:span 2}
+.m5{grid-column:5/8;grid-row:span 1}
+.m6{grid-column:5/8;grid-row:span 1}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);margin-top:70px;align-items:start}
+.lista ul{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.lista li{font:500 26px/1.2 var(--serif);color:var(--creme);padding:14px 0;border-bottom:1px solid var(--linha);break-inside:avoid}
+.lista .obs{font-size:17px}
+.lista .obs strong{color:var(--creme);font-weight:600}
+.lista .obs p{margin:0 0 18px}
+
+/* almoco */
+.almoco{background:var(--bg2);border-block:1px solid var(--linha)}
+.almoco .miolo{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,90px);align-items:center}
+.trio{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.trio img{border-radius:4px;width:100%;height:100%;object-fit:cover}
+.trio .a{grid-row:span 2;aspect-ratio:1080/1350}
+.trio .b,.trio .c{aspect-ratio:1080/782}
+.hora-grande{font:600 clamp(48px,6vw,80px)/1 var(--serif);color:var(--ouro2);margin:26px 0 6px}
+.hora-grande small{font:500 14px/1 var(--caps);letter-spacing:.2em;color:var(--mudo);display:block;margin-top:14px}
+.almoco p.t{font-size:19px;max-width:440px;margin:22px 0 34px}
+
+/* galeria */
+.gal-topo{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.galeria{overflow:hidden;padding:0 0 18px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.trilho{display:flex;gap:16px;padding-left:max(24px,(100vw - 1200px)/2);transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.galeria.arrasta{cursor:grabbing}.galeria.arrasta .trilho{transition:none}
+.galeria figure{margin:0;flex:0 0 auto;height:clamp(340px,44vw,540px);overflow:hidden;border-radius:4px;cursor:zoom-in}
+.galeria img{height:100%;width:auto;object-fit:cover;transition:transform 1s;pointer-events:none;-webkit-user-drag:none}
+.galeria figure:hover img{transform:scale(1.04)}
+
+/* familia */
+.familia .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);margin-top:56px}
+.familia article{background:var(--bg);padding:42px 36px 46px}
+.familia article svg{width:38px;height:38px;color:var(--ouro);margin-bottom:26px}
+.familia h3{font-size:32px;margin-bottom:12px}
+.familia p{margin:0;font-size:16px}
+
+/* cit */
+.cit{text-align:center;overflow:hidden}
+.cit .fundo{position:absolute;inset:0;z-index:-1;opacity:.18}
+.cit .fundo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+.cit::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(12,10,8,.4),var(--bg) 75%)}
+.cit blockquote{margin:0 auto;max-width:900px;font:500 italic clamp(32px,4.4vw,58px)/1.15 var(--serif);color:var(--creme)}
+.cit blockquote::before{content:"“";display:block;font-size:2.2em;line-height:.6;color:var(--ouro);margin-bottom:10px}
+.cit figcaption{margin-top:28px;font:600 12px/1 var(--caps);letter-spacing:.3em;color:var(--ouro);text-transform:uppercase}
+.cit .nota{display:inline-flex;gap:26px;align-items:center;margin-top:48px;padding:18px 30px;border:1px solid var(--linha);border-radius:999px;font-size:15px}
+.cit .nota b{font:600 30px/1 var(--serif);color:var(--ouro2)}
+.cit .nota a{color:var(--ouro2);text-decoration:none;border-bottom:1px solid currentColor}
+
+/* visita */
+.visita{border-top:1px solid var(--linha)}
+.visita .miolo{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(30px,5vw,70px)}
+.visita h3{font:600 12px/1 var(--caps);letter-spacing:.3em;color:var(--ouro);text-transform:uppercase;margin-bottom:24px}
+.visita h2{grid-column:1/-1;margin-bottom:30px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:13px 0;border-bottom:1px solid var(--linha);vertical-align:top;font-weight:400}
+th{color:var(--mudo);padding-right:20px}
+td{color:var(--creme);text-align:right}
+tr.hoje th,tr.hoje td{color:var(--ouro2);font-weight:600}
+address{font-style:normal;font-size:18px;line-height:1.6;margin-bottom:26px}
+address strong{display:block;color:var(--creme);font:600 28px/1.15 var(--serif);margin-bottom:6px}
+.cont{list-style:none;margin:0 0 26px;padding:0}
+.cont li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--linha);color:var(--mudo);font-size:16px}
+.cont a{color:var(--creme);text-decoration:none}
+.cont a:hover{color:var(--ouro2)}
+
+footer{padding:70px 0 110px;border-top:1px solid var(--linha);text-align:center;font-size:13px;color:var(--mudo)}
+footer img{width:150px;margin:0 auto 24px;opacity:.9}
+footer p{margin:6px 0}
+
+.flut{position:fixed;right:18px;bottom:18px;z-index:30;display:none}
+
+
+/* hoje */
+.hoje-linha{margin:14px 0 0;font-size:14px;color:var(--ouro2);letter-spacing:.02em;max-width:560px}
+.hoje-linha b{font-weight:600}
+
+/* carrossel */
+.car{position:relative}
+.setas{display:flex;gap:10px}
+.seta{width:52px;height:52px;border-radius:50%;border:1px solid rgba(241,213,156,.45);background:rgba(12,10,8,.6);color:var(--creme);display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s,opacity .25s}
+.seta:hover{background:rgba(241,213,156,.12);border-color:var(--ouro2)}
+.seta:disabled{opacity:.3;cursor:default}
+.seta svg{width:20px;height:20px}
+.barra{height:2px;background:rgba(241,213,156,.15);margin:22px auto 0;width:min(1200px,100% - 48px);border-radius:2px;overflow:hidden}
+.barra i{display:block;height:100%;width:20%;background:var(--ouro);transition:transform .2s}
+.luz{position:fixed;inset:0;z-index:60;background:rgba(6,5,4,.94);display:none;align-items:center;justify-content:center;padding:60px 70px}
+.luz.on{display:flex}
+.luz img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.luz button{position:absolute;background:none;border:0;color:var(--creme);cursor:pointer;padding:14px}
+.luz .x{top:14px;right:14px;font-size:34px;line-height:1}
+.luz .ant{left:10px;top:50%;transform:translateY(-50%)}.luz .prox{right:10px;top:50%;transform:translateY(-50%)}
+.luz .ant svg,.luz .prox svg{width:30px;height:30px}
+
+/* aniversario */
+.aniv{background:radial-gradient(ellipse at 20% 30%,rgba(168,100,47,.18),transparent 60%),var(--bg2);border-block:1px solid var(--linha)}
+.aniv .miolo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.aniv p.t{font-size:19px;max-width:460px;margin:24px 0 0}
+.calc{border:1px solid var(--linha);border-radius:8px;padding:clamp(26px,4vw,44px);background:rgba(12,10,8,.6)}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mudo)}
+.calc label b{font:600 46px/1 var(--serif);color:var(--creme)}
+.calc input[type=range]{width:100%;margin:22px 0 30px;accent-color:var(--ouro);height:28px}
+.ganho{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 0;border-block:1px solid var(--linha)}
+.ganho span{font-size:15px;color:var(--mudo)}
+.ganho b{font:600 clamp(44px,5vw,64px)/1 var(--serif);color:var(--ouro2)}
+.faixas{list-style:none;margin:22px 0 26px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;font-size:14px}
+.faixas li{display:flex;justify-content:space-between;padding:6px 0;color:var(--mudo);border-bottom:1px dashed rgba(226,190,128,.12)}
+.faixas li.on{color:var(--ouro2);font-weight:600}
+.calc small{display:block;margin-top:16px;font-size:12px;color:var(--mudo)}
+
+/* reserva */
+.reserva .miolo{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,90px);align-items:start}
+.reserva p.t{font-size:19px;max-width:420px;margin:24px 0 30px}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:16px;align-items:center;padding:12px 0;font-size:16px}
+.passos li::before{content:counter(p);width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--ouro);color:var(--ouro2);display:grid;place-items:center;font:600 18px/1 var(--serif)}
+form.res{display:grid;grid-template-columns:1fr 1fr;gap:18px;border:1px solid var(--linha);border-radius:8px;padding:clamp(24px,4vw,42px);background:var(--bg2)}
+form.res .full{grid-column:1/-1}
+form.res label{display:grid;gap:8px;font:600 11px/1 var(--caps);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+form.res input,form.res select{font:400 16px/1.2 var(--sans);color:var(--creme);background:var(--bg);border:1px solid rgba(226,190,128,.25);border-radius:6px;padding:14px 14px;width:100%;color-scheme:dark}
+form.res input:focus,form.res select:focus{outline:none;border-color:var(--ouro2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;padding:11px 16px;border-radius:999px;border:1px solid rgba(226,190,128,.25);font:500 14px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--txt);transition:all .2s}
+.chips input:checked+span{background:var(--ouro);border-color:var(--ouro);color:#1b1208;font-weight:600}
+.chips input:focus-visible+span{outline:2px solid var(--ouro2);outline-offset:2px}
+.aviso{grid-column:1/-1;margin:0;font-size:14px;color:#f0b07a;min-height:1.2em}
+form.res .bt{justify-content:center;border:0;width:100%}
+
+/* faq */
+.faq .miolo{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,6vw,90px)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq details:first-child{border-top:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:600 24px/1.2 var(--serif);color:var(--creme)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 30px/1 var(--sans);color:var(--ouro);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 24px;max-width:620px}
+
+/* barra fixa mobile */
+.barra-mob{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,10,8,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .4s}
+.barra-mob.on{transform:none}
+.barra-mob .bt{flex:1;justify-content:center;padding:15px 10px}
+
+/* movimento */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+.hero .ent{opacity:0;transform:translateY(24px);animation:ent 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .ent:nth-child(2){animation-delay:.15s}.hero .ent:nth-child(3){animation-delay:.3s}.hero .ent:nth-child(4){animation-delay:.45s}.hero .ent:nth-child(5){animation-delay:.6s}
+@keyframes ent{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .rv,.hero .ent{opacity:1;transform:none;animation:none;transition:none}
+  .slides img.on{animation:none;transform:none}
+  .faixa div{animation:none}
+}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  .topo nav a:not(.bt){display:none}
+  .topo .miolo{height:64px}
+  .slides{inset:0;width:auto;border-radius:0;box-shadow:none}.moldura{display:none}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 10%,rgba(12,10,8,.8) 48%,rgba(12,10,8,.3) 100%)}
+  .hero .miolo{padding:110px 0 64px}
+  .hero .lead{font-size:17px}
+  .pontos{display:none}
+  .casa .miolo,.almoco .miolo,.rod-topo,.lista,.visita .miolo{grid-template-columns:1fr}
+  .rod-topo p{justify-self:start}
+  .nums{grid-template-columns:repeat(3,1fr);gap:16px}
+  .mosaico{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:10px}
+  .m1{grid-column:1/3;grid-row:span 2}
+  .m2,.m3,.m4,.m5,.m6{grid-column:auto;grid-row:span 1}
+  .m4{grid-column:1/3;grid-row:span 2}
+  .mosaico figcaption{font-size:19px;padding:30px 14px 12px}
+  .lista ul{columns:1}
+  .lista li{font-size:23px}
+  .almoco .trio{order:2}
+  .familia .grade{grid-template-columns:1fr}
+  .familia article{padding:32px 26px}
+  .cit .nota{flex-direction:column;gap:10px;border-radius:18px}
+  .barra-mob{display:flex}
+  footer{padding-bottom:120px}
+  .aniv .miolo,.reserva .miolo,.faq .miolo{grid-template-columns:1fr}
+  form.res{grid-template-columns:1fr}
+  .faixas{grid-template-columns:1fr 1fr;gap:4px 16px}
+  .faq summary{font-size:21px}
+  .seta{width:44px;height:44px}
+  .luz{padding:50px 8px}
+  .topo .bt{display:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"La Bodega","description":"Restaurante, pizzaria e drinks. Rodízio de carnes, pizzas e sushi de quarta a sábado e almoço de segunda a sábado.","servesCuisine":["Pizza","Sushi","Churrasco","Buffet"],"telephone":"+55 54 99629-6307","address":{"@type":"PostalAddress","streetAddress":"Av. Severiano de Almeida, 229","addressLocality":"Getúlio Vargas","addressRegion":"RS","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"11:30","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"18:30","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"11:30","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"18:30","closes":"23:59"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"1041"},"sameAs":["https://instagram.com/labodegagv"]}</script>
+</head>
+<body>
+
+<header class="topo" id="topo"><div class="miolo">
+  <a class="marca" href="#">La Bodega</a>
+  <nav>
+    <a href="#rodizio">Rodízio</a>
+    <a href="#almoco">Almoço</a>
+    <a href="#galeria">Fotos</a>
+    <a href="#aniversario">Aniversário</a>
+    <a href="#visita">Visite</a>
+    <a class="bt bt-ouro" href="#reservar">Reservar mesa</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="slides" aria-hidden="true">
+    <img src="img/sobremesa.jpg" alt="" class="on" style="object-position:50% 40%">
+    <img src="img/pizza.jpg" alt="" style="object-position:50% 70%">
+    <img src="img/drink.jpg" alt="">
+    <img src="img/buffet.jpg" alt="">
+  </div>
+  <div class="moldura" aria-hidden="true"></div>
+  <div class="miolo">
+    <img class="logo ent" src="img/logo.png" alt="La Bodega · Special Drinks &amp; Foods">
+    <h1 class="ent">Carnes, pizzas e sushi <em>na mesma noite.</em></h1>
+    <p class="lead ent">Rodízio completo de quarta a sábado e almoço de segunda a sábado, no centro de Getúlio Vargas. Há mais de 13 anos.</p>
+    <div class="acoes ent">
+      <a class="bt bt-ouro" data-wa><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Reservar pelo WhatsApp</a>
+      <a class="bt bt-lin" href="#rodizio">Conhecer o rodízio</a>
+    </div>
+    <p class="status ent" data-status></p>
+    <p class="hoje-linha ent" id="hoje"></p>
+  </div>
+  <div class="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div>
+  <span>Carnes</span><span>Pizzas doces e salgadas</span><span>Sushi</span><span>Petiscos</span><span>Fondue</span><span>Sobremesas</span><span>Drinks</span>
+  <span>Carnes</span><span>Pizzas doces e salgadas</span><span>Sushi</span><span>Petiscos</span><span>Fondue</span><span>Sobremesas</span><span>Drinks</span>
+</div></div>
+
+<section class="bloco casa"><div class="miolo">
+  <figure class="rv"><img src="img/fachada.jpg" alt="Fachada do La Bodega na Av. Severiano de Almeida, no fim da tarde" loading="lazy"></figure>
+  <div>
+    <p class="rot rv">A casa</p>
+    <h2 class="rv d1">Um salão para <em>a família toda</em></h2>
+    <p class="t rv d2">Restaurante, pizzaria e drinks no mesmo endereço, na Av. Severiano de Almeida. Lugar amplo, com espaço para os pequenos, para a turma do aniversário e para o jantar a dois.</p>
+    <div class="nums rv d3">
+      <div><b>13+</b><span>anos servindo Getúlio Vargas</span></div>
+      <div><b>4,5</b><span>de nota em 1.041 avaliações no Google</span></div>
+      <div><b>39,8 mil</b><span>seguidores no Instagram</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloco rod" id="rodizio"><div class="miolo">
+  <div class="rod-topo">
+    <div>
+      <p class="rot rv">Rodízio La Bodega</p>
+      <div class="dias rv d1"><span>Quarta</span><span>Quinta</span><span>Sexta</span><span>Sábado</span></div>
+      <h2 class="rv d2">Tudo o que a casa faz, <em>numa noite só</em></h2>
+    </div>
+    <p class="rv d3">Da pizza ao sushi, passando pelas carnes e pelo fondue. É só sentar e aproveitar.</p>
+  </div>
+  <div class="mosaico">
+    <figure class="m1 rv"><img src="img/sushi-barca.jpg" alt="Barca de sushi com sashimi e hossomaki de salmão" loading="lazy"><figcaption>Sushi</figcaption></figure>
+    <figure class="m2 rv d1"><img src="img/pizza2.jpg" alt="Pizza servida na mesa durante o rodízio" loading="lazy"><figcaption>Pizzas</figcaption></figure>
+    <figure class="m3 rv d2"><img src="img/sushi-prato.jpg" alt="Prato de sushi sendo servido" loading="lazy"></figure>
+    <figure class="m4 rv"><img src="img/sobremesa.jpg" alt="Taça de sorvete com morangos, uvas e calda de chocolate" loading="lazy" style="object-position:50% 62%"><figcaption>Sobremesas</figcaption></figure>
+    <figure class="m5 rv d1"><img src="img/pizza.jpg" alt="Pizza de carne servida na mesa" loading="lazy" style="object-position:50% 72%"></figure>
+    <figure class="m6 rv d2"><img src="img/drink.jpg" alt="Drink da casa" loading="lazy" style="object-position:50% 45%"><figcaption>Drinks</figcaption></figure>
+  </div>
+  <div class="lista">
+    <ul class="rv">
+      <li>Carnes</li><li>Pizzas doces e salgadas</li><li>Sushi</li><li>Petiscos</li><li>Frios e saladas</li><li>Fondue</li><li>Buffet</li><li>Sobremesas</li>
+    </ul>
+    <div class="obs rv d1">
+      <p><strong>Entrada até as 21h30.</strong> O salão abre às 18h30.</p>
+      <p><strong>No sábado tem costelão.</strong></p>
+      <p>Vai com a turma? Reserve a mesa pelo WhatsApp e já chegue com o lugar garantido.</p>
+      <a class="bt bt-ouro" data-wa="Olá! Quero reservar uma mesa para o rodízio.">Reservar para o rodízio</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloco almoco" id="almoco"><div class="miolo">
+  <div class="trio rv">
+    <img class="a" src="img/buffet.jpg" alt="Buffet do almoço com petiscos e saladas" loading="lazy">
+    <img class="b" src="img/fritas.jpg" alt="Batata frita e bolinhas no buffet" loading="lazy">
+    <img class="c" src="img/frutas.jpg" alt="Morangos, uvas e frutas no buffet" loading="lazy">
+  </div>
+  <div>
+    <p class="rot rv">Almoço</p>
+    <h2 class="rv d1">A pausa do meio-dia, <em>bem servida</em></h2>
+    <p class="hora-grande rv d2">11h30 às 13h30<small>Segunda a sábado</small></p>
+    <p class="t rv d2">Buffet com pratos quentes, saladas e sobremesas, no centro da cidade. Bom para o almoço de trabalho e para o de família.</p>
+    <a class="bt bt-lin rv d3" data-wa="Olá! Qual é o valor do almoço?">Perguntar o valor do almoço</a>
+  </div>
+</div></section>
+
+<section class="bloco" id="galeria" style="padding-bottom:clamp(60px,8vw,110px)">
+  <div class="miolo gal-topo">
+    <div>
+      <p class="rot rv">Fotos da casa</p>
+      <h2 class="rv d1">Direto do <em>@labodegagv</em></h2>
+    </div>
+    <div class="setas rv d2"><button class="seta" id="gAnt" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta" id="gProx" aria-label="Próximas fotos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="car rv">
+    <div class="galeria" id="gal"><div class="trilho" id="trilho">
+      <figure><img src="img/sobremesa.jpg" alt="Sobremesa com o guardanapo da casa" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/sushi-barca.jpg" alt="Sushi do rodízio" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/drink.jpg" alt="Drink da casa" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/pizza2.jpg" alt="Pizza do rodízio" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/buffet.jpg" alt="Buffet do almoço" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/fachada.jpg" alt="Fachada do La Bodega" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/pizza.jpg" alt="Pizza na mesa" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/sushi-prato.jpg" alt="Sushi servido no prato" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/frutas.jpg" alt="Frutas no buffet" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/fritas.jpg" alt="Fritas e bolinhas no buffet" loading="lazy" draggable="false"></figure>
+      <figure><img src="img/sushi-mesa.jpg" alt="Mesa de sushi" loading="lazy" draggable="false"></figure>
+    </div></div>
+    <div class="barra" aria-hidden="true"><i id="gBarra"></i></div>
+  </div>
+  <div class="miolo" style="margin-top:30px"><a class="bt bt-lin" href="https://instagram.com/labodegagv" target="_blank" rel="noopener">Ver mais no Instagram</a></div>
+</section>
+<div class="luz" id="luz" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" aria-label="Fechar">&times;</button><button class="ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><img alt=""><button class="prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></div>
+
+<section class="bloco familia" style="padding-top:clamp(60px,8vw,110px)"><div class="miolo">
+  <p class="rot rv">Para todo mundo</p>
+  <h2 class="rv d1">Feito para <em>reunir gente</em></h2>
+  <div class="grade">
+    <article class="rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="12" r="5"/><path d="M11 34v-6a9 9 0 0 1 18 0v6M6 20l5 3M34 20l-5 3"/></svg><h3>Espaço kids</h3><p>Os pequenos têm um espaço só deles enquanto a família aproveita o jantar com calma.</p></article>
+    <article class="rv d1"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="18" width="26" height="15" rx="2"/><path d="M7 25c4 3 9 3 13 0s9-3 13 0M14 18v-5M20 18v-5M26 18v-5M14 9v1M20 9v1M26 9v1"/></svg><h3>Aniversário</h3><p>Comemorando na casa, o aniversariante ganha crédito de consumação conforme o tamanho da turma.</p><p style="margin-top:14px"><a href="#aniversario" style="color:var(--ouro2)">Calcule o bônus da sua turma</a></p></article>
+    <article class="rv d2"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="12" y="5" width="16" height="30" rx="3"/><path d="M18 30h4M16 13h8M16 18h8M16 23h5"/></svg><h3>App próprio</h3><p>Quer comer em casa? O La Bodega tem aplicativo próprio para fazer o pedido.</p></article>
+  </div>
+</div></section>
+
+<section class="bloco aniv" id="aniversario"><div class="miolo">
+  <div>
+    <p class="rot rv">Aniversário no La Bodega</p>
+    <h2 class="rv d1">Quanto maior a turma, <em>maior o bônus</em></h2>
+    <p class="t rv d2">Traga o seu grupo para comemorar e ganhe crédito de consumação. Mexa na barra e veja quanto a sua turma vale.</p>
+  </div>
+  <div class="calc rv d1">
+    <label for="qtd">Pessoas na turma <b id="qtdN">12</b></label>
+    <input type="range" id="qtd" min="5" max="50" value="12">
+    <div class="ganho"><span>Crédito de consumação</span><b id="bonus">R$ 150</b></div>
+    <ul class="faixas" id="faixas"></ul>
+    <a class="bt bt-ouro" id="anivWa" data-wa style="width:100%;justify-content:center">Reservar o aniversário</a>
+    <small>Tabela divulgada pelo La Bodega no Instagram. Confirme as condições ao reservar.</small>
+  </div>
+</div></section>
+
+<section class="bloco cit">
+  <div class="fundo" aria-hidden="true"><img src="img/sushi-mesa.jpg" alt="" loading="lazy"></div>
+  <div class="miolo">
+    <figure style="margin:0" class="rv">
+      <blockquote>Local amplo com possibilidade para recepcionar grupos de amigos e familiares.</blockquote>
+      <figcaption>Avaliação de cliente no Google</figcaption>
+    </figure>
+    <div class="nota rv d1"><span><b>4,5</b> no Google</span><span>1.041 avaliações</span><a data-mapa>Ler as avaliações</a></div>
+  </div>
+</section>
+
+<section class="bloco reserva" id="reservar"><div class="miolo">
+  <div>
+    <p class="rot rv">Reserva</p>
+    <h2 class="rv d1">Sua mesa em <em>30 segundos</em></h2>
+    <p class="t rv d2">Preencha aqui e a mensagem já sai pronta no WhatsApp da casa. É só tocar em enviar.</p>
+    <ol class="passos rv d3"><li>Escolha o dia e quantas pessoas</li><li>Toque em reservar</li><li>Envie a mensagem no WhatsApp</li></ol>
+  </div>
+  <form class="res rv d1" id="res" novalidate>
+    <label class="full">Seu nome<input name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required></label>
+    <label>Data<input type="date" name="data" required></label>
+    <label>Pessoas<input type="number" name="pessoas" min="1" max="120" value="4" inputmode="numeric" required></label>
+    <div class="full"><label style="margin-bottom:10px">Para quê</label>
+      <div class="chips">
+        <label><input type="radio" name="tipo" value="o rodízio" checked><span>Rodízio</span></label>
+        <label><input type="radio" name="tipo" value="o almoço"><span>Almoço</span></label>
+        <label><input type="radio" name="tipo" value="o jantar"><span>Jantar</span></label>
+        <label><input type="radio" name="tipo" value="um aniversário"><span>Aniversário</span></label>
+      </div>
+    </div>
+    <p class="aviso" id="aviso" aria-live="polite"></p>
+    <button class="bt bt-ouro full" type="submit">Reservar pelo WhatsApp</button>
+  </form>
+</div></section>
+
+<section class="bloco faq" style="padding-top:0"><div class="miolo">
+  <div><p class="rot rv">Dúvidas</p><h2 class="rv d1">Antes de <em>você vir</em></h2></div>
+  <div class="rv d1">
+    <details><summary>Em que dias tem rodízio?</summary><p>De quarta a sábado, à noite. O salão abre às 18h30 e a entrada no rodízio vai até as 21h30. No sábado tem costelão.</p></details>
+    <details><summary>O que vem no rodízio?</summary><p>Carnes, pizzas doces e salgadas, sushi, petiscos, frios, saladas, fondue, buffet e sobremesas.</p></details>
+    <details><summary>Vocês abrem para o almoço?</summary><p>Sim, de segunda a sábado, das 11h30 às 13h30, com buffet de pratos quentes, saladas e sobremesas.</p></details>
+    <details><summary>Abre no domingo?</summary><p>Não. A casa funciona de segunda a sábado.</p></details>
+    <details><summary>Dá para levar criança?</summary><p>Sim. A casa tem espaço kids para os pequenos brincarem enquanto a família janta.</p></details>
+    <details><summary>Como funciona o bônus de aniversário?</summary><p>A partir de 5 pessoas, o aniversariante ganha crédito de consumação, de R$ 50 a R$ 450 conforme o tamanho da turma. <a href="#aniversario" style="color:var(--ouro2)">Veja a tabela</a>.</p></details>
+    <details><summary>Dá para pedir em casa?</summary><p>Sim, pelo aplicativo próprio do La Bodega.</p></details>
+  </div>
+</div></section>
+
+<section class="bloco visita" id="visita"><div class="miolo">
+  <div style="grid-column:1/-1"><p class="rot rv">Visite</p><h2 class="rv d1">Venha <em>nos visitar</em></h2></div>
+  <div class="rv"><h3>Horário</h3><table><tbody id="horas"></tbody></table></div>
+  <div class="rv d1">
+    <h3>Endereço</h3>
+    <address><strong>Av. Severiano de Almeida, 229</strong>Edifício São Francisco, Centro<br>Getúlio Vargas, RS</address>
+    <a class="bt bt-lin" data-mapa>Como chegar</a>
+  </div>
+  <div class="rv d2">
+    <h3>Reservas</h3>
+    <ul class="cont">
+      <li>WhatsApp <a data-wa>(54) 99629-6307</a></li>
+      <li>Instagram <a href="https://instagram.com/labodegagv" target="_blank" rel="noopener">@labodegagv</a></li>
+    </ul>
+    <a class="bt bt-ouro" href="#reservar">Reservar mesa</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="miolo">
+  <img src="img/logo.png" alt="La Bodega" loading="lazy">
+  <p>La Bodega · Restaurante, Pizzaria e Drinks · Av. Severiano de Almeida, 229, Getúlio Vargas, RS</p>
+  <p>Prévia de site feita para o La Bodega com fotos e dados públicos do Instagram e do Google.</p>
+</div></footer>
+<div class="barra-mob" id="barraMob"><a class="bt bt-lin" data-mapa>Como chegar</a><a class="bt bt-ouro" href="#reservar">Reservar mesa</a></div>
+
+<script>window.SITE={wa:'5554996296307',msg:'Olá! Vi o site e gostaria de reservar uma mesa.',
+mapa:'https://www.google.com/maps/place/?q=place_id:ChIJWdX4P4Pi4pQROktIuhbaeiA',
+horarios:[{rotulo:'Segunda a quinta',dias:[1,2,3,4],faixas:[['11:30','13:30'],['18:30','23:00']]},{rotulo:'Sexta e sábado',dias:[5,6],faixas:[['11:30','13:30'],['18:30','00:00']]},{rotulo:'Domingo',dias:[0],faixas:[]}]};</script>
+<script>{
+const S = window.SITE;
+const wa = t => 'https://wa.me/' + S.wa + '?text=' + encodeURIComponent(t || S.msg);
+for (const a of document.querySelectorAll('[data-wa]')) { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; }
+for (const a of document.querySelectorAll('[data-mapa]')) { a.href = S.mapa; a.target = '_blank'; a.rel = 'noopener'; }
+const hm = h => { if (h === '00:00') return 'meia-noite'; const [a, b] = h.split(':'); return b === '00' ? (+a) + 'h' : (+a) + 'h' + b; };
+const min = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+const fim = h => h === '00:00' ? 1440 : min(h);
+const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+const v = t => (p.find(x => x.type === t) || {}).value || '';
+const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(v('weekday'));
+const agora = +v('hour') * 60 + +v('minute');
+const doDia = d => (S.horarios.find(h => h.dias.includes(d)) || { faixas: [] }).faixas;
+const nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+let txt = 'Fechado agora', aberto = false;
+const hoje = doDia(dia).find(f => agora >= min(f[0]) && agora < fim(f[1]));
+if (hoje) { aberto = true; txt = 'Aberto agora, até ' + (hoje[1] === '00:00' ? 'a ' : 'as ') + hm(hoje[1]); }
+else {
+  for (let i = 0; i < 8; i++) {
+    const d = (dia + i) % 7, prox = doDia(d).find(f => i > 0 || min(f[0]) > agora);
+    if (prox) { txt = 'Fechado agora. Abre ' + (i === 0 ? 'hoje' : i === 1 ? 'amanhã' : nomes[d]) + ' às ' + hm(prox[0]); break; }
+  }
+}
+if (!S.horarios.length) for (const el of document.querySelectorAll('[data-status]')) el.remove();
+else for (const el of document.querySelectorAll('[data-status]')) { el.textContent = txt; el.classList.toggle('aberto', aberto); }
+const tb = document.getElementById('horas');
+if (tb) tb.innerHTML = S.horarios.map(h => '<tr' + (h.dias.includes(dia) ? ' class="hoje"' : '') + '><th scope="row">' + h.rotulo + '</th><td>' +
+  (h.faixas.length ? h.faixas.map(f => hm(f[0]) + (f[1] === '00:00' ? ' à ' : ' às ') + hm(f[1])).join('<br>') : 'Fechado') + '</td></tr>').join('');
+}
+</script>
+<script>
+{
+const topo=document.getElementById('topo');
+const f=()=>topo.classList.toggle('solido',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const sl=[...document.querySelectorAll('.slides img')],pt=[...document.querySelectorAll('.pontos i')];let i=0;
+
+// hoje
+{
+const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short'}).format(new Date());
+const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p);
+const el=document.getElementById('hoje');
+const t={0:'Hoje é domingo e a casa descansa. <b>Amanhã tem almoço</b> a partir das 11h30.',1:'<b>Hoje:</b> almoço das 11h30 às 13h30 e casa aberta à noite a partir das 18h30.',2:'<b>Hoje:</b> almoço das 11h30 às 13h30 e casa aberta à noite a partir das 18h30.'}[d]||'<b>Hoje tem rodízio</b> a partir das 18h30, com entrada até as 21h30.'+(d===6?' E é dia de costelão.':'');
+el.innerHTML=t;
+}
+// carrossel
+{
+const g=document.getElementById('gal'),tr=document.getElementById('trilho'),ant=document.getElementById('gAnt'),prox=document.getElementById('gProx'),barra=document.getElementById('gBarra');
+const figs=[...tr.children];let i=0,x=0;
+const pad=()=>parseFloat(getComputedStyle(tr).paddingLeft)||0;
+const max=()=>Math.max(0,tr.scrollWidth-g.clientWidth);
+const posDe=k=>Math.min(max(),Math.max(0,figs[k].offsetLeft-pad()));
+const ultimo=()=>{for(let k=0;k<figs.length;k++)if(posDe(k)>=max())return k;return figs.length-1};
+const vai=(k,anima=true)=>{i=Math.max(0,Math.min(k,ultimo()));x=posDe(i);tr.style.transition=anima?'':'none';tr.style.transform='translateX('+(-x)+'px)';upd()};
+const upd=()=>{const m=max();ant.disabled=i<=0;prox.disabled=x>=m-1;const r=Math.min(1,g.clientWidth/tr.scrollWidth);barra.style.width=(r*100)+'%';barra.style.transform='translateX('+(m?x/m*(1/r-1)*100:0)+'%)'};
+ant.onclick=()=>{vai(i-1);pausa()};prox.onclick=()=>{vai(i+1);pausa()};
+addEventListener('resize',()=>vai(i,false));addEventListener('load',()=>vai(i,false));setTimeout(()=>vai(0,false),300);
+let down=false,x0=0,y0=0,dx=0,moveu=false,horiz=null;
+g.addEventListener('pointerdown',e=>{if(e.button>0)return;down=true;moveu=false;horiz=null;x0=e.clientX;y0=e.clientY;dx=0;pausa()});
+g.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+  if(horiz===null&&(Math.abs(dx)>6||Math.abs(dy)>6)){horiz=Math.abs(dx)>Math.abs(dy);if(horiz){g.classList.add('arrasta');try{g.setPointerCapture(e.pointerId)}catch(_){}}}
+  if(!horiz)return;moveu=true;const m=max();let nx=x-dx;if(nx<0)nx=nx/3;if(nx>m)nx=m+(nx-m)/3;tr.style.transform='translateX('+(-nx)+'px)'});
+const solta=()=>{if(!down)return;down=false;g.classList.remove('arrasta');if(!horiz){return}
+  const alvo=x-dx;let best=0,bd=1e9;figs.forEach((f,k)=>{const d=Math.abs(posDe(k)-alvo);if(d<bd){bd=d;best=k}});
+  if(best===i&&Math.abs(dx)>40)best=i+(dx<0?1:-1);vai(best)};
+g.addEventListener('pointerup',solta);g.addEventListener('pointercancel',solta);g.addEventListener('lostpointercapture',solta);
+// auto
+let auto=null,parado=false;
+const roda=()=>{if(parado||document.hidden||down)return;vai(x>=max()-1?0:i+1)};
+const pausa=()=>{parado=true;clearTimeout(pausa.t);pausa.t=setTimeout(()=>parado=false,9000)};
+g.addEventListener('mouseenter',()=>parado=true);g.addEventListener('mouseleave',()=>{if(!down)parado=false});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver(es=>es.forEach(e=>{clearInterval(auto);if(e.isIntersecting)auto=setInterval(roda,4200)})).observe(g)}
+// lightbox
+const fimg=[...g.querySelectorAll('img')],luz=document.getElementById('luz'),li=luz.querySelector('img');let k=0;
+const abre=i=>{k=(i+fimg.length)%fimg.length;li.src=fimg[k].src;li.alt=fimg[k].alt;luz.classList.add('on');document.body.style.overflow='hidden'};
+const fecha=()=>{luz.classList.remove('on');document.body.style.overflow=''};
+fimg.forEach((im,n)=>im.parentElement.addEventListener('click',()=>{if(!moveu)abre(n)}));
+luz.querySelector('.x').onclick=fecha;luz.querySelector('.ant').onclick=e=>{e.stopPropagation();abre(k-1)};luz.querySelector('.prox').onclick=e=>{e.stopPropagation();abre(k+1)};
+luz.addEventListener('click',e=>{if(e.target===luz)fecha()});
+addEventListener('keydown',e=>{if(!luz.classList.contains('on'))return;if(e.key==='Escape')fecha();if(e.key==='ArrowLeft')abre(k-1);if(e.key==='ArrowRight')abre(k+1)});
+let tx=0;luz.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});luz.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)abre(k+(dx<0?1:-1))});
+}
+// aniversario
+{
+const F=[[5,5,50],[6,10,100],[11,15,150],[16,20,200],[21,25,250],[26,30,300],[41,999,450]];
+const q=document.getElementById('qtd'),n=document.getElementById('qtdN'),b=document.getElementById('bonus'),ul=document.getElementById('faixas'),wa=document.getElementById('anivWa');
+ul.innerHTML=F.map(f=>'<li><span>'+(f[1]>900?'Acima de 40':f[0]===f[1]?f[0]+' pessoas':f[0]+' a '+f[1])+'</span><span>R$ '+f[2]+'</span></li>').join('');
+const lis=[...ul.children];
+const upd=()=>{const v=+q.value;n.textContent=v+(v>=50?'+':'');const i=F.findIndex(f=>v>=f[0]&&v<=f[1]);lis.forEach((l,j)=>l.classList.toggle('on',j===i));
+ b.textContent=i<0?'Consulte':'R$ '+F[i][2];
+ wa.href='https://wa.me/'+window.SITE.wa+'?text='+encodeURIComponent('Olá! Quero comemorar meu aniversário no La Bodega com uma turma de '+v+(v>=50?' ou mais':'')+' pessoas. Como faço a reserva?')};
+q.addEventListener('input',upd);upd();
+}
+// reserva
+{
+const f=document.getElementById('res'),av=document.getElementById('aviso'),dt=f.data;
+const hoje=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+dt.min=iso(hoje);
+const prox=new Date(hoje);while(![3,4,5,6].includes(prox.getDay()))prox.setDate(prox.getDate()+1);dt.value=iso(prox);
+const dia=()=>{if(!dt.value)return -1;const [y,m,d]=dt.value.split('-').map(Number);return new Date(y,m-1,d).getDay()};
+const check=()=>{const d=dia(),t=f.tipo.value;let m='';
+ if(d===0)m='No domingo a casa fica fechada. Escolha outro dia.';
+ else if(t==='o rodízio'&&(d===1||d===2))m='O rodízio é de quarta a sábado. Nesse dia dá para vir no almoço ou no jantar.';
+ av.textContent=m;return !m};
+f.addEventListener('change',check);check();
+f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;
+ const nome=f.nome.value.trim();if(!nome){av.textContent='Coloque seu nome para a reserva.';f.nome.focus();return}
+ const [y,m,d]=dt.value.split('-');const sem=['domingo','segunda','terça','quarta','quinta','sexta','sábado'][dia()];
+ const msg='Olá! Sou '+nome+' e gostaria de reservar uma mesa para '+f.tipo.value+(sem==='sábado'||sem==='domingo'?' no ':' na ')+sem+(sem==='sábado'||sem==='domingo'?'':'-feira')+', '+d+'/'+m+', para '+f.pessoas.value+' pessoas. Pode confirmar?';
+ open('https://wa.me/'+window.SITE.wa+'?text='+encodeURIComponent(msg),'_blank','noopener')});
+}
+// barra mobile
+{const b=document.getElementById('barraMob');const f=()=>b.classList.toggle('on',scrollY>innerHeight*.8);f();addEventListener('scroll',f,{passive:true})}
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{sl[i].classList.remove('on');pt[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on');pt[i].classList.add('on')},6500);
+}
+</script>
+</body>
+</html>
