@@ -674,7 +674,7 @@ function message(at) {
   } else {
     L.push('📍 *LOCALIZAÇÃO DO CLIENTE*');
   }
-  L.push('Mapa: https://maps.google.com/?q=' + geo.lat.toFixed(6) + ',' + geo.lng.toFixed(6));
+  L.push('Mapa: https://www.google.com/maps/search/?api=1&query=' + geo.lat.toFixed(6) + ',' + geo.lng.toFixed(6));
   L.push('_Localização confirmada pelo celular: ' + geo.km.toFixed(1).replace('.', ',') + ' km do centro, precisão de ' + Math.round(geo.acc) + ' m_');
 
   if (form.notes.value.trim()) L.push('', '📝 *OBSERVAÇÕES*', '> ' + form.notes.value.trim().replace(/\s*\n\s*/g, ' '));
