@@ -455,7 +455,7 @@ function renderSent(hasCart) {
   const when = new Date(sent.at);
   const sameDay = when.toDateString() === new Date().toDateString();
   const time = when.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  box.innerHTML = '<span class="sent-badge">✓ Pedido enviado ' + (sameDay ? 'hoje' : 'ontem') + ' às ' + time + '</span>' +
+  box.innerHTML = '<span class="sent-badge">✓ Pedido ' + (sent.code ? '#' + sent.code + ' ' : '') + 'enviado ' + (sameDay ? 'hoje' : 'ontem') + ' às ' + time + '</span>' +
     '<h3>Obrigado, ' + esc(sent.name.split(' ')[0]) + '!</h3><p>A casa confirma o pedido e o tempo de ' + (sent.mode === 'delivery' ? 'entrega' : 'retirada') + ' pelo WhatsApp.</p>' +
     '<ul>' + sent.items.map((l) => '<li><span>' + l.qty + 'x ' + esc(l.name) + (l.note ? '<small>' + esc(l.note) + '</small>' : '') + '</span><span>' + money(l.price * l.qty) + '</span></li>').join('') + '</ul>' +
     '<div class="sum"><span>Total</span><span>' + money(sent.total) + '</span></div>' +
@@ -620,36 +620,65 @@ function validate() {
   return errs.length === 0;
 }
 
-function message() {
+// WhatsApp text: *bold*, _italic_, '- ' bullet list, '> ' quote; one short section per topic so the store can read it at a glance.
+const RULE = '━━━━━━━━━━━━━━━';
+function orderCode(at) { return String(at).slice(-4); }
+function message(at) {
   const delivery = mode() === 'delivery';
-  const L = ['*Novo pedido · Delivery La Bodega*', '', '*Cliente:* ' + form.name.value.trim(), ''];
-  L.push('*Itens*');
+  const when = new Date(at);
+  const date = when.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  const time = when.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const count = cart.reduce((n, l) => n + l.qty, 0);
+  const L = [
+    '🧾 *NOVO PEDIDO · LA BODEGA*',
+    '_Pedido #' + orderCode(at) + ' · ' + date + ' às ' + time + '_',
+    '',
+    '👤 *Cliente:* ' + form.name.value.trim(),
+    (delivery ? '🛵 *Tipo:* Entrega' : '🏪 *Tipo:* Retirada no balcão'),
+    '',
+    RULE,
+    '🍔 *ITENS* (' + count + ')',
+    ''
+  ];
   cart.forEach((l) => {
     const it = itemsById.get(l.id);
-    L.push(l.qty + 'x ' + it.name + ' · ' + money(it.price * l.qty));
-    if (l.note.trim()) L.push('   Obs.: ' + l.note.trim());
+    L.push('- *' + l.qty + 'x ' + it.name + '* · ' + money(it.price * l.qty) + (l.qty > 1 ? ' _(' + money(it.price) + ' cada)_' : ''));
+    if (l.note.trim()) L.push('   ↳ _Obs.: ' + l.note.trim() + '_');
   });
-  L.push('', 'Subtotal: ' + money(subtotal()));
-  if (delivery) L.push('Taxa de entrega: ' + money(S.deliveryFee));
-  L.push('*Total: ' + money(total()) + '*', '');
-  if (delivery) {
-    L.push('*Entrega*');
-    L.push(form.street.value.trim() + ', ' + form.number.value.trim() + ' · ' + form.district.value.trim());
-    if (form.reference.value.trim()) L.push('Ref.: ' + form.reference.value.trim());
-  } else {
-    L.push('*Retirada no balcão*');
-  }
-  L.push('Localização do cliente (precisão ' + Math.round(geo.acc) + ' m, ' + geo.km.toFixed(1) + ' km do centro): https://maps.google.com/?q=' + geo.lat.toFixed(6) + ',' + geo.lng.toFixed(6));
-  L.push('');
+  L.push('', RULE);
+  if (delivery) L.push('Subtotal: ' + money(subtotal()), 'Taxa de entrega: ' + money(S.deliveryFee));
+  L.push('💰 *TOTAL: ' + money(total()) + '*', '');
+
   const pay = form.pay.value;
-  if (pay === 'pix') L.push('*Pagamento:* Pix');
-  if (pay === 'card') L.push('*Pagamento:* Cartão de ' + form.card.value + (delivery ? ' · levar maquininha' : ''));
-  if (pay === 'cash') {
-    if ($('noChange').checked) L.push('*Pagamento:* Dinheiro · sem troco');
-    else { const c = parseMoney(form.change.value); L.push('*Pagamento:* Dinheiro · troco para ' + money(c) + (delivery ? ' (levar ' + money(c - total()) + ' de troco)' : '')); }
+  L.push('💳 *PAGAMENTO*');
+  if (pay === 'pix') L.push('Pix');
+  if (pay === 'card') {
+    L.push('Cartão de ' + form.card.value);
+    if (delivery) L.push('⚠️ Levar maquininha');
   }
-  if (form.notes.value.trim()) L.push('', '*Obs.:* ' + form.notes.value.trim());
-  if (!state.open) L.push('', '_Pedido enviado fora do horário de atendimento._');
+  if (pay === 'cash') {
+    if ($('noChange').checked) L.push('Dinheiro · não precisa de troco');
+    else {
+      const c = parseMoney(form.change.value);
+      L.push('Dinheiro · troco para ' + money(c));
+      if (delivery) L.push('⚠️ Levar ' + money(c - total()) + ' de troco');
+    }
+  }
+  L.push('');
+
+  if (delivery) {
+    L.push('📍 *ENDEREÇO DE ENTREGA*');
+    L.push(form.street.value.trim() + ', ' + form.number.value.trim());
+    L.push('Bairro: ' + form.district.value.trim());
+    if (form.reference.value.trim()) L.push('Referência: ' + form.reference.value.trim());
+  } else {
+    L.push('📍 *LOCALIZAÇÃO DO CLIENTE*');
+  }
+  L.push('Mapa: https://www.google.com/maps/search/?api=1&query=' + geo.lat.toFixed(6) + ',' + geo.lng.toFixed(6));
+  L.push('_Localização confirmada pelo celular: ' + geo.km.toFixed(1).replace('.', ',') + ' km do centro, precisão de ' + Math.round(geo.acc) + ' m_');
+
+  if (form.notes.value.trim()) L.push('', '📝 *OBSERVAÇÕES*', '> ' + form.notes.value.trim().replace(/\s*\n\s*/g, ' '));
+  if (!state.open) L.push('', '⏰ _Pedido enviado fora do horário de atendimento._');
   return L.join('\n');
 }
 
@@ -657,12 +686,13 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!geoFresh()) { geo = { status: 'unknown' }; setGeo('', 'Sua localização precisa ser confirmada de novo antes de enviar.', 'Compartilhar minha localização'); }
   if (!validate()) { $('errors').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
-  const text = message();
+  const at = Date.now();
+  const text = message(at);
   window.open('https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
   // Move the order out of the cart: reopening the page shows it as sent instead of a cart ready to send again.
   const pay = form.pay.value;
   sent = {
-    at: Date.now(), text, name: form.name.value.trim(), mode: mode(), total: total(),
+    at, code: orderCode(at), text, name: form.name.value.trim(), mode: mode(), total: total(),
     items: cart.map((l) => { const it = itemsById.get(l.id); return { id: l.id, qty: l.qty, note: l.note.trim(), name: it.name, price: it.price }; }),
     summary: (mode() === 'delivery' ? 'Entrega em ' + form.street.value.trim() + ', ' + form.number.value.trim() : 'Retirada no balcão') + ' · ' +
       (pay === 'pix' ? 'Pix' : pay === 'card' ? 'Cartão de ' + form.card.value : 'Dinheiro')
