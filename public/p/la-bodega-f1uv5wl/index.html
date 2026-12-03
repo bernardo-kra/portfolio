@@ -333,7 +333,7 @@ form.res .bt{justify-content:center;border:0;width:100%}
 <body>
 
 <header class="topo" id="topo"><div class="miolo">
-  <a class="marca" href="#">La Bodega</a>
+  <a class="marca" href="#inicio">La Bodega</a>
   <nav>
     <a href="#rodizio">Rodízio</a>
     <a href="#almoco">Almoço</a>
@@ -347,7 +347,7 @@ form.res .bt{justify-content:center;border:0;width:100%}
 </div></header>
 
 <main>
-<section class="hero">
+<section class="hero" id="inicio">
   <div class="slides" aria-hidden="true">
     <img src="img/sobremesa.jpg" alt="" class="on" style="object-position:50% 40%">
     <img src="img/pizza.jpg" alt="" style="object-position:50% 70%">
@@ -561,7 +561,7 @@ form.res .bt{justify-content:center;border:0;width:100%}
   <div class="rv d1">
     <h3>Endereço</h3>
     <address><strong>Av. Severiano de Almeida, 229</strong>Edifício São Francisco, Centro<br>Getúlio Vargas, RS</address>
-    <a class="bt bt-lin" data-mapa>Como chegar</a>
+    <a class="bt bt-lin" data-mapa="rota">Como chegar</a>
   </div>
   <div class="rv d2">
     <h3>Reservas</h3>
@@ -582,13 +582,17 @@ form.res .bt{justify-content:center;border:0;width:100%}
 <div class="barra-mob" id="barraMob"><a class="bt bt-ouro" href="delivery/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Pedir delivery</a><a class="bt bt-lin" href="#reservar">Reservar mesa</a></div>
 
 <script>window.SITE={wa:'5554996296307',msg:'Olá! Vi o site e gostaria de reservar uma mesa.',
-mapa:'https://www.google.com/maps/place/?q=place_id:ChIJWdX4P4Pi4pQROktIuhbaeiA',
+// Google Maps URLs API: search opens the place card (reviews), dir opens the route from the visitor's location.
+endereco:'La Bodega, Av. Severiano de Almeida, 229, Getúlio Vargas - RS',
 horarios:[{rotulo:'Segunda a quinta',dias:[1,2,3,4],faixas:[['11:30','13:30'],['18:30','23:00']]},{rotulo:'Sexta e sábado',dias:[5,6],faixas:[['11:30','13:30'],['18:30','00:00']]},{rotulo:'Domingo',dias:[0],faixas:[]}]};</script>
 <script>{
 const S = window.SITE;
 const wa = t => 'https://wa.me/' + S.wa + '?text=' + encodeURIComponent(t || S.msg);
 for (const a of document.querySelectorAll('[data-wa]')) { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; }
-for (const a of document.querySelectorAll('[data-mapa]')) { a.href = S.mapa; a.target = '_blank'; a.rel = 'noopener'; }
+const mapa = (kind) => kind === 'rota'
+  ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(S.endereco)
+  : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(S.endereco);
+for (const a of document.querySelectorAll('[data-mapa]')) { a.href = mapa(a.dataset.mapa); a.target = '_blank'; a.rel = 'noopener'; }
 const hm = h => { if (h === '00:00') return 'meia-noite'; const [a, b] = h.split(':'); return b === '00' ? (+a) + 'h' : (+a) + 'h' + b; };
 const min = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
 const fim = h => h === '00:00' ? 1440 : min(h);
