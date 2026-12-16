@@ -1,0 +1,35 @@
+# Bernardo Kraczkowski
+
+> Site pessoal de Bernardo Kraczkowski, programador e desenvolvedor Frontend com React e TypeScript, de Sertão, RS (Brasil). Reúne a experiência profissional em e-commerce e qualidade de software (QA), o currículo, formas de contato e uma série de estudos interativos de interface.
+
+O site tem versão em português e em inglês. As páginas de estudo são experimentos pessoais para explorar interfaces e tecnologia; o contexto profissional está na página de portfólio.
+
+Resumo profissional:
+
+- Desenvolvedor Front-End / QA na NSH Technologies (2021 até hoje): componentes React para e-commerce internacional com Oracle Commerce Cloud (OCC), Context API, hooks, React Router, code splitting, integração com REST APIs e validação em ambientes Oracle Preview e Staging. Atende clientes em português e espanhol.
+- Analista de QA na Transportes Bertolini (2019 a 2021): validação de sistemas logísticos (NF-e, logística fluvial e rodoviária, gestão portuária, expedição e faturamento), queries SQL, casos de teste e Jenkins.
+- Suporte técnico de TI na Transportes Bertolini (2018 a 2019) e na Prefeitura Municipal de Sertão (2017).
+- Formação: Análise e Desenvolvimento de Sistemas no Instituto Federal do Rio Grande do Sul (IFRS), Campus Bento Gonçalves.
+- Tecnologias principais: React, TypeScript, JavaScript, Vite, CSS Modules, Oracle Commerce Cloud, SQL, Git.
+
+Contato: bernardo_kra@hotmail.com, [LinkedIn](https://www.linkedin.com/in/bernardo-chimoka-853709170/) e [GitHub](https://github.com/bernardo-kra). O WhatsApp e o currículo em PDF estão na página de portfólio.
+
+## Páginas principais
+
+- [Início](https://bernardokra.com.br/): apresentação, acesso aos estudos interativos, ao currículo e ao contato.
+- [Portfólio e currículo](https://bernardokra.com.br/portfolio/): trajetória profissional completa, tecnologias, formação, cursos, download do currículo e contato.
+
+## Estudos interativos
+
+- [Bastidores de uma interface](https://bernardokra.com.br/learning/): laboratório com seis estúdios sobre as decisões por trás de uma tela: pixel art com histórico e SVG, animações com exportação de CSS, desafios de leitura visual, fundos vetoriais generativos, um diagrama de camadas em 3D e um construtor de páginas que exporta HTML.
+- [Pomodoro Timer](https://bernardokra.com.br/pomodoro/): timer Pomodoro em React com ciclos de foco, pausas, tarefas e histórico.
+- [Arte generativa](https://bernardokra.com.br/generative/): algoritmos, padrões visuais e interação com Canvas para transformar código em imagem.
+- [Neon Bay](https://bernardokra.com.br/experimental3d/): terminal de espionagem steampunk com mapa vetorial, sintonia de sinais e uma missão interativa em três etapas, feito com SVG e CSS.
+- [Forma, estúdio criativo](https://bernardokra.com.br/agency/): estúdio criativo conceitual, um estudo de design editorial e interfaces responsivas com React e TypeScript.
+- [Landing page editorial](https://bernardokra.com.br/landing/): estudo de landing page escura com layout editorial, tipografia e movimento coreografado.
+
+## Optional
+
+- [Privacidade](https://bernardokra.com.br/privacy/): como o site trata dados, cookies e preferências de privacidade.
+- [Código-fonte do site](https://github.com/bernardo-kra/portfolio): repositório em React, TypeScript e Vite, com um backend em Express para autenticação, chat, contato e métricas.
+- [Sitemap](https://bernardokra.com.br/sitemap.xml): lista de todas as páginas indexáveis.
