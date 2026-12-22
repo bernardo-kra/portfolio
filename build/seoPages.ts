@@ -31,7 +31,7 @@ function staticContent(route: SeoRoute) {
     `<p>${escapeHtml(route.intro)}</p>`,
     '<p>Bernardo Kraczkowski, programador e desenvolvedor Frontend (React, TypeScript).',
     ' <a href="https://github.com/bernardo-kra" style="color:inherit">GitHub</a> ·',
-    ' <a href="https://www.linkedin.com/in/bernardo-chimoka-853709170/" style="color:inherit">LinkedIn</a></p>',
+    ' <a href="https://www.linkedin.com/in/bernardo-chimoka-/" style="color:inherit">LinkedIn</a></p>',
     `<nav aria-label="Páginas do site"><ul>${links}</ul></nav>`,
     '</main>',
   ].join('')
