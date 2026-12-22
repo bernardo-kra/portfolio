@@ -140,7 +140,7 @@ const en = {
   contactDisabledNote:
     'For professional opportunities, please use official networking platforms.',
   email: 'bernardo_kra@hotmail.com',
-  linkedin: '/in/bernardo-chimoka-853709170',
+  linkedin: '/in/bernardo-chimoka-',
   github: 'github.com/bernardo-kra',
   emailLabel: 'Email',
   whatsappLabel: 'WhatsApp',

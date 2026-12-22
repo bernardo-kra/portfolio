@@ -97,7 +97,7 @@ const Footer: React.FC = () => {
                   </li>
                   <li>
                     <a
-                      href="https://www.linkedin.com/in/bernardo-chimoka-853709170/"
+                      href="https://www.linkedin.com/in/bernardo-chimoka-/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.footerLink}

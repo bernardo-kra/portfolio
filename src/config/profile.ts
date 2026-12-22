@@ -7,6 +7,6 @@ export const profile = {
   resumeUrl,
   resumeFilename: 'Bernardo-Kraczkowski-CV.pdf',
   github: 'https://github.com/bernardo-kra',
-  linkedin: 'https://www.linkedin.com/in/bernardo-chimoka-853709170/',
+  linkedin: 'https://www.linkedin.com/in/bernardo-chimoka-/',
   email: 'bernardo_kra@hotmail.com',
 }
